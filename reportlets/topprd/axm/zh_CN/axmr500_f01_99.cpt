@@ -1,0 +1,402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170715" releaseVersion="8.0.0">
+<TableDataMap>
+   <TableData name="axmr500_f01_t" class="com.fr.data.impl.DBTableData">
+      <Parameters>
+         <Parameter>
+            <Attributes name="fr_sessionid"/>
+            <O>
+               <![CDATA[]]>
+            </O>
+         </Parameter>
+         <Parameter>
+            <Attributes name="fr_timestamp"/>
+            <O>
+               <![CDATA[]]>
+            </O>
+         </Parameter>
+      </Parameters>
+      <Attributes maxMemRowCount="-1"/>
+      <Connection class="com.fr.data.impl.NameDatabaseConnection">
+         <DatabaseName>
+            <![CDATA[oradyn]]>
+         </DatabaseName>
+      </Connection>
+      <Query>
+         <![CDATA[SELECT xmdadocno AS "订单单号", xmdadocdt AS "订单日期", xmda033 AS "客户订购单号", l_xmda004_pmaal004, l_xmda021_pmaal004, l_xmda022_pmaal004, l_oodbl004_xmda012, l_xmda015_ooail003, oocql004, ooibl_t_ooibl004 AS "说明", oocql004, l_xmda002_ooag011 AS "業務人員_說明", l_xmda003_ooefl003 AS "業務部門_說明", xmda041 AS "订单总未税金额", xmda042 AS "订单总含税金额", xmdcseq AS "项次", xmdc001 AS "料件编号", xmdc012 AS "约定交货日", xmdc015 AS "单价", xmdc046 AS "未税金额", xmdc047 AS "含税金额", xmdc002 AS "产品特征", imaal003, imaal004, xmdc050 AS "备注" FROM axmr500_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}']]>
+      </Query>
+   </TableData>
+</TableDataMap>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+   <ReportPageAttr>
+      <HR F="0" T="4"/>
+      <FR/>
+      <HC/>
+      <FC/>
+   </ReportPageAttr>
+   <ColumnPrivilegeControl/>
+   <RowPrivilegeControl/>
+   <RowHeight defaultValue="723900">
+      <![CDATA[1143000,952500]]>
+   </RowHeight>
+   <ColumnWidth defaultValue="2743200">
+      <![CDATA[]]>
+   </ColumnWidth>
+   <CellElementList>
+      <C c="2" r="0" cs="5" rs="1" s="0">
+         <O t="Formula" class="Formula">
+            <Attributes>
+               <![CDATA[=$title1]]>
+            </Attributes>
+         </O>
+         <PrivilegeControl/>
+         <Expand/>
+      </C>
+      <C c="7" r="0" cs="2" rs="2">
+         <O t="Formula" class="Formula">
+            <Attributes>
+               <![CDATA[=TOIMAGE($logo)]]>
+            </Attributes>
+         </O>
+         <PrivilegeControl/>
+         <Expand/>
+      </C>
+      <C c="2" r="1" cs="5" rs="1" s="1">
+         <O t="Formula" class="Formula">
+            <Attributes>
+               <![CDATA[=$title2]]>
+            </Attributes>
+         </O>
+         <PrivilegeControl/>
+         <Expand/>
+      </C>
+      <C c="0" r="2" cs="2" rs="1" s="2">
+         <O t="Formula" class="Formula">
+            <Attributes>
+               <![CDATA[="打印日期:" + FORMAT($pdate,$date_fmt)]]>
+            </Attributes>
+         </O>
+         <PrivilegeControl/>
+         <Expand/>
+      </C>
+      <C c="6" r="2" cs="3" rs="1" s="3">
+         <O t="Formula" class="Formula">
+            <Attributes>
+               <![CDATA[="打印人:" + $user_name + "    " + "页次:" + $$page_number + "/" + $$totalPage_number]]>
+            </Attributes>
+         </O>
+         <PrivilegeControl/>
+         <Expand/>
+      </C>
+      <C c="0" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="1" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="2" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="3" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="4" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="5" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="6" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="7" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="8" r="3" s="4">
+         <PrivilegeControl/>
+      </C>
+      <C c="0" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[项次]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="1" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[料件编号]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="2" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[约定交货日]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="3" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[单价]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="4" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[未税金额]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="5" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[含税金额]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="6" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[产品特征]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="7" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[imaal003]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="8" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[imaal004]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="9" r="4" cs="1" rs="1" s="5">
+         <O>
+            <![CDATA[备注]]>
+         </O>
+         <PrivilegeControl/>
+         <CellGUIAttr adjustmode="2"/>
+         <Expand/>
+      </C>
+      <C c="0" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="项次"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <HighlightList>
+            <Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+               <Name>
+                  <![CDATA[隔行顯示不同顏色]]>
+               </Name>
+               <Condition class="com.fr.data.condition.FormulaCondition">
+                  <Formula>
+                     <![CDATA[(ROW()-(l_head_row_no+1)) % 2 = 0]]>
+                  </Formula>
+               </Condition>
+               <HighlightAction class="com.fr.report.cell.cellattr.highlight.BackgroundHighlightAction">
+                  <Scope val="1"/>
+                  <Background name="ColorBackground" color="-2034438"/>
+               </HighlightAction>
+            </Highlight>
+         </HighlightList>
+         <Expand dir="0"/>
+      </C>
+      <C c="1" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="料件编号"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="2" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="约定交货日"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="3" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="单价"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="4" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="未税金额"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="5" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="含税金额"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="6" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="产品特征"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="7" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="imaal003"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="8" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="imaal004"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+      <C c="9" r="5" s="6">
+         <O t="DSColumn">
+            <Attributes dsName="axmr500_f01_t" columnName="备注"/>
+            <Complex/>
+            <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+               <Attr divideMode="1"/>
+            </RG>
+            <Parameters/>
+         </O>
+         <PrivilegeControl/>
+         <Expand dir="0"/>
+      </C>
+   </CellElementList>
+   <ReportAttrSet>
+      <ReportSettings headerHeight="0" footerHeight="0">
+         <PaperSetting>
+         <Margin top="986400" left="1440000" bottom="986400" right="1440000"/>
+         </PaperSetting>
+      </ReportSettings>
+   </ReportAttrSet>
+   <PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+   <Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0"/>
+   <PWTitle>
+      <![CDATA[參數]]>
+   </PWTitle>
+</ReportParameterAttr>
+<StyleList>
+   <Style horizontal_alignment="0" imageLayout="1">
+      <FRFont name="微軟正黑體" style="1" size="112"/>
+      <Background name="NullBackground"/>
+      <Border/>
+   </Style>
+   <Style horizontal_alignment="0" imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="96"/>
+      <Background name="NullBackground"/>
+      <Border/>
+   </Style>
+   <Style imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="72"/>
+      <Background name="NullBackground"/>
+      <Border/>
+   </Style>
+   <Style horizontal_alignment="4" imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="72"/>
+      <Background name="NullBackground"/>
+      <Border/>
+   </Style>
+   <Style imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="72"/>
+      <Background name="NullBackground"/>
+      <Border>
+         <Top style="5" color="-16744320"/>
+      </Border>
+   </Style>
+   <Style horizontal_alignment="0" imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="72"/>
+      <Background name="ColorBackground" color="-6694422"/>
+      <Border>
+         <Top style="1"/>
+         <Bottom style="6" color="-16724737"/>
+         <Left style="1"/>
+         <Right style="1"/>
+      </Border>
+   </Style>
+   <Style imageLayout="1">
+      <FRFont name="微軟正黑體" style="0" size="72"/>
+      <Background name="NullBackground"/>
+      <Border>
+         <Top style="1"/>
+         <Bottom style="1"/>
+         <Left style="1"/>
+         <Right style="1"/>
+      </Border>
+   </Style>
+</StyleList>
+<DesignerVersion DesignerVersion="IAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="1FEA42F3-4782-45B2-AFD2-81BF4AE8DF2C"/>
+</WorkBook>

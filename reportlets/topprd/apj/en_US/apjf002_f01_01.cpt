@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="ds1" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="lang"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn_fr]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,SUM(s_xmdc046) s_xmdc046,SUM(s_pjbd018) s_pjbd018,SUM(s_xcck282) s_xcck282,SUM(s_pmdn046) s_pmdn046,SUM(s_pjbe013) s_pjbe013,SUM(s_act) s_act,SUM(s_pjbg009) s_pjbg009,0 s_act_1 FROM(
+(SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_xmdc046,0) s_xmdc046,0 s_pjbd018,0 s_xcck282,0 s_pmdn046,0 s_pjbe013,0 s_act,0 s_pjbg009
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}   --项目合同金额
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,(SELECT DISTINCT xmdcent,xmdc036,SUM(xmdc046) s_xmdc046
+FROM ${if(len(db_user)==0,"",db_user+".xmdc_t")}
+WHERE 1=1 ${if(len(enterprise)==0,""," and xmdcent='" +enterprise+ "'")}
+GROUP BY xmdcent,xmdc036
+)WHERE xmdcent = pjabent AND xmdc036 = pjab001
+)
+UNION   --材料成本-PO
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,0 s_xmdc046,0 s_pjbd018,0 s_xcck282,s_pmdn046,0 s_pjbe013,0 s_act,0 s_pjbg009 FROM
+(SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_pmdn046,0) s_pmdn046
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")} 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,(SELECT pmdnent,pmdn036,SUM(m_pmdn046) s_pmdn046 FROM(
+SELECT pmdnent,pmdn036,pmdl016,pmdn046,pmdl016*pmdn046 m_pmdn046
+FROM ${if(len(db_user)==0,"",db_user+".pmdl_t")} 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmdn_t")}  ON pmdlent = pmdnent AND pmdlsite = pmdnsite AND pmdldocno = pmdndocno
+WHERE 1=1 ${if(len(enterprise)==0,""," and pmdnent='" +enterprise+ "'")}
+)GROUP BY pmdnent,pmdn036
+)WHERE pjabent = pjabent AND pjab001 = pmdn036)
+)
+UNION   --材料成本
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,0 s_xmdc046,s_pjbd018,s_xcck282,0 s_pmdn046,0 s_pjbe013,0 s_act,0 s_pjbg009 FROM
+((SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_pjbd018,0) s_pjbd018,NVL(s_xcck282,0) s_xcck282
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,
+(SELECT pjbdent,pjbd001,s_pjbd018,0 s_xcck282 FROM(
+SELECT pjbdent,pjbd001,SUM(ROUND(pjbd018,2)) s_pjbd018
+FROM ${if(len(db_user)==0,"",db_user+".pjbd_t")} 
+GROUP BY pjbdent,pjbd001
+))WHERE pjabent = pjbdent AND pjab001 = pjbd001)
+UNION
+(SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_pjbd018,0) s_pjbd018,NVL(s_xcck282,0) s_xcck282
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,
+(SELECT inajent,inaj038,0 s_pjbd018,s_xcck282 FROM(
+SELECT inajent,inaj038,ROUND(SUM(NVL(xcck282,xcca110)),2) s_xcck282 FROM(
+SELECT inajent,inajsite,inaj001,inaj002,inaj003,inaj004,inaj005,inaj006,inaj007,inaj008,inaj009,inaj010,inaj011,inaj022,inaj038,glaald,glaa120,
+       ((SELECT xcck282 FROM ${if(len(db_user)==0,"",db_user+".xcck_t")} WHERE xcckent = inajent AND xcckld  = glaald AND xcck001 = '1' AND xcck002 = xcbf001 AND xcck003 = glaa120 AND xcck004 = glav002 AND xcck005 = glav006 AND xcck006 = inaj001 AND xcck007 = inaj002 AND xcck008 = inaj003 AND xcck009 = inaj004)*inaj011 ) xcck282,
+       ((SELECT xcca110 FROM ${if(len(db_user)==0,"",db_user+".xcca_t")} WHERE xccaent = inajent AND xccald = glaald AND xcca001 = '1' AND xcca002 = xcbf001 AND xcca003 = glaa120 AND xcca006 = inaj005 AND xcca007 = inaj006 AND xcca008 = inaj010 AND xcca004*12+xcca005 = (SELECT MAX(xcca004*12+xcca005) FROM ${if(len(db_user)==0,"",db_user+".xcca_t")} WHERE xccaent = inajent AND xcca004*12+xcca005 < glav002*12+glav006))*inaj011 ) xcca110
+       FROM(
+SELECT inajent,inajsite,inaj001,inaj002,inaj003,inaj004,inaj005,inaj006,inaj007,inaj008,inaj009,inaj010,inaj011,inaj022,inaj038,glaald,glaa120,
+       (CASE ooab002 WHEN '1' THEN (SELECT UNIQUE xcbf001 FROM ${if(len(db_user)==0,"",db_user+".xcbf_t")} WHERE xcbfent  = inajent AND xcbfcomp = ooef017 AND xcbf002  = inajsite AND xcbf003  = '1') 
+                     WHEN '2' THEN (SELECT UNIQUE xcbf001 FROM ${if(len(db_user)==0,"",db_user+".xcbf_t")} WHERE xcbfent  = inajent AND xcbfcomp = ooef017 AND xcbf002 = inaj008 AND xcbf003 = '2')
+                     WHEN '3' THEN (SELECT UNIQUE xcbf001 FROM ${if(len(db_user)==0,"",db_user+".xcbf_t")} WHERE xcbfent  = inajent AND xcbfcomp = ooef017 AND xcbf002  = inaj007 AND xcbf003  = '3')
+        END) xcbf001,glav002,glav006 FROM(
+${if(len(db_user)==0,"",db_user+".inaj_t")} 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".inaa_t")} ON inaaent = inajent AND inaasite = inajsite AND inaa001 = inaj008
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooef_t")} ON ooefent = inajent AND ooef001 = inajsite 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".glaa_t")} ON glaaent = inajent AND glaacomp = ooef017 AND glaa014 = 'Y'
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooab_t")} ON ooabent = inajent AND ooabsite = inajsite AND ooab001 = 'S-FIN-6002' 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".glav_t")} ON glavent = inajent AND glav001 = glaa003 AND glav004 = inaj022  
+)WHERE 1=1 ${if(len(enterprise)==0,""," and inajent='" +enterprise+ "'")}
+AND inaj036 IN ('301','302','301X') AND inaa010 = 'Y' 
+))GROUP BY inajent,inaj038  
+))WHERE inajent = pjabent AND inaj038 = pjab001)
+))
+UNION   --人力
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,0 s_xmdc046,0 s_pjbd018,0 s_xcck282,0 s_pmdn046,s_pjbe013,ROUND(s_act,2) s_act,0 s_pjbg009 FROM
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,s_pjbe013_1 s_pjbe013,s_pjbe004_1,s_pjby201_1,s_pjbe013_1/s_pjbe004_1,
+         (CASE s_pjbe004_1 WHEN 0 THEN 0 ELSE s_pjbe013_1/s_pjbe004_1 END)*s_pjby201_1 s_act FROM
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,SUM(s_pjbe004) s_pjbe004_1,SUM(s_pjbe013) s_pjbe013_1,SUM(s_pjby201) s_pjby201_1 FROM
+((SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_pjbe004,0) s_pjbe004,NVL(s_pjbe013,0) s_pjbe013,0 s_pjby201 
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,(SELECT DISTINCT pjbeent,pjbe001,SUM(ROUND(pjbe004,2)) s_pjbe004,SUM(ROUND(pjbe013,2)) s_pjbe013
+FROM ${if(len(db_user)==0,"",db_user+".pjbe_t")}   
+WHERE 1=1 ${if(len(enterprise)==0,""," and pjbeent='" +enterprise+ "'")}
+GROUP BY pjbeent,pjbe001
+)WHERE pjabent = pjbeent AND pjab001 = pjbe001)
+UNION
+(SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,0 s_pjbe004,0 s_pjbe013,NVL(s_pjby201,0) s_pjby201 
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,(SELECT DISTINCT pjbyent,pjby004,SUM(ROUND(pjby201,2)) s_pjby201
+FROM ${if(len(db_user)==0,"",db_user+".pjby_t")}   
+WHERE 1=1 ${if(len(enterprise)==0,""," and pjbyent='" +enterprise+ "'")}
+GROUP BY pjbyent,pjby004
+)WHERE pjabent = pjbyent AND pjab001 = pjby004)
+)
+GROUP BY pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc
+)))
+UNION   --费用
+(SELECT pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc,0 s_xmdc046,0 s_pjbd018,0 s_xcck282,0 s_pmdn046,0 s_pjbe013,0 s_act,s_pjbg009 FROM 
+(SELECT pjab001,pjab009,pmaal004 pjab009_desc,pjab022,gzcbl004 pjab022_desc,pjab004,ooag011 pjab004_desc,NVL(s_pjbg009_1,0) s_pjbg009
+FROM ${if(len(db_user)==0,"",db_user+".pjab_t")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".ooag_t")}  ON ooagent = pjabent AND ooag001 = pjab004
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".gzcbl_t")} ON gzcbl001 = '4116' AND gzcbl002 = pjab022 ${if(len(enterprise)==0,""," and gzcbl003='" +lang+ "'")}
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".pmaal_t")} ON pmaalent = pjabent AND pmaal001 = pjab009 ${if(len(enterprise)==0,""," and pmaal002='" +lang+ "'")}
+,
+(SELECT pjbgent,pjbg001,s_pjbg009_1 FROM(
+SELECT DISTINCT pjbgent,pjbg001,SUM(ROUND(pjbg009,2)) s_pjbg009_1
+FROM ${if(len(db_user)==0,"",db_user+".pjbg_t")}
+WHERE 1=1 ${if(len(enterprise)==0,""," and pjbgent='" +enterprise+ "'")}
+GROUP BY pjbgent,pjbg001)
+)WHERE pjbgent = pjabent AND pjbg001 = pjab001
+)))
+GROUP BY pjab001,pjab009,pjab009_desc,pjab022,pjab022_desc,pjab004,pjab004_desc
+ORDER BY pjab001,pjab009,pjab022,pjab004]]></Query>
+</TableData>
+<TableData name="ds2" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn_fr]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT DISTINCT pjab001
+FROM  ${if(len(db_user)==0,"",db_user+".pjab_t")}
+WHERE pjabstus = 'Y' ${if(len(enterprise)==0,""," and pjabent='" +enterprise+ "'")}
+ORDER BY pjab001]]></Query>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1152000,723900,1152000,1152000,1152000,1152000,723900,1152000,1152000,1152000,1152000,1152000,1152000,1152000,1152000,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[9906000,8153400,6553200,6667500,4724400,5410200,2743200,2743200,2743200,2743200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" cs="6" s="0">
+<O>
+<![CDATA[Project Cost Report]]></O>
+<PrivilegeControl/>
+<CellPageAttr pageBeforeRow="true"/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E9 / B9), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E10 / B10), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E11 / B11), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E12 / B12), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E13 / B13), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="1" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((E14 / B14), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="2" rs="4" s="2">
+<O>
+<![CDATA[Project cost report]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="2" s="2">
+<O>
+<![CDATA[Project No.]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="2" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PJAB001"/>
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[PJAB001]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=if(len($pjab001_1)==0,nofilter,$pjab001_1)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="4" r="2" rs="4" s="2">
+<O>
+<![CDATA[Release Date]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="2" rs="4" s="3">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=TODAY()]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="3" s="2">
+<O>
+<![CDATA[Customer]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="3" cs="2" s="4">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PJAB009_DESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="4" s="2">
+<O>
+<![CDATA[Project status]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="4" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PJAB022_DESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="5" s="2">
+<O>
+<![CDATA[Project engineer]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="5" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PJAB004_DESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="6" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((B14 / B9), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="6" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(ROUND((D14 / D9), 2) * 100, "%")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="7" s="5">
+<O>
+<![CDATA[Item]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="7" s="5">
+<O>
+<![CDATA[Budget]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="7" s="5">
+<O>
+<![CDATA[PO]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="7" s="5">
+<O>
+<![CDATA[Actual]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="7" s="5">
+<O>
+<![CDATA[Deviation]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="7" s="5">
+<O>
+<![CDATA[Deviation Ratio]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="8" s="6">
+<O>
+<![CDATA[Turnover]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="8" s="7">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_XMDC046"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="8" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="8" s="7">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_XMDC046"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="8" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B9 - D9]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="8" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B9=0,"#DIV/0!",A2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="9" s="9">
+<O>
+<![CDATA[Material cost]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="9" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_PJBD018"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="9" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_PMDN046"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="9" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_XCCK282"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="9" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B10 - D10]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="9" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B10=0,"#DIV/0!",B2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="10" s="9">
+<O>
+<![CDATA[Labor cost]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="10" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_PJBE013"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="10" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="10" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_ACT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="10" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B11 - D11]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="10" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B11=0,"#DIV/0!",C2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="11" s="9">
+<O>
+<![CDATA[Overhead]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="11" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_PJBG009"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="11" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="11" s="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="S_ACT_1"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="11" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B12 - D12]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="11" s="10">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B12=0,"#DIV/0!",D2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="12" s="6">
+<O>
+<![CDATA[Total cost]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="12" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B9 + B10 + B11 + B12]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="12" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=D9 + D10 + D11 + D12]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="12" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B13 - D13]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="12" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B13=0,"#DIV/0!",E2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="13" s="6">
+<O>
+<![CDATA[Gross margin I]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="13" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B9 - B13]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="13" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="13" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=D9 - D13]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="13" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B14 - D14]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="13" s="7">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF (B14=0,"#DIV/0!",F2)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="0" r="14" s="12">
+<O>
+<![CDATA[GMI%]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="1" r="14" s="13">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF(B9 = 0, "#DIV/0!", B7)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="2" r="14" s="14">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="14" s="13">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF(D9 = 0, "#DIV/0!", D7)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="4" r="14" s="14">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="5" r="14" s="14">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C3"/>
+</C>
+<C c="3" r="15" s="15">
+<PrivilegeControl/>
+<Expand/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<PaperSize width="72000000" height="42768000"/>
+<Margin top="986400" left="2743200" bottom="986400" right="2743200"/>
+</PaperSetting>
+<Background name="ColorBackground" color="-1"/>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="true"/>
+<PWTitle>
+<![CDATA[参数]]></PWTitle>
+<ParameterUI class="com.fr.form.main.parameter.FormParameterUI">
+<Parameters/>
+<Layout class="com.fr.form.ui.container.WParameterLayout">
+<WidgetName name="para"/>
+<WidgetAttr description="">
+<PrivilegeControl/>
+</WidgetAttr>
+<Margin top="0" left="0" bottom="0" right="0"/>
+<Border>
+<border style="0" color="-723724" borderRadius="0" type="0" borderStyle="0"/>
+<WidgetTitle>
+<O>
+<![CDATA[新建标题]]></O>
+<FRFont name="SimSun" style="0" size="72"/>
+<Position pos="0"/>
+</WidgetTitle>
+<Alpha alpha="1.0"/>
+</Border>
+<Background name="ColorBackground" color="-1118482"/>
+<LCAttr vgap="0" hgap="0" compInterval="0"/>
+<Widget class="com.fr.form.ui.container.WAbsoluteLayout$BoundsWidget">
+<InnerWidget class="com.fr.form.parameter.FormSubmitButton">
+<WidgetName name="formSubmit0"/>
+<WidgetAttr description="">
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[Query]]></Text>
+<Hotkeys>
+<![CDATA[enter]]></Hotkeys>
+</InnerWidget>
+<BoundsAttr x="651" y="32" width="80" height="21"/>
+</Widget>
+<Widget class="com.fr.form.ui.container.WAbsoluteLayout$BoundsWidget">
+<InnerWidget class="com.fr.form.ui.ComboBox">
+<WidgetName name="pjab001_1"/>
+<WidgetAttr description="">
+<PrivilegeControl/>
+</WidgetAttr>
+<CustomData>
+<![CDATA[false]]></CustomData>
+<Dictionary class="com.fr.data.impl.TableDataDictionary">
+<FormulaDictAttr kiName="PJAB001" viName="PJAB001"/>
+<TableDataDictAttr>
+<TableData class="com.fr.data.impl.NameTableData">
+<Name>
+<![CDATA[ds2]]></Name>
+</TableData>
+</TableDataDictAttr>
+</Dictionary>
+<widgetValue>
+<O>
+<![CDATA[]]></O>
+</widgetValue>
+</InnerWidget>
+<BoundsAttr x="394" y="32" width="176" height="21"/>
+</Widget>
+<Widget class="com.fr.form.ui.container.WAbsoluteLayout$BoundsWidget">
+<InnerWidget class="com.fr.form.ui.Label">
+<WidgetName name="label0"/>
+<WidgetAttr description="">
+<PrivilegeControl/>
+</WidgetAttr>
+<widgetValue>
+<O>
+<![CDATA[Project No.]]></O>
+</widgetValue>
+<LabelAttr verticalcenter="true" textalign="0" autoline="true"/>
+<FRFont name="Arial" style="0" size="88"/>
+<border style="0" color="-723724"/>
+</InnerWidget>
+<BoundsAttr x="256" y="31" width="80" height="21"/>
+</Widget>
+<Sorted sorted="false"/>
+<MobileWidgetList>
+<Widget widgetName="pjab001_1"/>
+<Widget widgetName="formSubmit0"/>
+</MobileWidgetList>
+<Display display="true"/>
+<DelayDisplayContent delay="true"/>
+<UseParamsTemplate use="true"/>
+<Position position="0"/>
+<Design_Width design_width="960"/>
+<NameTagModified/>
+<WidgetNameTagMap/>
+</Layout>
+<DesignAttr width="960" height="80"/>
+</ParameterUI>
+</ReportParameterAttr>
+<StyleList>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Arial" style="1" size="128"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72" foreground="-1"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="Arial" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-14725512"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-14725512"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-14725512"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left color="-1"/>
+<Right color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Arial" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-12291388"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="Arial" style="0" size="72"/>
+<Background name="ColorBackground" color="-4335634"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-4335634"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-4335634"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="Arial" style="0" size="72"/>
+<Background name="ColorBackground" color="-2233353"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-2233353"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-2233353"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="Arial" style="0" size="72"/>
+<Background name="ColorBackground" color="-13666891"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-13666891"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-13666891"/>
+<Border>
+<Top style="1" color="-1"/>
+<Bottom style="1" color="-1"/>
+<Left style="1" color="-1"/>
+<Right style="1" color="-1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="f3f7c02e-1470-482b-a06b-fa9c1dfdb77d"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="5878980a-fc03-45e3-adfa-97539ce6d40a"/>
+</TemplateIdAttMark>
+</WorkBook>

@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="UTF-8"?><WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="apmr843_f01_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT pmdldocno,pmdlsite||' '||l_judian,pmdl005,l_xingzhi, 
+pmdl205,pmdldocdt,pmdlunit||' '||l_shouhuo,pmdl002||' '||l_ooag011,pmdl004||' '||l_pmaal004,pmdl025||' '||l_oofb011, 
+pmdl003||' '||l_bumen,pmdl015||' '||l_ooial003,pmdl009||' '||l_ooibl004,pmdnseq,pmdn200,pmdn001,l_imaal003, 
+pmdn002||' '||l_feature,l_imaal004,pmdn202,pmdn202||' '||l_baozhuang,pmdn201,pmdn227,pmdn006,l_caidan,pmdn007, 
+pmcz_t_pmcz062,l_desc,l_adress,pmdp_t_pmdp003,pmdp_t_pmdp004,l_tiaoma, 
+pmdp_t_pmdp007,l_pinming,pmdp_t_pmdp002||' '||l_featur,l_pmdn227, 
+l_pmdn202||' '||l_baodesc,l_pmdn201,l_imaz006,l_pmdn006,l_caidesc,pmdp_t_pmdp024,pmdl203 FROM apmr843_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}'
+ORDER BY pmdldocdt,pmdldocno,pmdnseq]]></Query>
+</TableData>
+<TableData name="ds1" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT pmdldocno,pmdlsite||' '||l_judian,pmdl005,l_xingzhi, 
+pmdl205,pmdldocdt,pmdlunit||' '||l_shouhuo,pmdl002||' '||l_ooag011,pmdl004||' '||l_pmaal004,pmdl025||' '||l_oofb011, 
+pmdl003||' '||l_bumen,pmdl015||' '||l_ooial003,pmdl009||' '||l_ooibl004,pmdnseq,pmdn200,pmdn001,l_imaal003, 
+pmdn002||' '||l_feature,l_imaal004,pmdn202||' '||l_baozhuang,pmdn201,pmdn227,pmdn006,l_caidan,pmdn007, 
+pmcz_t_pmcz062||' '||l_desc,l_adress,pmdp_t_pmdp003,pmdp_t_pmdp004,l_tiaoma, 
+pmdp_t_pmdp007,l_pinming,pmdp_t_pmdp002||' '||l_featur,l_pmdn227, 
+l_pmdn202||' '||l_baodesc,l_pmdn201,l_imaz006,l_pmdn006,l_caidesc,pmdp_t_pmdp024,pmdl203 FROM apmr843_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}'
+ORDER BY pmdp_t_pmdp003,pmdp_t_pmdp004]]></Query>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="0" T="0"/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1905000,1143000,990600,1143000,723900,723900,723900,723900,723900,1714500,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[0,0,0,5562600,3848100,4267200,3886200,4114800,2743200,3086100,4305300,3848100,3695700,3924300,3657600,0,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="0" cs="6" s="0">
+<O>
+<![CDATA[採購訂單]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="1" s="1">
+<O>
+<![CDATA[採購訂單：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="1" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDLDOCNO"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="6" r="1" s="1">
+<O>
+<![CDATA[採購組織：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="1" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDLSITE||&apos;&apos;||L_JUDIAN"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="9" r="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="1" s="1">
+<O>
+<![CDATA[採購性質：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="1" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="L_XINGZHI"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="13" r="1">
+<O>
+<![CDATA[訂單最終有效日：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="14" r="1" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL205"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="3" r="2" s="1">
+<O>
+<![CDATA[採購日期：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="2" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDLDOCDT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="6" r="2" s="1">
+<O>
+<![CDATA[收貨組織：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="2" cs="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDLUNIT||&apos;&apos;||L_SHOUHUO"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="9" r="2">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="2" s="1">
+<O>
+<![CDATA[採購人員：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="2" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL002||&apos;&apos;||L_OOAG011"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="3" r="3" s="1">
+<O>
+<![CDATA[供應商編號：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="3" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL004||&apos;&apos;||L_PMAAL004"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="6" r="3" s="1">
+<O>
+<![CDATA[收貨地址：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="3" cs="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL025||&apos;&apos;||L_OOFB011"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="9" r="3">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="3" s="1">
+<O>
+<![CDATA[採購部門：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="3" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL003||&apos;&apos;||L_BUMEN"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="3" r="5" s="1">
+<O>
+<![CDATA[幣種：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="5" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL015||&apos;&apos;||L_OOIAL003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="6" r="5" s="1">
+<O>
+<![CDATA[付款方式：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="5" cs="3" s="2">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDL009||&apos;&apos;||L_OOIBL004"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A8"/>
+</C>
+<C c="3" r="6" s="3">
+<O>
+<![CDATA[項次]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="6" s="3">
+<O>
+<![CDATA[商品條碼]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="6" s="3">
+<O>
+<![CDATA[商品編號]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="6" s="3">
+<O>
+<![CDATA[品名]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="6" cs="2" s="3">
+<O>
+<![CDATA[特征說明]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="6" s="3">
+<O>
+<![CDATA[規格]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="6" s="3">
+<O>
+<![CDATA[採購件數]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="6" s="3">
+<O>
+<![CDATA[採購規格]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="12" r="6" s="3">
+<O>
+<![CDATA[採購單位]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="13" r="6" s="3">
+<O>
+<![CDATA[採購數量]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="14" r="6" s="3">
+<O>
+<![CDATA[實收數量]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="7" rs="8">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDLDOCNO"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="1">
+<O>
+<![CDATA[0]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.PageHighlightAction">
+<P i="1"/>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="3" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDNSEQ"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="4" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN200"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="5" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN001"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="6" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="L_IMAAL003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="7" r="7" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN002||&apos;&apos;||L_FEATURE"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="9" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="L_IMAAL004"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="10" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN202||&apos;&apos;||L_BAOZHUANG"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="11" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN227"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="12" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="L_CAIDAN"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="13" r="7" s="3">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN007"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="14" r="7" s="3">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="15" r="7">
+<O t="DSColumn">
+<Attributes dsName="apmr843_f01_t" columnName="PMDN202"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="3" r="8" cs="7" s="4">
+<O>
+<![CDATA[合計：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="8" s="3">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=sum(P8)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="8" s="5">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="12" r="8" s="5">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="13" r="8" s="3">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=sum(N8)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="14" r="8" s="5">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="9" cs="12" s="3">
+<O>
+<![CDATA[鄭重聲明：以上商品須提前24小時預約裝貨。供貨商收到本採購訂單後馬上核對本單所有資料（送貨地址、條碼、價格、包裝），如有疑問與本採購部聯繫，否則，因此造成的一切損失由供貨商承擔。\]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="11" rs="4">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDL203"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[$$$ <> '3']]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="B15"/>
+</C>
+<C c="3" r="11" cs="11" s="6">
+<O>
+<![CDATA[關聯單據明細]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="12" s="1">
+<O>
+<![CDATA[需求組織：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="12" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMCZ_T_PMCZ062||&apos;&apos;||L_DESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="B15"/>
+</C>
+<C c="10" r="12" s="1">
+<O>
+<![CDATA[收貨地址：]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="12" cs="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_ADRESS"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="B15"/>
+</C>
+<C c="3" r="13" s="3">
+<O>
+<![CDATA[來源需求單號]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="13" s="3">
+<O>
+<![CDATA[項次]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="13" s="3">
+<O>
+<![CDATA[商品條碼]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="13" s="3">
+<O>
+<![CDATA[商品編碼]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="13" s="3">
+<O>
+<![CDATA[品名]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="13" cs="2" s="3">
+<O>
+<![CDATA[特征說明]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="10" r="13" s="3">
+<O>
+<![CDATA[規格]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="11" r="13" s="3">
+<O>
+<![CDATA[採購件數]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="12" r="13" s="3">
+<O>
+<![CDATA[採購規格]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="13" r="13" s="3">
+<O>
+<![CDATA[採購單位]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="14" r="13" s="3">
+<O>
+<![CDATA[採購數量]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="14">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDLDOCNO"/>
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[PMDLDOCNO]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="7"/>
+</Compare>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="3" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDP_T_PMDP003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="4" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDP_T_PMDP004"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="5" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_TIAOMA"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="6" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDP_T_PMDP007"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="7" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_PINMING"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="8" r="14" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDP_T_PMDP002||&apos;&apos;||L_FEATUR"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="10" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_PMDN227"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="11" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_PMDN202||&apos;&apos;||L_BAODESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="12" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_IMAZ006"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="13" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="L_CAIDESC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="14" r="14" s="3">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="PMDP_T_PMDP024"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<PaperSize width="57600000" height="42768000"/>
+<Margin top="986400" left="1440000" bottom="986400" right="1440000"/>
+</PaperSetting>
+<Background name="ColorBackground" color="-1"/>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微軟正黑體" style="1" size="112"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="0ED77975-CE4E-493F-B48E-B9CE31A63A92"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="0ED77975-CE4E-493F-B48E-B9CE31A63A92"/>
+</TemplateIdAttMark>
+</WorkBook>

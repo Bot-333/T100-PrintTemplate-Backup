@@ -1,0 +1,3137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="site" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="site"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT ooefl004 as 营运据点名称
+FROM ${if(len(db_user)==0,"",db_user+".ooefl_t")}  
+WHERE ooeflent= ${enterprise}
+and ooefl001='${site}'
+and ooefl002='zh_CN']]></Query>
+</TableData>
+<TableData name="ds1" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="site"/>
+<O>
+<![CDATA[DSCTC]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[99]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[select 
+imaf057 as ABC码,
+imaf001 as 料号,
+imaal003 as 品名,
+imaf053 as 单位,
+inag033_sum as 现有库存量,
+imaf026 as 安全存量,
+imaf025 as 再订购点,
+imaffront as 采购前置期,
+imai036 as 最近异动日,
+imaf026_ratio as 安全存量比,
+--圖表數據源
+(case when imaf026_ratio < 1 then 1 else null end) as 低于安全存量,
+(case when imaf026_ratio >= 1 and imaf026_ratio < 1.2 then 1 else null end) as 临届安全存量,
+(case when inag033_sum < imaf025 then 1 end) as 库存量小於再订购量
+from(select imaf057,imaf001,imaf053,sum(inag033) as inag033_sum,imaf026,imaf025,imai036,
+    (imaf171+imaf172+imaf173+imaf174) as imaffront,
+    (case when imaf026!= 0 then sum(inag033)/imaf026 else 0 end) as imaf026_ratio,
+    imafent,imafsite
+    from ${if(len(db_user)==0,"",db_user+".imaf_t")}
+    left join ${if(len(db_user)==0,"",db_user+".imai_t")} on imafent = imaient and imafsite = imaisite and imaf001 = imai001 
+    inner join ${if(len(db_user)==0,"",db_user+".inag_t")} on imafent = inagent and imafsite = inagsite and imaf001 = inag001
+    where imafent = '${enterprise}'
+    and imafsite = '${site}' 
+    and imafstus='Y'
+    and imaf025 <> 0
+    and imaf057 in ('A','B','C')
+    group by imaf057,imaf001,imaf053,imaf026,imaf025,imai036,
+    (imaf171+imaf172+imaf173+imaf174),imafent,imafsite
+    having sum(inag033)<imaf025
+    )
+left join ${if(len(db_user)==0,"",db_user+".imaal_t")} on imafent = imaalent and imaf001 = imaal001 and imaal002 = 'zh_CN'
+order by imaf057,imaf001]]></Query>
+</TableData>
+<TableData name="ds2" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="site"/>
+<O>
+<![CDATA[DSCTC]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[99]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[select 
+imaf057 as ABC码,
+imaf001 as 料号,
+imaal003 as 品名,
+imaf053 as 单位,
+inag033_sum as 现有库存量,
+imaf026 as 安全存量,
+imaf025 as 再订购点,
+imaffront as 采购前置期,
+imai036 as 最近异动日,
+imaf026_ratio as 安全存量比,
+--圖表數據源
+(case when imaf026_ratio < 1 then 1 else null end) as 低于安全存量,
+(case when imaf026_ratio >= 1 and imaf026_ratio < 1.2 then 1 else null end) as 临届安全存量,
+(case when inag033_sum < imaf025 then 1 end) as 库存量小於再订购量
+from(select imaf057,imaf001,imaf053,sum(inag033) as inag033_sum,imaf026,imaf025,imai036,
+    (imaf171+imaf172+imaf173+imaf174) as imaffront,
+    (case when imaf026!= 0 then sum(inag033)/imaf026 else 0 end) as imaf026_ratio,
+    imafent,imafsite
+    from ${if(len(db_user)==0,"",db_user+".imaf_t")}
+    left join ${if(len(db_user)==0,"",db_user+".imai_t")} on imafent = imaient and imafsite = imaisite and imaf001 = imai001 
+    inner join ${if(len(db_user)==0,"",db_user+".inag_t")} on imafent = inagent and imafsite = inagsite and imaf001 = inag001
+    where imafent = '${enterprise}'
+    and imafsite = '${site}' 
+    and imafstus='Y'
+    and imaf025 <> 0
+    and imaf057 in ('A','B','C')
+    group by imaf057,imaf001,imaf053,imaf026,imaf025,imai036,
+    (imaf171+imaf172+imaf173+imaf174),imafent,imafsite
+    having sum(inag033)<imaf025
+    )
+left join ${if(len(db_user)==0,"",db_user+".imaal_t")} on imafent = imaalent and imaf001 = imaal001 and imaal002 = 'zh_CN'
+order by imaf057,imaf001]]></Query>
+</TableData>
+</TableDataMap>
+<ReportWebAttr>
+<Title>
+<![CDATA[库存警示]]></Title>
+<ServerPrinter/>
+</ReportWebAttr>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="false" refresh="false" isUseHTML="false" isMobileCanvasSize="true" appearRefresh="false" allowFullScreen="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="48" T="48"/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1143000,1371600,571500,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,1152000,723900,723900,914400,762000,1371600,571500,723900,723900,723900,723900,723900,723900,723900,1152000,723900,723900,914400,723900,723900,914400,838200,762000,571500,1371600,571500,6515100,571500,1905000,1905000,571500,762000,571500,1371600,571500,2286000,2286000,723900,723900,723900,685800,723900,723900,533400,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[914400,228600,3009900,5524500,2476500,2667000,2667000,3238500,0,914400,5257800,4343400,4305300,3619500,3810000,2743200,3886200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="0" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="0" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="0" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="0" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="1" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="1" s="2">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="1" cs="6" s="3">
+<O>
+<![CDATA[安全库存量不足通知图表]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="1" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="1" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="3" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="3" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="3" cs="6" rs="14" s="1">
+<O t="CC">
+<LayoutAttr selectedIndex="0"/>
+<ChangeAttr enable="false" changeType="button" timeInterval="5" buttonColor="-8421505" carouselColor="-8421505" showArrow="true">
+<TextAttr>
+<Attr alignText="0"/>
+</TextAttr>
+</ChangeAttr>
+<Chart name="默认" chartClass="com.fr.plugin.chart.vanchart.VanChart">
+<Chart class="com.fr.plugin.chart.vanchart.VanChart">
+<GI>
+<AttrBackground>
+<Background name="ColorBackground" color="-13618604"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-1118482"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<ChartAttr isJSDraw="true" isStyleGlobal="false"/>
+<Title4VanChart>
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-6908266"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[]]></O>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="黑体" style="1" size="128" foreground="-1"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="false" position="0"/>
+</Title>
+<Attr4VanChart useHtml="false" floating="false" x="0.0" y="0.0" limitSize="false" maxHeight="15.0"/>
+</Title4VanChart>
+<Plot class="com.fr.plugin.chart.column.VanChartColumnPlot">
+<VanChartPlotVersion version="20170715"/>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr isNullValueBreak="true" autoRefreshPerSecond="6" seriesDragEnable="false" plotStyle="4" combinedSize="50.0"/>
+<newHotTooltipStyle>
+<AttrContents>
+<Attr showLine="false" position="1" isWhiteBackground="true" isShowMutiSeries="false" seriesLabel="${VALUE}"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##]]></Format>
+<PercentFormat>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#0.##%]]></Format>
+</PercentFormat>
+</AttrContents>
+</newHotTooltipStyle>
+<ConditionCollection>
+<DefaultAttr class="com.fr.chart.chartglyph.ConditionAttr">
+<ConditionAttr name="">
+<AttrList>
+<Attr class="com.fr.chart.base.AttrBorder">
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-1"/>
+</AttrBorder>
+</Attr>
+<Attr class="com.fr.plugin.chart.base.AttrTooltip">
+<AttrTooltip>
+<Attr enable="true" duration="4" followMouse="false" showMutiSeries="false" isCustom="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="SimSun" style="0" size="72"/>
+</Attr>
+</TextAttr>
+<AttrToolTipContent>
+<Attr isCommon="true"/>
+<value class="com.fr.plugin.chart.base.format.AttrTooltipValueFormat">
+<AttrTooltipValueFormat>
+<Attr enable="true"/>
+</AttrTooltipValueFormat>
+</value>
+<percent class="com.fr.plugin.chart.base.format.AttrTooltipPercentFormat">
+<AttrTooltipPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipPercentFormat>
+</percent>
+<category class="com.fr.plugin.chart.base.format.AttrTooltipCategoryFormat">
+<AttrToolTipCategoryFormat>
+<Attr enable="true"/>
+</AttrToolTipCategoryFormat>
+</category>
+<series class="com.fr.plugin.chart.base.format.AttrTooltipSeriesFormat">
+<AttrTooltipSeriesFormat>
+<Attr enable="true"/>
+</AttrTooltipSeriesFormat>
+</series>
+<changedPercent class="com.fr.plugin.chart.base.format.AttrTooltipChangedPercentFormat">
+<AttrTooltipChangedPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipChangedPercentFormat>
+</changedPercent>
+<changedValue class="com.fr.plugin.chart.base.format.AttrTooltipChangedValueFormat">
+<AttrTooltipChangedValueFormat>
+<Attr enable="false"/>
+</AttrTooltipChangedValueFormat>
+</changedValue>
+<HtmlLabel customText="" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+</AttrToolTipContent>
+<GI>
+<AttrBackground>
+<Background name="ColorBackground" color="-16777216"/>
+<Attr shadow="true"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="2"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="0.5"/>
+</AttrAlpha>
+</GI>
+</AttrTooltip>
+</Attr>
+<Attr class="com.fr.plugin.chart.base.AttrLabel">
+<AttrLabel>
+<labelAttr enable="false"/>
+<labelDetail class="com.fr.plugin.chart.base.AttrLabelDetail">
+<Attr showLine="false" autoAdjust="false" position="5" isCustom="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="SimSun" style="0" size="72"/>
+</Attr>
+</TextAttr>
+<AttrToolTipContent>
+<Attr isCommon="true"/>
+<value class="com.fr.plugin.chart.base.format.AttrTooltipValueFormat">
+<AttrTooltipValueFormat>
+<Attr enable="true"/>
+</AttrTooltipValueFormat>
+</value>
+<percent class="com.fr.plugin.chart.base.format.AttrTooltipPercentFormat">
+<AttrTooltipPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipPercentFormat>
+</percent>
+<category class="com.fr.plugin.chart.base.format.AttrTooltipCategoryFormat">
+<AttrToolTipCategoryFormat>
+<Attr enable="false"/>
+</AttrToolTipCategoryFormat>
+</category>
+<series class="com.fr.plugin.chart.base.format.AttrTooltipSeriesFormat">
+<AttrTooltipSeriesFormat>
+<Attr enable="false"/>
+</AttrTooltipSeriesFormat>
+</series>
+<changedPercent class="com.fr.plugin.chart.base.format.AttrTooltipChangedPercentFormat">
+<AttrTooltipChangedPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipChangedPercentFormat>
+</changedPercent>
+<changedValue class="com.fr.plugin.chart.base.format.AttrTooltipChangedValueFormat">
+<AttrTooltipChangedValueFormat>
+<Attr enable="false"/>
+</AttrTooltipChangedValueFormat>
+</changedValue>
+<HtmlLabel customText="" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+</AttrToolTipContent>
+</labelDetail>
+</AttrLabel>
+</Attr>
+<Attr class="com.fr.plugin.chart.base.VanChartAttrTrendLine">
+<TrendLine>
+<Attr trendLineName="" trendLineType="exponential" prePeriod="0" afterPeriod="0"/>
+<LineStyleInfo>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+<AttrColor>
+<Attr/>
+</AttrColor>
+<AttrLineStyle>
+<newAttr lineStyle="0"/>
+</AttrLineStyle>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+</LineStyleInfo>
+</TrendLine>
+</Attr>
+</AttrList>
+</ConditionAttr>
+</DefaultAttr>
+</ConditionCollection>
+<Legend4VanChart>
+<Legend>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-3355444"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr position="3" visible="true"/>
+<FRFont name="微软雅黑" style="0" size="96" foreground="-1"/>
+</Legend>
+<Attr4VanChart floating="false" x="0.0" y="0.0" limitSize="false" maxHeight="15.0" isHighlight="true"/>
+</Legend4VanChart>
+<DataSheet>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr isVisible="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##]]></Format>
+</DataSheet>
+<NameJavaScriptGroup>
+<NameJavaScript name="动态参数1">
+<JavaScript class="com.fr.js.ParameterJavaScript">
+<Parameters>
+<Parameter>
+<Attributes name="ABC"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=CATEGORY]]></Attributes>
+</O>
+</Parameter>
+<Parameter>
+<Attributes name="safety_ratio"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SERIES]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</JavaScript>
+</NameJavaScript>
+</NameJavaScriptGroup>
+<DataProcessor class="com.fr.base.chart.chartdata.model.NormalDataModel"/>
+<newPlotFillStyle>
+<AttrFillStyle>
+<AFStyle colorStyle="1"/>
+<FillStyleName fillStyleName=""/>
+<isCustomFillStyle isCustomFillStyle="true"/>
+<ColorList>
+<OColor colvalue="-65485"/>
+<OColor colvalue="-256"/>
+<OColor colvalue="-16711681"/>
+<OColor colvalue="-16750485"/>
+<OColor colvalue="-65536"/>
+<OColor colvalue="-10331231"/>
+<OColor colvalue="-7763575"/>
+<OColor colvalue="-6514688"/>
+<OColor colvalue="-16744620"/>
+<OColor colvalue="-6187579"/>
+<OColor colvalue="-15714713"/>
+<OColor colvalue="-945550"/>
+<OColor colvalue="-4092928"/>
+<OColor colvalue="-13224394"/>
+<OColor colvalue="-12423245"/>
+<OColor colvalue="-10043521"/>
+<OColor colvalue="-406154"/>
+<OColor colvalue="-13031292"/>
+<OColor colvalue="-16732559"/>
+<OColor colvalue="-7099690"/>
+<OColor colvalue="-11991199"/>
+<OColor colvalue="-65536"/>
+<OColor colvalue="-6991099"/>
+<OColor colvalue="-16686527"/>
+<OColor colvalue="-9205567"/>
+<OColor colvalue="-7397856"/>
+<OColor colvalue="-406154"/>
+<OColor colvalue="-2712831"/>
+<OColor colvalue="-4737097"/>
+<OColor colvalue="-11460720"/>
+<OColor colvalue="-6696775"/>
+<OColor colvalue="-3685632"/>
+</ColorList>
+</AttrFillStyle>
+</newPlotFillStyle>
+<VanChartPlotAttr isAxisRotation="false" categoryNum="1"/>
+<VanChartRectanglePlotAttr vanChartPlotType="stack" isDefaultIntervalBackground="true"/>
+<XAxisList>
+<VanChartAxis class="com.fr.plugin.chart.attr.axis.VanChartValueAxis">
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[]]></O>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="true" position="0"/>
+</Title>
+<newAxisAttr isShowAxisLabel="true"/>
+<AxisLineStyle AxisStyle="0" MainGridStyle="1"/>
+<newLineColor mainGridColor="-3881788" lineColor="-5197648"/>
+<AxisPosition value="3"/>
+<TickLine201106 type="2" secType="0"/>
+<ArrowShow arrowShow="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<AxisLabelCount value="=1"/>
+<AxisRange/>
+<AxisUnit201106 isCustomMainUnit="true" isCustomSecUnit="false" mainUnit="=1" secUnit="=0"/>
+<ZoomAxisAttr isZoom="false"/>
+<axisReversed axisReversed="false"/>
+<VanChartAxisAttr mainTickLine="0" secTickLine="0" axisName="X轴" titleUseHtml="false" autoLabelGap="true" limitSize="false" maxHeight="15.0" commonValueFormat="true" isRotation="false"/>
+<HtmlLabel customText="function(){ return this; }" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+<alertList/>
+<customBackgroundList/>
+<VanChartValueAxisAttr isLog="false" valueStyle="false" baseLog="=2"/>
+<ds>
+<RadarYAxisTableDefinition>
+<Top topCate="-1" topValue="-1" isDiscardOtherCate="false" isDiscardOtherSeries="false" isDiscardNullCate="false" isDiscardNullSeries="false"/>
+<attr/>
+</RadarYAxisTableDefinition>
+</ds>
+</VanChartAxis>
+</XAxisList>
+<YAxisList>
+<VanChartAxis class="com.fr.plugin.chart.attr.axis.VanChartAxis">
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[]]></O>
+<TextAttr>
+<Attr rotation="-90" alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="true" position="0"/>
+</Title>
+<newAxisAttr isShowAxisLabel="true"/>
+<AxisLineStyle AxisStyle="1" MainGridStyle="1"/>
+<newLineColor lineColor="-5197648"/>
+<AxisPosition value="2"/>
+<TickLine201106 type="2" secType="0"/>
+<ArrowShow arrowShow="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<AxisLabelCount value="=1"/>
+<AxisRange/>
+<AxisUnit201106 isCustomMainUnit="false" isCustomSecUnit="false" mainUnit="=0" secUnit="=0"/>
+<ZoomAxisAttr isZoom="false"/>
+<axisReversed axisReversed="false"/>
+<VanChartAxisAttr mainTickLine="2" secTickLine="0" axisName="Y轴" titleUseHtml="false" autoLabelGap="true" limitSize="false" maxHeight="15.0" commonValueFormat="true" isRotation="false"/>
+<HtmlLabel customText="function(){ return this; }" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+<alertList/>
+<customBackgroundList/>
+</VanChartAxis>
+</YAxisList>
+<stackAndAxisCondition>
+<ConditionCollection>
+<DefaultAttr class="com.fr.chart.chartglyph.ConditionAttr">
+<ConditionAttr name=""/>
+</DefaultAttr>
+</ConditionCollection>
+</stackAndAxisCondition>
+<VanChartColumnPlotAttr seriesOverlapPercent="20.0" categoryIntervalPercent="20.0" fixedWidth="false" columnWidth="0" filledWithImage="false" isBar="true"/>
+</Plot>
+<ChartDefinition>
+<MoreNameCDDefinition>
+<Top topCate="-1" topValue="-1" isDiscardOtherCate="false" isDiscardOtherSeries="false" isDiscardNullCate="false" isDiscardNullSeries="false"/>
+<TableData class="com.fr.data.impl.NameTableData">
+<Name>
+<![CDATA[ds2]]></Name>
+</TableData>
+<CategoryName value="ABC码"/>
+<ChartSummaryColumn name="低于安全存量" function="com.fr.data.util.function.SumFunction" customName="低于安全存量"/>
+<ChartSummaryColumn name="临届安全存量" function="com.fr.data.util.function.SumFunction" customName="临届安全存量"/>
+</MoreNameCDDefinition>
+</ChartDefinition>
+</Chart>
+<tools hidden="true" sort="false" export="false" fullScreen="false"/>
+<VanChartZoom>
+<zoomAttr zoomVisible="false" zoomGesture="true" zoomResize="true" zoomType="xy"/>
+<from>
+<![CDATA[]]></from>
+<to>
+<![CDATA[]]></to>
+</VanChartZoom>
+<refreshMoreLabel>
+<attr moreLabel="false" autoTooltip="true"/>
+<AttrTooltip>
+<Attr enable="true" duration="4" followMouse="false" showMutiSeries="false" isCustom="false"/>
+<TextAttr>
+<Attr alignText="0"/>
+</TextAttr>
+<AttrToolTipContent>
+<Attr isCommon="true"/>
+<value class="com.fr.plugin.chart.base.format.AttrTooltipValueFormat">
+<AttrTooltipValueFormat>
+<Attr enable="true"/>
+</AttrTooltipValueFormat>
+</value>
+<percent class="com.fr.plugin.chart.base.format.AttrTooltipPercentFormat">
+<AttrTooltipPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipPercentFormat>
+</percent>
+<category class="com.fr.plugin.chart.base.format.AttrTooltipCategoryFormat">
+<AttrToolTipCategoryFormat>
+<Attr enable="true"/>
+</AttrToolTipCategoryFormat>
+</category>
+<series class="com.fr.plugin.chart.base.format.AttrTooltipSeriesFormat">
+<AttrTooltipSeriesFormat>
+<Attr enable="true"/>
+</AttrTooltipSeriesFormat>
+</series>
+<changedPercent class="com.fr.plugin.chart.base.format.AttrTooltipChangedPercentFormat">
+<AttrTooltipChangedPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipChangedPercentFormat>
+</changedPercent>
+<changedValue class="com.fr.plugin.chart.base.format.AttrTooltipChangedValueFormat">
+<AttrTooltipChangedValueFormat>
+<Attr enable="true"/>
+</AttrTooltipChangedValueFormat>
+</changedValue>
+<HtmlLabel customText="" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+</AttrToolTipContent>
+<GI>
+<AttrBackground>
+<Background name="ColorBackground" color="-1"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="4"/>
+<newColor borderColor="-15395563"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="0.8"/>
+</AttrAlpha>
+</GI>
+</AttrTooltip>
+</refreshMoreLabel>
+</Chart>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="8" r="3" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="3" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="4" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="4" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="4" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="4" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="5" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="5" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="5" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="5" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="9" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="9" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="9" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="9" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="10" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="10" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="10" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="10" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="11" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="11" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="11" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="11" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="12" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="12" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="12" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="12" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="13" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="13" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="13" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="13" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="14" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="14" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="14" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="14" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="15" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="15" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="15" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="15" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="16" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="16" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="16" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="16" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="17" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="18" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="18" s="5">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="18" cs="6" s="3">
+<O>
+<![CDATA[在订购点不足笔数图表]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="18" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="18" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="19" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="19" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="19" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="19" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="19" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="20" cs="6" rs="15" s="1">
+<O t="CC">
+<LayoutAttr selectedIndex="0"/>
+<ChangeAttr enable="false" changeType="button" timeInterval="5" buttonColor="-8421505" carouselColor="-8421505" showArrow="true">
+<TextAttr>
+<Attr alignText="0"/>
+</TextAttr>
+</ChangeAttr>
+<Chart name="默认" chartClass="com.fr.plugin.chart.vanchart.VanChart">
+<Chart class="com.fr.plugin.chart.vanchart.VanChart">
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-1118482"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<ChartAttr isJSDraw="true" isStyleGlobal="false"/>
+<Title4VanChart>
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-6908266"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[新建图表标题]]></O>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="微软雅黑" style="0" size="128" foreground="-13421773"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="false" position="0"/>
+</Title>
+<Attr4VanChart useHtml="false" floating="false" x="0.0" y="0.0" limitSize="false" maxHeight="15.0"/>
+</Title4VanChart>
+<Plot class="com.fr.plugin.chart.column.VanChartColumnPlot">
+<VanChartPlotVersion version="20170715"/>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr isNullValueBreak="true" autoRefreshPerSecond="6" seriesDragEnable="false" plotStyle="4" combinedSize="50.0"/>
+<newHotTooltipStyle>
+<AttrContents>
+<Attr showLine="false" position="1" isWhiteBackground="true" isShowMutiSeries="false" seriesLabel="${VALUE}"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##]]></Format>
+<PercentFormat>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#0.##%]]></Format>
+</PercentFormat>
+</AttrContents>
+</newHotTooltipStyle>
+<ConditionCollection>
+<DefaultAttr class="com.fr.chart.chartglyph.ConditionAttr">
+<ConditionAttr name="">
+<AttrList>
+<Attr class="com.fr.plugin.chart.base.AttrTooltip">
+<AttrTooltip>
+<Attr enable="true" duration="4" followMouse="false" showMutiSeries="false" isCustom="false"/>
+<TextAttr>
+<Attr alignText="0"/>
+</TextAttr>
+<AttrToolTipContent>
+<Attr isCommon="true"/>
+<value class="com.fr.plugin.chart.base.format.AttrTooltipValueFormat">
+<AttrTooltipValueFormat>
+<Attr enable="true"/>
+</AttrTooltipValueFormat>
+</value>
+<percent class="com.fr.plugin.chart.base.format.AttrTooltipPercentFormat">
+<AttrTooltipPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipPercentFormat>
+</percent>
+<category class="com.fr.plugin.chart.base.format.AttrTooltipCategoryFormat">
+<AttrToolTipCategoryFormat>
+<Attr enable="true"/>
+</AttrToolTipCategoryFormat>
+</category>
+<series class="com.fr.plugin.chart.base.format.AttrTooltipSeriesFormat">
+<AttrTooltipSeriesFormat>
+<Attr enable="true"/>
+</AttrTooltipSeriesFormat>
+</series>
+<changedPercent class="com.fr.plugin.chart.base.format.AttrTooltipChangedPercentFormat">
+<AttrTooltipChangedPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipChangedPercentFormat>
+</changedPercent>
+<changedValue class="com.fr.plugin.chart.base.format.AttrTooltipChangedValueFormat">
+<AttrTooltipChangedValueFormat>
+<Attr enable="false"/>
+</AttrTooltipChangedValueFormat>
+</changedValue>
+<HtmlLabel customText="" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+</AttrToolTipContent>
+<GI>
+<AttrBackground>
+<Background name="ColorBackground" color="-16777216"/>
+<Attr shadow="true"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="2"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="0.5"/>
+</AttrAlpha>
+</GI>
+</AttrTooltip>
+</Attr>
+<Attr class="com.fr.chart.base.AttrBorder">
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-1"/>
+</AttrBorder>
+</Attr>
+<Attr class="com.fr.chart.base.AttrAlpha">
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</Attr>
+</AttrList>
+</ConditionAttr>
+</DefaultAttr>
+</ConditionCollection>
+<Legend4VanChart>
+<Legend>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-3355444"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr position="3" visible="true"/>
+<FRFont name="微软雅黑" style="0" size="96" foreground="-1"/>
+</Legend>
+<Attr4VanChart floating="false" x="0.0" y="0.0" limitSize="false" maxHeight="15.0" isHighlight="true"/>
+</Legend4VanChart>
+<DataSheet>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<Attr isVisible="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##]]></Format>
+</DataSheet>
+<NameJavaScriptGroup>
+<NameJavaScript name="动态参数1">
+<JavaScript class="com.fr.js.ParameterJavaScript">
+<Parameters>
+<Parameter>
+<Attributes name="ABC"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SERIES]]></Attributes>
+</O>
+</Parameter>
+<Parameter>
+<Attributes name="safety_ratio"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[="库存量<再订购点"]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</JavaScript>
+</NameJavaScript>
+</NameJavaScriptGroup>
+<DataProcessor class="com.fr.base.chart.chartdata.model.NormalDataModel"/>
+<newPlotFillStyle>
+<AttrFillStyle>
+<AFStyle colorStyle="1"/>
+<FillStyleName fillStyleName="新特性"/>
+<isCustomFillStyle isCustomFillStyle="false"/>
+<ColorList>
+<OColor colvalue="-10243346"/>
+<OColor colvalue="-8988015"/>
+<OColor colvalue="-472193"/>
+<OColor colvalue="-486008"/>
+<OColor colvalue="-8595761"/>
+<OColor colvalue="-7236949"/>
+<OColor colvalue="-8873759"/>
+<OColor colvalue="-1071514"/>
+<OColor colvalue="-1188474"/>
+<OColor colvalue="-6715442"/>
+<OColor colvalue="-10243346"/>
+<OColor colvalue="-8988015"/>
+<OColor colvalue="-472193"/>
+<OColor colvalue="-486008"/>
+<OColor colvalue="-8595761"/>
+<OColor colvalue="-7236949"/>
+<OColor colvalue="-8873759"/>
+<OColor colvalue="-1071514"/>
+<OColor colvalue="-1188474"/>
+<OColor colvalue="-6715442"/>
+<OColor colvalue="-10243346"/>
+<OColor colvalue="-8988015"/>
+<OColor colvalue="-472193"/>
+<OColor colvalue="-486008"/>
+<OColor colvalue="-8595761"/>
+<OColor colvalue="-7236949"/>
+<OColor colvalue="-8873759"/>
+<OColor colvalue="-1071514"/>
+<OColor colvalue="-1188474"/>
+<OColor colvalue="-6715442"/>
+<OColor colvalue="-10243346"/>
+<OColor colvalue="-8988015"/>
+</ColorList>
+</AttrFillStyle>
+</newPlotFillStyle>
+<VanChartPlotAttr isAxisRotation="false" categoryNum="1"/>
+<VanChartRectanglePlotAttr vanChartPlotType="normal" isDefaultIntervalBackground="true"/>
+<XAxisList>
+<VanChartAxis class="com.fr.plugin.chart.attr.axis.VanChartAxis">
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[]]></O>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="true" position="0"/>
+</Title>
+<newAxisAttr isShowAxisLabel="true"/>
+<AxisLineStyle AxisStyle="1" MainGridStyle="1"/>
+<newLineColor lineColor="-5197648"/>
+<AxisPosition value="3"/>
+<TickLine201106 type="2" secType="0"/>
+<ArrowShow arrowShow="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<AxisLabelCount value="=1"/>
+<AxisRange/>
+<AxisUnit201106 isCustomMainUnit="false" isCustomSecUnit="false" mainUnit="=0" secUnit="=0"/>
+<ZoomAxisAttr isZoom="false"/>
+<axisReversed axisReversed="false"/>
+<VanChartAxisAttr mainTickLine="2" secTickLine="0" axisName="X轴" titleUseHtml="false" autoLabelGap="true" limitSize="false" maxHeight="15.0" commonValueFormat="true" isRotation="false"/>
+<HtmlLabel customText="function(){ return this; }" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+<alertList/>
+<customBackgroundList/>
+</VanChartAxis>
+</XAxisList>
+<YAxisList>
+<VanChartAxis class="com.fr.plugin.chart.attr.axis.VanChartValueAxis">
+<Title>
+<GI>
+<AttrBackground>
+<Background name="NullBackground"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="0" isRoundBorder="false" roundRadius="0"/>
+<newColor borderColor="-16777216"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="1.0"/>
+</AttrAlpha>
+</GI>
+<O>
+<![CDATA[]]></O>
+<TextAttr>
+<Attr rotation="-90" alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<TitleVisible value="true" position="0"/>
+</Title>
+<newAxisAttr isShowAxisLabel="true"/>
+<AxisLineStyle AxisStyle="0" MainGridStyle="1"/>
+<newLineColor mainGridColor="-3881788" lineColor="-5197648"/>
+<AxisPosition value="2"/>
+<TickLine201106 type="2" secType="0"/>
+<ArrowShow arrowShow="false"/>
+<TextAttr>
+<Attr alignText="0">
+<FRFont name="Verdana" style="0" size="96" foreground="-1"/>
+</Attr>
+</TextAttr>
+<AxisLabelCount value="=1"/>
+<AxisRange/>
+<AxisUnit201106 isCustomMainUnit="false" isCustomSecUnit="false" mainUnit="=0" secUnit="=0"/>
+<ZoomAxisAttr isZoom="false"/>
+<axisReversed axisReversed="false"/>
+<VanChartAxisAttr mainTickLine="0" secTickLine="0" axisName="Y轴" titleUseHtml="false" autoLabelGap="true" limitSize="false" maxHeight="15.0" commonValueFormat="true" isRotation="false"/>
+<HtmlLabel customText="function(){ return this; }" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+<alertList/>
+<customBackgroundList/>
+<VanChartValueAxisAttr isLog="false" valueStyle="false" baseLog="=10"/>
+<ds>
+<RadarYAxisTableDefinition>
+<Top topCate="-1" topValue="-1" isDiscardOtherCate="false" isDiscardOtherSeries="false" isDiscardNullCate="false" isDiscardNullSeries="false"/>
+<attr/>
+</RadarYAxisTableDefinition>
+</ds>
+</VanChartAxis>
+</YAxisList>
+<stackAndAxisCondition>
+<ConditionCollection>
+<DefaultAttr class="com.fr.chart.chartglyph.ConditionAttr">
+<ConditionAttr name=""/>
+</DefaultAttr>
+</ConditionCollection>
+</stackAndAxisCondition>
+<VanChartColumnPlotAttr seriesOverlapPercent="20.0" categoryIntervalPercent="20.0" fixedWidth="false" columnWidth="0" filledWithImage="false" isBar="false"/>
+</Plot>
+<ChartDefinition>
+<OneValueCDDefinition seriesName="ABC码" valueName="库存量小於再订购量" function="com.fr.data.util.function.SumFunction">
+<Top topCate="-1" topValue="-1" isDiscardOtherCate="false" isDiscardOtherSeries="false" isDiscardNullCate="false" isDiscardNullSeries="false"/>
+<TableData class="com.fr.data.impl.NameTableData">
+<Name>
+<![CDATA[ds2]]></Name>
+</TableData>
+<CategoryName value="无"/>
+</OneValueCDDefinition>
+</ChartDefinition>
+</Chart>
+<tools hidden="false" sort="false" export="false" fullScreen="false"/>
+<VanChartZoom>
+<zoomAttr zoomVisible="false" zoomGesture="true" zoomResize="true" zoomType="xy"/>
+<from>
+<![CDATA[]]></from>
+<to>
+<![CDATA[]]></to>
+</VanChartZoom>
+<refreshMoreLabel>
+<attr moreLabel="false" autoTooltip="true"/>
+<AttrTooltip>
+<Attr enable="true" duration="4" followMouse="false" showMutiSeries="false" isCustom="false"/>
+<TextAttr>
+<Attr alignText="0"/>
+</TextAttr>
+<AttrToolTipContent>
+<Attr isCommon="true"/>
+<value class="com.fr.plugin.chart.base.format.AttrTooltipValueFormat">
+<AttrTooltipValueFormat>
+<Attr enable="true"/>
+</AttrTooltipValueFormat>
+</value>
+<percent class="com.fr.plugin.chart.base.format.AttrTooltipPercentFormat">
+<AttrTooltipPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipPercentFormat>
+</percent>
+<category class="com.fr.plugin.chart.base.format.AttrTooltipCategoryFormat">
+<AttrToolTipCategoryFormat>
+<Attr enable="true"/>
+</AttrToolTipCategoryFormat>
+</category>
+<series class="com.fr.plugin.chart.base.format.AttrTooltipSeriesFormat">
+<AttrTooltipSeriesFormat>
+<Attr enable="true"/>
+</AttrTooltipSeriesFormat>
+</series>
+<changedPercent class="com.fr.plugin.chart.base.format.AttrTooltipChangedPercentFormat">
+<AttrTooltipChangedPercentFormat>
+<Attr enable="false"/>
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#.##%]]></Format>
+</AttrTooltipChangedPercentFormat>
+</changedPercent>
+<changedValue class="com.fr.plugin.chart.base.format.AttrTooltipChangedValueFormat">
+<AttrTooltipChangedValueFormat>
+<Attr enable="true"/>
+</AttrTooltipChangedValueFormat>
+</changedValue>
+<HtmlLabel customText="" useHtml="false" isCustomWidth="false" isCustomHeight="false" width="50" height="50"/>
+</AttrToolTipContent>
+<GI>
+<AttrBackground>
+<Background name="ColorBackground" color="-1"/>
+<Attr shadow="false"/>
+</AttrBackground>
+<AttrBorder>
+<Attr lineStyle="1" isRoundBorder="false" roundRadius="4"/>
+<newColor borderColor="-15395563"/>
+</AttrBorder>
+<AttrAlpha>
+<Attr alpha="0.8"/>
+</AttrAlpha>
+</GI>
+</AttrTooltip>
+</refreshMoreLabel>
+</Chart>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="21" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="21" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="21" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="21" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="22" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="22" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="22" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="22" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="24" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="24" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="24" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="24" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="25" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="25" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="25" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="25" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="26" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="26" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="26" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="26" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="27" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="27" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="27" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="27" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="28" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="28" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="28" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="28" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="29" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="29" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="29" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="29" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="30" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="30" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="30" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="30" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="31" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="31" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="31" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="31" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="32" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="32" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="32" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="32" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="33" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="33" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="33" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="33" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="34" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="34" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="34" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="34" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="35" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="36" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="36" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="36" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="36" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="37" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="37" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="37" cs="6" s="3">
+<O>
+<![CDATA[存量风险等级]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="37" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="37" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="38" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="39" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="39" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="39" cs="6" s="7">
+<O t="Image">
+<IM>
+<![CDATA[Pe:R0P[4"g8kMY\!n'\"-k-e]A96W1b,2FP*J4PGdK7kqsd*a'n!`DBW[mP?u6d-EqT(i/2ht
+-)[iSrR<Y?q+?fD=l_:Sal!+sB--4rP=XTsBiO2B!J<)"mn@mQK',VZYBc1c2$EA[rVgn%\4
+tidKuj2I"Lt(K;=oEA;L,0R@k;9C=r<2WC:EKrTC91W2VGX5u\bG$:BSh@BaVR+6dtohct$k
+Yf1JcO:oU2u^%-5[t*E_8cJsB?u73.rt2q1]AXe)T']Aj4bEmFk^m:V5kZ1k&<=B!)9>UQdcZk
+hC]AU>,inkXG]A0aQ>bg<A"@E1Is^L2:_cai?n`n@FYm-nWiHYeK]APkS=7eL'28=Uaf['K+Jb[
+&0,T;e1^C)WJ1,0:>A]A9?K0btp6#79"K2V;m/?-5S46g@Lf,a=ODcGg?gI(ah6Gq]AWI3FFCY
+o4@J\)/M(?fFF5nsb._Z9E<[8]A=aEW[:UA6m6$&2oEC3TOEd309eQF@?P^+j@X-&-"j+\(&G
+]AK!PP,/DAN_1,NQaInT%(e,a%B*EfcR@+p:c[K"2sp+gcl;JD`h=q>JZ9)jLW$8iu:DueRij
+B0HV,U(7FTD@pRU9O[mQ_99^YI<:BW0/F.N(Fo_hf<*Kg.2W82n=QQ[$`k5IiG/hP'@>M/m6
+mtYO.oanG@cfU+pGqb(GF3f5l5D"o,q`74".#7eepOLj]AAbFAo'9qmg;P(iW.UeAMRjDos#m
+Pu06^dOq?Zg>m0N#2U.LE.NRD;'raTs#'f?[EB?hAH?QVfpkIWR?<OpYp!j7Qg6fmA28lMFG
+gTg2/@hSrK?/ts4b[$90Tof,3.N]AA^CD-W_9qe[^.q3Ln>WZ:]AIn)9AWdW@,TM9V.K:&X]Aac
+tfoQ`^;:GXED?41r;@p:K/H6jpOm`oIX98Wt)#kii=i^N<meCUl3Ar*SmX[=K5cCN>0^\"*o
+MR`F?K5`Oj>1g[Cr+Hb0(Jk+9\u(t+k$u5E]Ab:$K=jf_OU$f)D!A;$_\lUph<Sp%8ANAOc_H
+ct<]A+(k9d"73GN.6t++'Fe7RN^C3P88D\hS"n9=XS2Q%P@cE0mMGahcqYU,^V^^i]AaRQh+fh
+?]A0++6N.6p1l3V*aK]AC(8/Xt;OsZIadsGPaer#S4c=@M-1Jqi)kZQ^%ph_p#NE%#^,<;Cg5s
+(NNh@IJXG:+*fO3h2D0ub+uW<Y2-iruFNg<4b[n6`fB!_#CpQr@8F)Kb[8kVHa8EDqn'I4BJ
+O_,C3+%QO<s5F;:.;(4<2B]A>(N5UhtT^P,U53R!\)"q.4.Eg'rfq(CkIrBj=[p]A9$7Ni8g4P
+lc0^_t_8&,U#;?0&fm2rmC8-$d[RbW2%uGN2PR\B$,s:/L5-NGZ*+G.Ht,U1p$I`>eQ=q&@Z
+>@9,Mk:1lr6+&(#QCVg7q9O46S%oRef.*2<FM0+TDtLqi332Ia<CR32Zg23)*th.A%#oI.M`
+oirg1IIMVMpljO`PLPA1YC=Ids366N.3aL7N)lfer/$Wrcj\sE9B)*]Ar,g0;?op^LoE<T)c;
+<$_?Lea5JJ5T2s(Drs7%s^m<'o?i%l\D2i=o"c8J@H+;tbndJgG]AJ^^#%D$SR>H`hl60aVlr
+qkd+-Ul.8juh0SDO+kn64dBNJjP_D6,RECo4):^Ar)e)$5@[*t>ea`t5K`S:g?tWkc:uO6.q
+87ePNSMCo#9W%EEfHmsrm-4ho[]A'^?d#Q6]A21rN2$bH*jL@IDW1O%t%'R:a4H@e]AU&g2+##^
+sld72dZ7M1uqV5lD^Dd6o3m?/Tm-'Q\2E<\ob3M&pX`mm\_Q,eoH&']ALrl!A.4ZA#^1>jD%,
+T&L#"=W-m9qZ.@f^pFa?.COu;\n<bs)@n:R;Yej%?O9dq5l/iBZ5(TE6`)DZ.R[`(8"LT)8H
+gub00eNCWLk5<<8*dspkgt.Fe;,"blA8V#,'!'93iX=BHOE9:gVfh?OID-4uD)+h(2K^ST`6
+4h3p"Q8qD#K,*'Z\>DrV[U(fpTgkW$QjG^/"7de0).1=sa7[;SihAE,=Y!o;F9XaoRBfD+,J
+(>8(]Au"C@B3`srkF9h2LSN^<=)'OVaqCmX.H>7Si/,PT.&H*FnS12ll^TYq0"NNQN72k?j&[
+7cYF@AjX_$<Y))=BKHnd?n9^<OO0O`]A6WL[MNq8P(#2a!g2._N=`m,n+b2%l>mF#5DIJkaD7
+l/K^UqkE12:q\0[OY(eBj<H>)'/f0TAS#[EC8L4XV09ho*(jI2TBY[/rAhqY$_.M>X(87UUa
+eQ5a);/FZRh.4K(H-S2XE9dOc&\(d8`hkmTTIka4cbtc4?p`rnm;un<50Q!;Cr]AaZk_(RgNk
+q1tMis_+1U*!%Pc/"GbT>c5B!c-.c4[Um>Rc/X]Aq&+Bd.u6$T[VZ,Wb\TU_%Mk,QgngADMMC
+rXghhR008:\R9uEopFiC=T1KbhbiO%p!`W\=6K(7?m-sp'CS4Mq3U\m.E-ViF^u&H%Oh+iVB
+M?'*XTRAtM((HWH=;LS3UX4A(JKP1fZWlREb*e*-IG>u]AX.^VQX!8DLX`:jSIU@CitKD3?nV
+K)qejad>n<0l++@c%DI28ia<"G<Ml=Uf#gB=]AZ=l+?_i]A-46DT)fB:ET#&Xc\M=p`Fd[JYX`
+E[*A,IX_)t12_F=<]A99G^bd+f*A'AZ<uG0QE/1e*mU'cP_LgEie"<GK,uPgt2O"9GD&1"fd0
+uF4n-7C]ArP!X5_hTc+%i38tpHVDIP62q]A2^E!:F2@9KgStDCebBU^QMD87-mlC#P"homDo=$
+tiN]ALBWfl__H!((o-0Y*Y^:8AHcgd>*NPpWY#HiJV7&BRrMq`0"5_4*;5<%8ukE\P6P#MCa&
+6$g\T:+4_]A8+DK?\*XG=rqiII9Z#mA78%gope7s[4#:YP;_8%k(d=>lEIngM/p7*@l9d]A;cc
+dajRQr/]A#+![>[Dhb@=?fbK8jXa77g]ALh#1GGise8*J7pW5R?VJF5k_q:350cOc_=6b>EJK7
+KOc`ig8F_'"[:TlcAp6AEbQn=,/`YsTtRZ[H'Al$79jo+O<)n;0$gC$kRf,pn]A5I)%RA?:M'
+N3I3G>m9?>mm'GbP>45#.8bpK]A(([!&"(-l8g%7BSdd3X%j=*$:Qk\?Yq(OjU9m/Ujmr55_m
+e.SirUlhUCgUPL&tO4%lr!HM;I8a$P3?WVD(hc,9t@AKr^*bigO+djlpQ^"4,lrJGSQhA&o_
+M"BM.j0pI*clChM9NW_+An4aT<lOFH6EPPqLQ\L?W%B?-@masD)PEi'9ER72a]A->'HCF^<Z+
+s3@/;(%e_#g49TrSBn@1_uY@9:,W!Dn<4]A*A&U%h/O]A^:0&?.F[^o$fn$;E\X/R/tT).:5`e
+R5Aloin"7oi+.ZT$ph[8XK%WM!]Ae>6Nf6@3sSleC]A:IT5Kddf_&@A+Ntr[N[e%6]AJ0&X#Q">
+XSG4l)$-C:sa8YGel[E4fDQ]Ae'+?=\I%/_mX8s$kT>@XT.9GaQQI`!)R&I(d&RX]AIMO6O3kk
+N_ai>3Y\fW1!=`aQ=Y%GBDEhhJM]AR1/oX*X5-+Z=a6XfY.MhgEqOE3h3Mop%:+Y@#*fo:-X<
+(beScYY2uRDr4#u`YOj)IJX!Q/\Kc]AIrB)e,TZBUG<=rR=fTRZFpm!ud+fs***-XBAHY'P-e
+DDEX<WS&4jRK-*Y!ZIgF1]A<M,::'C$VA)S@M[&h-db$feNhGRUDs;jaFa.H'Z;um\JU2&K]A<
+FRtIe$RU6hi[-B$d%Z'm0qsJ3YrRg-4*=SfY\'bl'T9Si^t5rOj9N4(Ze[r>010![kYjM312
+,Nh4C#d$J3f5f;W:PuUu6K[\:2+2R))lBT:WQt!WT?(0=5%W?r)Zh's025(Z:8#&1$[P^f1^
+^>/[]A6Dj6+f[Yp(5=TcZrCF!E6>6sP'BYRYs)sIfSSZ.=MLe86O597E/<]AeikYb&#.##";N'
+?P'dMpW09d,=8)+]A&LEc-X$eL9CqjIV"S;p&/1_m;+1Z5YO:KJZ>j[JcGg\]A6(;=Z"Q]APe4U
+Vf%(j>2T-p!i4j/&teS5FJMoMMB#4Z<=5FW6LpCe<(/i"%&El((I_5hl>rY,3M#j22'5K[ZB
+<:"OJ,)_?-Dil%T`-4]Ai3JYpP]A1^Es-ZerU#eJZ2o%8hGX/Q\^L?Dk^c3HW90AA1VGQb.gFZ
+23.S_o29]A2*ifgsE#\NXb3cOaZZe;mZ62.#40V(pklVBBcfZ0nC$.N($ROn&bBRk!^X_(G,^
+1.O"WmoAOd&Km:?\;]Ap4_r#"iT+"#,oAbQIqr$':<%#-l[/$NQN.V.MY;[PbO$9bY>@djO99
+dB^]A5$T2$hHR3t>1l[5ibE"7ho1B)674CE'h!B/dgh&2p>29Ehpdf'27FN6jG6pk2fbCj2((
+gSpWH5:q8WrS\!]Al@8d2AQ9q+13rUB!kIZEGlHLk`Ua5&hhiYYT5G^p6JKh:9N1"ng_[V?o2
+plP79FN+`iK=Wg@[ngFWC]A4<IJR@IUM_aV=bR]A"7XD`]A`!fVgJ*G*:iI3(J$r.]AK*U?Ic0=i
+HFjYAPDA*D_(E;]AP*OMEL's37Gmg`K*d7iHWf0e#1;icG'i6P$iGR7NAFe7P'FG8(L=.AUKM
+KW,[CV!IrLrUO"`4<4u!^H/A>@3@b"]AEV9]At711^3s'9S\/`7Fn=,!q+VpQNLDSr"2.Z+0JA
+WpMNhW$Zo@3#<%d0tRD<A"l;d1koueDi/k5%\i3T'Bk8u[qKl)[]AkrtqdSsBAC"Sb%=`/kK0
+@^FL+E>kAtp8:T%#!BEiDCDq`$^Hl6Kd_\X-4O9D^O&_N;Fhj8EeqFOiqBb"5c[mAk_p)'K*
+\6S?jPq%Rq6MX4ZeBX8?A@5h/a#Iqd'3<..1_pd-)_%lge'4^<'@alud@'1G8'0eH4_KQRSt
+K?-cY@]AJsJ:qcfU1oh3'OB)=0[UAdM4hWE8c!AVS?)VU+h!o&;f_KsWaCs2V0,O*,,TjdoN$
+C-_qBbaDO#FZ<f@Qrn/W.+86kq+?IdA7A2!Prc;3O,-cD[XCDH*(E676Pg@.7Affral1<LCK
+=WfEN2ne1#j[!,\TbM5/fuq,oU9^62BC/:GDgX\h^j\N3>!k5<),a@<e$f7*KOs74[8=@N*;
+@1d=TWmCEM8kOFCmG(T$s*8Y(G*K,*WkmIC9>jrK,-&n86I0[\]AEM,[$1e%?*^kh(+W?Y7F_
+Q@J/u;$6^`'?2J!g$fg#l[?0%ce+[f!HhI*=IuE<*LLce/cAcLZ42>&)IL+d5/K8?21m*s:r
+$)6oQ-ht.k1lu#F=UthDR>4m'KZ$>E3j2eKp7UI6\34T(MS2$%u\beCtV(/aLA]A\'@oh_i?/
+?87<po-#Q)u^kN=@)KT8WX`#2&t'qZIk,>.>T:,!6Z/N<-l7OF1s'`A*f_.+7i!3,Q7uM[hZ
+ef`P4X!82>Tp*gWW6Qctdq'j)(?V,_2/kUnA#XFl6VFQV(!X`D[`n%&QGAkQHg3UEr.>rC;$
+\,"es''fA\C0M5TXW;SES8FsJSt2K[j]A%PL>Id$Yh4]A6\5t>P1TcM,,6(B<0IFQQP;Hc4_9p
+R>0Q`Y/Mn"N>S6uC,ndB"i:TR4NPkUg^MraX&["it=eaQu<=]AVqF&03H(Da7lADX@)"lUZAk
+o&aLt&Yd``lRaQGf`ZOX,=WiI$7jd!_-tZbmRmh[.gVa&J0Z(GA6TG*L[HtC`cR=?CI^*6R#
+M'VMUS_*Qs6A,H_gmcT>KeGnTt#2Qn*p,[0\bA(eSB7)]A[B8)\da/PrPs9%K(p#l"aJhQrpc
+lRn\*gn0E`BKa^2MPQC\[K);LirB]A#VkU^kIolnNh_FEbn=mXENqN67"_HYaL:[fCH]A)&dbl
+O(A0-UA*&LW;3p)M@0iGg4":R?"=%AJl!&C^Mn!F7kK*?1+r&tcd1-jV1W#n2>YT7F@J[g=3
+j[VE#(cFE8.p.rSAF:Oe2GgRNHt1MZ6MX"UPkB2cZ[aZJ@BdNk:E:aGZGX^SW^$^r8bJF4@f
+0k:cbs(B:%:$u09%m#7Dqs5E/@Tc;E4oLp()[fD#mR6u5k1br,ls+,heZH(+\!seFBKHB)7A
+u6Q8%3T=33W'\V+XnPRe.7db0g?h-U9!XTi0#7LQqb;Qn*j5YBes:o@ELmpiJeTk;Akhb5M?
+QR[/PSukPGuc;[%ucL6H0.jQX=YasLsi8L!+E19B=/(8M2hWL(DAfD!XPBI+o#b5"%R@]A&9J
+hI''H%:c!F>9?><^><^N`@'A)9jN.s`ICaX-e(C4_b7n2_S_\Pq*P?HM.LprH;"f3SMH:(4@
+;^[GDID/]Ani%$jM^:os1FIe0ZeZ$bK`-L-r&+iG>'GBRMAq$4E&mf<b4bj7SRKEa$!\\V`Sg
+7q*Z7@.)%"e!/H[TnF/o+/s_hl:514]A`?4gW8#Tp:Z/p7l`nBD\$r\0Q#s'PZD\R*IRPA?(l
+p&cRjL$&gKVl/E*d$'t^GW?N)FhrPbB8">7Dop;.Q$(5o/1Z!$rHM&%EMh"q;a`E.b59G@&;
++R_SL=LJQ<*T4iX7_(6X&)(Y7.B\_HdikN#9;kooATcN'aEb</te+p>Xu[uMD^l/sMZ-muY$
+eLDX$/cpP$n]A52Kp"Rg!2Ms-,/l?'[0l4>M=@GIKhiLu!.#JQunB32)T+gUV5D6)Veb!S`b.
+Qf=%e;FbD:QXCPCE:4s+%\_+N+7E;!3?U_uSE%latrgp,tT4BWCro$5Ra!eeGP!;*PWC&l+3
+db;V`>O)@1g,Gb^BG[M??LZba7lCgo'E=r+b=@LjTM;n&"HU%oUBrj#L^OF'XoDpTn3&,DH-
+##tp!53Xte+(b]Ap-B([$_g1k:02?[4;j0+)YiU-E<L:VEO\bS%KoPE(NI9/d,^5E?&.rf`ba
+mpJX:[WK/T<iX4,8BnN<D!AMaN7s#%(O*ABu+pB(VLZjR5c-I&TpVmU/e;Z&>[S_SS%a)1jE
+`')sbcHEGGFS$58R1"c'41p_3,)G$\'[#sGIg_KhjkF^mcOkRhq;2RCV$V46?S5sh);Q\97u
+g"T",/sL&-NO@Mb7#30HBI%mgFN0#R\M.,UT16-j.Eq5n]AmKm5>i`G8E,M#SuP;UPX_P^\EB
+sTX&cd#;8Y&`ulZ[IP0R?nh0cqg>e+iqu<s_R`(9)rl+X)#m7L:=3rN?)DV^!+"+'06I6:fE
+_[=GZnb/u7*(R\,DEBMMp8UVo=]A>d/"qd4n,6_mHF/H^;#G->A]AK)2JXs)LD9<#=b84`L#9V
+d%jq1m48\Eg(RLqb*3YUXj]AOXShcse_)c\NKDr8RK:@RMe_M*1#s-IV.!mk'Faj+iRn6Y':Z
+"K8/t"6_*=bel-Nb!0QIZ%&D$Q6jl8$SNDJbO^!q)W)Eg">u&@2]A-c%6P1O=Z>i0'AL#tCO/
+ZC7b4:FD;$bD)U^-^&/?kag55l$"Pb:=i*iNM<?07n*QoohI$OsJBq6'bU<L?ZMYL0P5+I4[
+%]A<lfN"&H9=GNurG(1:u^2#g+B1L,Nhk2<#i2_&IfIY5mqRk+GXrJ9Rr,KsI@I7&P-cI1\FF
+2AM2))u@0F6[4ZMMn$L^b7^0G+dUls/_hF]A3GqKfa7RaIdo$KI#Ru]A5eJn3NVHkImVQR#F-N
+2[;i<XoQ=XL.SCU3RPk6jms$)%,<MkZU3@Y5jOZu1GZ$oQ9r_S>@]As$^PB_lf`+lrt4)O,o(
+(;(Z1R@RI69eBEMC&\8>1>VMG.p]AFHEm'f5ehY(JLeo!p4N8L*fE,u2,P6(<F8gtRIK0l$Hl
+.mB."\f_"7#Cood!`lSPHe\U*h[<Y:7i?h^M8KURpqhZl&VdM:M7L#mp;2Ou7Cm1huh,UNCF
+G(C-Bo-8e)%[2u3'<cg<QmUmT"/g>PY)Q6Wfi-u;XS%1e:IaVA>Y_@KH%V,+A?o(QIOQ1.sV
+Y6g4FF.T<70[qVnQ"YWP,Q@T*'=Vkm.Oi@8+'XL3SZo^PUH`f6%ObA;QnNHN-0]Ajr[ZG"?U#
+l6FKP(I8YjnYEF.$eN531VJuUUeSQ.>&F?Qm>,*t?<0Jt,&`fK;\s7L_;^hsO4I\]A5".W:UE
+%!SZX.*gd0C#>Nr1aSQ:a`T4bL]A.<c7Yu7_D:TI_8,E"Ak(h%l<qiJ(3Z8X4Nm6uT9(Na;Rj
+31V_>"K.f[D7@o%NsS&AV(V*Q@2Q9[_-$'$0HUfO5rs=X<?n9XLE]A8JDloF=MC(E-Co2`I(0
+I`"H_flIr3Zn2fCSoBZR<.gGe$+m7#k&l"=1jVofb3q0UKM5MfkpoVMT7'kai$&3_G.$qfkU
+p2s#W@*1#]Ar''T:C!'YVbUHu9]A[.S;194J)gaDKh<>9p3N(FkZ'uju2K&E+[cM0"K::$UMZE
+m`D"(S\[n9#Sr`b0ME4b<sbJi:Q6Cur9[6eRn(2qTTPA1n2/%FN9'i7[c;i.@MHoeJZU*c9S
+H[W.F;/#'Dff)SL-X-_^V(efn2Q"&KdQ.,O>V4rn6G[k,>GXaDqcqmFNJr:\-&JUKq-/Ro59
+YFb!aV_]AFe>&Og_?r&PftnIT+P2=m(?j?:bgH#PrtTd9s>ZRB1o5cY=oGhadbJUMR5h0eeiJ
+i4b_`n1'=.R3,&MkfW<frb8cuo*;8bYe]AajOpCO+/9J?GfbAJU))c/PR[6lr?,1k_fl_gS__
+X5h*<?oE;2BHC0fi-7olJbHjl+J0)*G<i9-NoQE7C'L`b\Q"%cb;-Y5L>mBr3RMVTT7_ORa.
+n1&&Mi$*3J^(3)%S=MS@+g19&(B*)gWnmjB4?]A*85W=1o[TK*LHA5,NRCHtNG4S_AT`J_!$V
+Tiku]A0O);?#Cb*O]AoJilJKZ^#c931n$=oQRE1KlPV,HV;-Cb3?Vo3]A1]A"\E2)/h_Q6AE4,lE
+Vrs)dg[cpfZ)b!=4SH#GVDY:7K'YU6om\LW<U#l"*N^HJZgY9]A$4R+DYY:bjj[q*_+nR?Cd;
+5T?KVUYo3udl46aI`7f(h@+aZ[*4Md9EhFc./SN]Aro9dT9,g9-]A!8?hO>1^`tP@b0+lRk9Y=
+nbc6#`O\Ei.-U!jL6tdPOBl``"$#278n`c-J("#$YQaoWc$q^f"==J08;M)I(($T\7Bkq7u9
+6kK;jq+WIdc(WO-S8"-_%gUF!q6s.Ft#B,,_\D">#GKPp7/lbXd.S'Ome1nV,#5&c?f+eN"M
+S$@FUo(KP>kiOh&TXJI\n*JS;NWs_TTAp'Bm&[g+AGgu^bFBO)P+q7`1oONa]At.`R2J0bad`
+tOS<*CX5hBp"q\XnluifE6Pd?,`>k6+KDZn*i#^Ipb[XCuB]AF\Qm/]AFOU3_iXrJ2^u:*URZ7
+F)5(u5@UiCh-<dcu2W^<Ns+0R`bs)a_d:MFA4D-FfC+1rJ*#'*W;SP_O[:eM8XfJk<Un#Ms-
+tXcV_$!]Ae0&Jm'$VUdj+.MsW^89FkW3/aD^7OB#LWR;b[r0jTiZ\''l<QA#Kj?r<]Ao0HKEMC
+D+l*gEMcfW)B]A]Ag&VX'V6.CAEiP<U6sr4W/JW%N'KS_j0j`C##\k:V8Gi8Irq:H,J%CBj%r5
+EH,2qj\iK?_d('UD:S3s]AMuBr4lCJ%"*ZNH7rqlpn]Apo\j0DJs@k(6B%&l1/An@Kd!mbIb!+
+gdB1Y"`Y2"g90/bpBm^!@fuX4c)ngKC*-4'Q>D2XuojBI79,$jc!%W0k1;;;B6!e'Gg5GlJR
+G[.BTUO?EuMSFLCsDB!es7fNtPelgf`Th@'\s(Q%[I'hi^q$tg1j:a%g5!-*8;[$E4-51t_E
+JLmeJ6E7Kdej"dN=7t/g)SOI$'-X$r>+R>m)VX_5BdU^XM+"&;\0aIN*as+?EXI_(L`Y%CPB
+6'BrtSmI"ddT+H=:!fZodQId@B4LnN3(?gCHK0^>c33lo+mg!4peIJNAqlH@D8pY(InSN\W(
+c?tCd%VZu,e[$0Bbdc+"?U'Ce#5^57U3H<np+M3RBs]AMC[j(0f2`FQ5Hmm)K<*"H41>@>:UZ
+F8F-.bY<&cEZWfsW4Ge%5!77k'db%E[bTk$&_"cebqp/h.SBrX2"ACIo?>g0$lH-0"RI633"
+9q.:^Z915>K]A$N"QmHr.S1FR+em5;qk!bDl2T_:q:WZD8EV@=R&"Zr.]Afj$UCg8Y5-BsI3Tg
+2IU>oEZM[de!!g%=_^a'EqM;S#1BUU,aN:H)T:sq7BUM.:YLidC-eu=N:@3'=pp"`.oiI)h:
+]A.qY.ZsBUBZ829&s(:qILV]AhI]A[?&@!H0]A;2u^)Z;c`fDJ@fg8n%25-W>iCA'`1phD%g`ja%
+$hel%$s_LsEk$%cJcqJ<mH%2Me]A))JWp\DWd-F2"igsFW,.WHp0fJl1QD)3`(37kHa3<6ljG
+KSVg2"gGrki;^=%#quHgd:G2Q+8cP<>5/k1'r9dJ?H!&qFL7D%\PKb?V=-<YD'.0J@1P$K8e
+h[ZXO'@MdRsJT<%q0G>@Y4XmC(@_8A@MGTKR8(o8,Vpo:)<UOBsg=nlMY"I0C^Qf6hc=U^e(
+/=k%(GB1RLALDLJjf6!N.:VcGs7bQEXq9LP("YYjF)Q;h+J9,7]A+W)e.Q#]Ao:^j(S(1':*eM
+&b>jOM-F6C+"'^0+L8TnX69]A+3RH_FT"o=1:U'YRLgjNN"g)@9Dj;K\mW8h&[SI<$?&\5'j'
+72lKUbBI3>15HiK#PFLH!;L)u[c2s1]A/40C'']AG41F_3nZ>;QY,MpE`R,r6s<Z+&Ac1na$33
+3r87jcr\1FKqQ#n-:;]A-_4[VNC5T-NU9LTAE<el4uP1:Y&)Ji=#:I>.56hQa9$BB:S6OAI7G
+"qqeU3/`DARS6VS^0Ep)Y:n0oDH+sNTBBb`2]A:n\QSkKN^U5^[gg<VZ^Q"E^<%^Ud7(nHp+g
+A0++(=BbHITG\%pNsrR,EuRe>1b5\)`F`H^;IQG[oOc>Qku.UQB:XX1-?e3eM0FKqO%kZ'QV
+O\L_V\=Hh$)!NV\0RS?M_<%kZs4c`G7*$C%HXaZMeqi;[*d[K7k`4Vb-U?QD[lbi1oL.<dgf
+c3cGCh,mHQ32mm/U2QP_5XTbkhHlUDh(mRadrsd/?):<R#)#OU2.3U$m'2FgMK1O3/C:iUdB
+6^%Xp[2hBkQBFB@^'AYms%c=[<!i?djgcjV?&tIE`46]AsJqI`>lLgL5U91;r5o_+n"!HY$]A%
+O^2Qg(-9;.'B61Z0qPF=dc2qBd+uM;e#AD1r]AVStIepP1`\tGFlde)k/?63>Mi=b&C(Hh*l,
+<;N1q\"=_NY4roj9)N%h`f*hKDH/Dc0n[/R`G)#CDs[7\,@fc1pt![^g;)`]ABDi'IJ/dl7jj
+mW!&GtDHArg(iuC,m(n==U"_<&H>mF[4mJK[NjT/KQ-7=,>=Mpia`*#qg:uP]AgZ!kEGPVQZH
+.\8\./l,+SM:4.!k/J[i,.%gNL&,^]AfZ++_#jaW[7\!Rrj,:GqFl"IF.82-Q"n*$(m@3s44>
+1h"-4ag\!apOA2:HX!\gEIKAN`b4l(!Q9qs]AUHk\Xo=r\ir>:o,_e46gn[$)J@ue?KF_)^Hk
+c"J6E6pD7WNUuI*s;sb"u/oA?DdgeXn-b3RS>Nj*`\^r;!LH_?2hJc^/c)DU:h-[5S4eC&l7
+m4$)`a8RL!<rP6ic*.6AY?\\84*/C!?&b[)9[(X*sL*GM!f]AUqE\Gd%M?>[n]Aca@&`7-<aEh
+DUc,5#H#F:NP\A?4/AM\f(;JQLVno4-$2X$b?lW@pTA#NRsL;$ja9qm4KFd.Q34;R8AO<f'A
+^!sG@G"\8$%HnnTFG*cI:)P<@OuaJorM$4s&^+O\QSmI2?%4?B]A(O_O"BnYo-Y4pFMMI.e_f
+biGVu:K::tHmH17+]Ago<d8?e6n8Nl`L!nT=<WK7CMtoFnt.GS2TsX=6g'=J9WB7oOT6u5X:I
+*$P]A!H;B,QjJM_LB)QdPqMU`*AbcO2Yb8geQ!EHTIHjZ@*cb\(uckm^ieh)0k**_N?<^<MW!
+N/K\2JBHI]A-2M=dII0A_H([eV1/^_!V-"=*!@u@]Aqt8b/Z*"ho3i:@M"Zrm$`?8Rnq.UZ9Tq
+aIka5Yi;DGP8@XA$`W6-pYJ5r39dDec%)?7LMg=bL3l#MOc]Ao4Ro;X*MemhJ:I=$fsqHk#]A_
+J/VG`*0<Z_lA_EDC\5i*^ulsc*]AmKE9?$'(8"Hce]AA!)t7idf<K#c6?DS!<[bm1-f[lnB*lY
+l-i[OV]A4&NGTFO^>(%>8L0R)**S`]AmD\$%I?>l5Z=hVciRC<Y=7_rrWA^?%[7L)`cGHZ@3O6
+)djp_T0C;_4Dp7VK%s"-.q>WlY4+BF)S$S^?,/#IgebKS?AaY&S9[1A2B`<=[>3<2V=-[3[!
+Fjpa\i>h%*E+N-^iWN"02!Q7<(YrWpc^3@Z=isF2X$BBlVZpN@"4@3o!C^qq\N5n#OkHtgdf
+!W>E!65psR+9S*D#q+$ZXj>@Ha_q=8c,qBZeM,;D^E6[,pDOBQ&^^trgWhh@O*</YhjZ0Wpq
+ni1sKp,8udEs'^n!<"C*EUTG9+jZiEP+TM=-De;s,D+bZTQJ[e;9;8Y[(6eHMZ*i&nVg#Xq=
+T*HT7LC2<(<>F&X&7F%gl2cqjfP,bhP5h0:V[M`gPt@%nMg`#FXd'V]AgibSprF6nb-Xt"tUH
+5=;pb]A*%di6i`\bF%WB>3M`\F8Y<<WHQeU67qDCjk"aksu#Kk`:Xi/C7T;:MoKlXr[7_<B"\
+J>eTQ_]ALD`hZML:?8c#%H/+NiGA)rBLB6ON@RFDA)dGa"`r]A@HO1VgY7X'K(cL]AmLT&f#'&s
+Q&j'S@+E+.U_WjcDGDOb2irb$Aaf_NGR4@*;#eFqKc:h80"]AN1nQXXCLeV;\*#EWbID'l(;F
+J!O.Kk/Oht>\!/YTq<G^%cE?Hn=TJbJGlOlCdk&"#'0m'^$pLS(F)N"k%$5<4u=PD5KK?hm%
+mLI#_pTE`K<ac(%B1rZf++qg%TDpfYDcn[>/XmO0;!^s)ES9ReNH%(N&]AV4%PSgQN+7>MM`1
+fCgE,$%hIKGH,,fO%.;r2PA8l<;/YImQcnZ,Zl'3FO)IIrJB,,UjEF]A\`c/q[+*oM7mY5m(S
+Ku@J6[8.9k'V3iFsbLWCf0A3e3!FLN"F,n%"%o&2U.4W_!&E+a%tjr-Pg(/SCp=i>)r'u34P
+K,:C"LRHo$s7M^XXbCq@g;r#.$c[%P^fnFF+7b'$:?a4dm/fkrfR!A?Zs2"EfH<T&fl@8S,?
+)f,mlRLccQ/dl]A8MOYacfn`VB$\SH]Aal)&6$K"8`22?S*UUu8G@9=i-INcd6+O0^@cr$m^R=
+!ICoc1;)agC-9%nue:TJ)-(cZ2Jfo?KkIej;RKoU73;3.C)8SI(mW#gFFgMXaZij!XWPNfjZ
+<N!PcYSsV-9]Ata<4Rhs0>B<rV>4-ha-cU>A>ndS'_eQW.$;q:hJ:X0iVp9Qk;8Lh;3-k"_rK
+/+O7\D_*j9prsm_Rskm@N;&ql&JML*+oHQXY5uCgL<O?nLC[_8Ksmjb*:=YFWUI(p]AOd(IC[
+>5TtqL*HV3;S>"/!d(6"uaq*uE8s'G*q7?;GYX1mIEg2._@_]AAhAfP[t)"G:tI^SYc]Af13WO
+`,djnLBF=1ER045j,/EEf@"Z[-^$D9ZQ$SH;I=<kI^Ae&K1`-SI;T&(CXr0EaDKX[&D3t4_p
+jCcfI?,0=#Cs;P<.aa-`JcD"(.ZhL[a7g?;9nbDeA$h\=V2]AT(-.5.#oKWG"jknSZac;2eLu
+n!9=pQn8*;r!HIFWoIs$H@F]A]AO%d%K)0e^,gI3+:2eYQ[qmDN(aa6u)C=7-Vh0GB"/`b\bj?
+aCSLP)nkin)FE"]ADRc-Pqf@qBg`o0%FiWdpgTrrC9VB^#b(!'IN$V6_;Md[\1jUsAmQQ%For
+]AW*ZiJtkE?<:QTZLuQ4gc'ciL(!GV#tfd!'h\Y:CW6%b8G[A7sFc4]A:&/"N*mCFM!AXkR8.Q
+'ISpoh+^NmnX7$)V1H76=1%V78Wh&u&sRsVUOMajf47[SaS,5;iQQ>36E+sTK5p3_aC-OGCS
+(Xmj5#)cGeC:JaLLC.V>Ze/Y$&VU02I"f3eoho.ECe#EsJ1e1s**@TOrXLMqQiB1OACRMkc7
+B8$I4VFkSYapEAIQ`Z6$IjrY&5pM"*5mg9X4)4cLPg<>c>?:!F@]A)%8q0CdTt+QuUEkAc4cL
+7X=\9_G^YhtDMogbJEni0&J+)Gub*e<$gt-9g,OcH0QmQI[1M]ApV"\i)QJV?fQ%m4/jI04I\
+]AaQM<pS,t^*oNP-4QC+EB-5sNdcET:%c^rf:GEP/:6achI\)6s.3fV3edV/6NJ<@E>>Hbeg[
+,e825"RaORHB)V[%<D%jr43oonGG+Qkk8HsDLUWY!RSV$7V:3'me\?T&B7r[PV,?T8Bap@3D
+JTl8'ooUFaT,bF("SPADo^qfnsId9i)btp*$SQ2.2`.D-$K0FsjB*8WJasGD)NgV!-4&KU(.
+'AB8RCAb>o$oBok2"dO0X,Y?/HqV-DC]A\d82oq&]A1@VL:&-$-FAk@/,2,nApZ]Aom%__P@d*&
+En/ZGB.c!LQFiY97Elh`/1Ih!tJUi*D1L5`:#pEGktY>Hhb'Ur4KO/FV$s16CToH($Z3-k6$
+JuB+Q6-IPu)@\`1/GAW^?$F0=CSTuR_9a?(]A1KS`ashUBa#o8;4eU#1!An=&t>q5ZZb)F(#f
+mALB!aW5htIPQ+lfXd]AqjQBf^Ejhkg;F!8%\U5-31^DOm23QB+4J^d1C0a+U^!pQ\m'g%Km<
+OTL*8'cjd'DC_CVgj3GTkJrMKjY:DiR0[^,7=ahl*tF26A]A22.k0oju97Xen1l&L%IN-?)d2
+=E:4"$,=sia&6ol./lr,'J?ls\k<s!X`mA@"j2qFuTq'I,GPp1`G#ZUSB<>lVkMi?@JLd>)c
+n28"1G=JmJ0i*^[f#:EY0D7,==k3[1jF1#?,o$N["q#&M;t/oLC+S[4tsHm"<I[;g?7eQR&9
+ror=0)uq&Z[KF?aEkSG;K#IVZ2ajX2(Q<p9cml4<VUm^JeVhFd[!HNB]A2q9B$TIV2<Mrt`>V
+o&Z$.^.4KkJ5gf;]A6[AhN,1[QBeA&L4oCj1Ghou%V?([$?]ARQtmZGJ:[m#"Q\2jL.%nAJO`P
+VfP091.IcN;.6.5fqI?MiUQ)N9\k[&.Ip*igMFRU9i3KTB:e-b9*V&8Q:PkMP(,,S]Ai5r,lp
+(rP!VsQ+<2sWEpP%s/O"k:g5ds>0ZJ;h'STDe()CZ2tf:=M$H_4N'+BRm'(cNk\4l08slj!O
+XD)TLKD+-9T.^(Q<sQR#]A-<!pd'hi7M3L\G78"jF?u&UaQU;`V-1K>+AZT!:u:lnPC_iOG[/
+pS^unU`B3d1fj+cc<ki%j,G5g<QOb_f2hbMZa"LB<+%RnM27*$0IE=]ASm>^J"ca,t`RYBVYF
+j&m2oOU]A$f2r6C(V2*g"P4\H72"LMJdIO6VeKG[,V=Mcu$1%Rjl)lZoDH]Af/2#GU856qKR`B
+qSWWM?$0-a!"uBB4534rF)6S]ApDFB@QkB&42<,S62rCq15F)gP`'&d(;4@2Z^S)=q)'17bF\
+Let48SLbh.Lncf>XR40UJar+d]A&DdoNiHR/:kP-3CCnkp!*H!siq7Bh5,`l=Kaof+cfCh!9f
+3(5VH-N@BPMga6#fGA#d5-N]Ah,Q$Bknb$_Nc)!LYOT0@9(RCB.65`+q-cKp-RdBaeO[W.@&I
+flbh3.),jW3_jSGm&jeI"<FcPb!Vi0I>)8!Xke`p&K--6eae@@bmh-_Sn'DBhbiu,<Y\1u*m
+OC@q5&jg!Sq67rhOR$Z+PYoMmB",Br.$$Rh^0LKheH^<:Mi-m"hRhfL6WV8u/!K/-#K&(q]AU
+Ck?le7b(A(T+Cj)S?e)>]AG)n>D"X@[gS(CRgP/h_Bc=h$M+"X-F!IITXI9A@lAkXgO[;p$Yq
+0Z@S.ohHCR=lTINAMe5&","pH`Q3>,C9-cG\"/"DQL/YXb'j*g5dN_`;C3FD'O`@4>(!o</P
+T=WGl:N2tSo3-U>%R]ASi)CYW4TcBIFae'FoN[]A:;JQK7`$_:N?(d_Nj`c/$JpXP*#tDm_=K2
+5/]A'KML>;_gGA8s:C8I?;Y#5]A3A7`!niqJW$cdm-FMBUJ/m-)>Hsb_#OG/[Z,4>^V*NN3hh,
+`K3sR08oq:WEeW1Lp;KJU8I1kHm]Al6fjAeJiIrdMlR<O\CG%;s=JF7_J6=sSpXOZr`XE";(<
+,Y9EUg@l8i`ihOZlq+=7B/?f]A#=hrF\h596h!]ATps.Hpq#BFMC<5?,Z_-MNrDi1A1>g%Z:pE
+$&+An1='8/;nsCfrL\JCe3^eI\ZZFXlUd)mNBkMNRg1@6pg^t;%lCWouh>3o]AY__h3ga6A(i
+EYV/\F9UiQ>dMu==ian;"@f-M1?[ubPhnNmPb6n!$A@EL;Nd<U)#ZC<"^Gl)NC\Td^!<O2I#
+pb(7"f&8msL;O.2DthoXD&NmA9?OC5bur#X.i8bpUD,Z^m\XK%F<V<r*"TN`J)GZJAc(Et-^
+?_C\EUZ9@B6]ARGM-\toT5!9J2W8;=l[n6Poq<Sd!FM9*31e)0@ATCXDD7."T=)NRf?<e0;'_
+Y[KD-[-AC]A.;SC>'ph:EbYM%f:8L5LB^jn6/l4;r3VX#'S@Sf1j6QOSWKq,LN"!Hqrp)q@W-
+tE'cF(R<*Il.!H+fLq&[Wl>=Xk,K+E@;/n1J!mO<-bLU-*RLKnC"Oi`=lj:/DVj&"DRl6dIK
+t_7e1s\o@H_.rBmkG,\$3tB"fk">\S#Mb)H'rY"3WhuYm*VH&:H,B`hBQBFE&/qmD,q3>e!9
+3sF7C]A_eCidr!J"#sNo-l&jF=X[jgMedC@Udm2/7DI\SPhLHqYR0na>9)0.A)L27Y:Z/F0^!
+l4uQnXfJD5^tI]ADQpp:!9lTN\??5ECm0<VKPuEq;VN$0`\u?Ch%,MC\/_D6RlW([E$B-65-"
+:Uf#&5IOcQU#`429;,eh1Dh(4)X?<]A.<p/M4-Uf#VUBZhrLN$te7,@]AD"=jJed"pG@qBJ&18
+Ficl%bE6GS&^Isas/J1h>MdtJYS:)hk4K>Pcfk^9%cGDfRWP9%-_,#0!STUpbh=X1^d+b1c?
+hh<9+!Wsn8h-Er5sA*s_<u%kJ5e+U0/e<$;M5.#G"Al^CgFqsVnNHt.pcLp^/bP?o]AuU)55:
+<+-_)K*eahpdVbV`[1lL^&[8MQC\GU7$%')5@\pB<a4h]AQu,Q1e_,0!N:LL(b5FJAWbX0QE.
+c:4@[F_55+V^PGtLJ84lcJ"h><Kr[#OL.qif<!*$Ho8S;qpTi1ql-m]AhdRoDD\<aZ=Y+8cl4
+Q4o2pIc_Mh%-DO-nso5><PWDW<04aUID]A$*k$/oIkcn0RNs0]A,Xh1bkj%]Af"*!&7V1n<om5M
+%DJX2Pj0Fl#42Mt92;Nn_n&ardO$1l()5P/&GG*?+omW=DYG@qb`3_@:@seAW/Lq\#lYYUNG
+\.BEmL8eRfZWZ(/oa_/.bdT.*.(ta]A#dSbY#9:;qO@XQX-`pSR2F;s%e82sQqEcSr0&5a2dZ
+pq;JfXf6X:pA7C/N.R'p3J(f.o#!6m^(@72dG#U-&dJm6pMEbNOsqBOF-]A0!BEQ#LDfICM^J
+%]A7+&=mp_IcDq]AiR'dn(XuBnT&:uo*%O$o_&e4f7F,Bu.D%7ih6o^T]A!]A9B-G*//@Y=NtMVj
+b(Pc_#B'f"u?m.*hSF7=@*U:TXAM0B*L@1(1eKhD,MdB)T=+MHKWB?:j5(c]A`[$V"Uu,I`A*
+G=gWcR0UGr/9d7mZat;hJ0em":biFh^&0FA%@MNZ(4EP=4Mgi5_qRiM%DpWN\]AOOnsJI7,Ok
+dEnL.s?Zm\u?_;lFNAUNO;+:l>nXn=j>e^q]AG[O>A`.B1F7,5_`)osqNanoPE-pd<Aa8fZTd
+P@:43H.0M)=_g,g$Sg/q\/6=DB)`Q^ss&I01uEa_:g@!He*%]A7P7o;^DDWi'S<:fq2ND;e6\
+r('WAY3k*(FriSmWD&A@HUP)pSpKMQQuBR2qP3QVW]AE$!hoQUd29o(NHJ,\6Y"CS+"1P0SF8
+jSc5*sB)=Hpcl29&kAJi?Z?Ag,,L]A7G+J#udp[,@95*]AVCOp%N1nMWJ/hlC3DdX^CP3h;B"*
+\7\P:#`1uC*rUo)!+,oblg5Z;2]Atofq\?a78=u_.M>&VH0nh$oVmUY7Qc9Uc%VsBCBh9*1Nl
+1XZ(8_b)[W'298IaPX20Zu(1TjZTIAmd1d=n(q"PKqM+75J<GM&`X&i^?]ACP^PWnc\@Ld^u5
+BG<SKJs4!.XC*4`1K9G5fZWI7ZoB7_)$#PWud'b^*$0suOu/C@&nrm0eFS7Ii6d:F\nD:1#U
+j[AZU^U?,5dSOitIrs47Z(AsU#h=dW2l[9]Aak7A"'Q,lEAm.BL*=9W^Bq/EA:dPP5o2d`3/p
+6GV`HI*3UhN3"(Pbn:^It(%cGP@l^h6t0rFbf$":ZFoi`;RR3OsMTq!9.tWFsR]AM76_i>kW"
+hbdB1,iG,"L]Aa7jJJ`&;jIi<$mHhJ&sq3CX;]AHa`%s4Zoh=j34>M#,3VR!GEb@kXe(4ucFl;
+g%"ClW8SZ05_sYT?1h(hM3Imr7Wn7_6_tQ3oO4QbAbL!,`l=nj-d5ZXre]A:Xo"2Em?^^t5$J
+0$05t*;R99K6oOLO8;hF1Zfm,a2@"OR[=mEN)\a8ElL5jZIkN&eL%m)Vl2pS1l8!MFk-%+PV
+:(B"WWH]A');-i'+>3>ICMUC'6!Ki$N8n$0n0BX<X*IVnlY@ZR>7TjSO.35tBnEqcUqUVYfQt
+)h0i7N2jdXi9jYE$B<,HBtEe*UY4KJtSaFlV`e,bE7p3tnU-+a3oMS`O&d5(6TEr3U7Ke.f;
+`9[TUY5QCc\!+Ln,Uo.9c^!Z4<OH&L&H5f"0\rTjNkP$>@ZA@\`/2>cJM:YAZ(q7=tFFKEBk
+o$nfFcX8I'9M#&j>8WaLbm4%[[]A7\=l2]ArhL@BF^%X%[o2",cC6q8)Bl5fNX-<*d.7a0'jT&
+XtUFap?1b/rGOt;<aa*"i-?YAmB4XG.('W)AD]AuNZ=XB*W-Wk*s.o=pi2\Hf*lb"]ARi.Q0t&
+`l`cXS5"HhLu@@E9i8'SE`ELX>-BT.^SJb,ZSq'><*DI)o8M?#ONW;81!^6g?Y!fDdd]AG>C3
+3*?pNg",b?.*\1bLIZ=F66jJ>@RQ-H=YY3(<l@$2GS?)F#G)1RJV0%3.OPq,6CI>b`WmBqMI
+GnA^Z2gM7dClFe7Pe,-8nY40\)D`phkT)0A]A1;=%U14KVqea/d%ASo_7(Ku1,7g^45iN,#MJ
+4iJsmu)79F4\#^_kulm@u&$,,i%Hk5SHR)QRenbJ6`W0).pu&f(r]ALM40rTmtrOfdH$*VUok
+OOm*..6,]AK`(A\FJI*EQY7NX1.Y0q\)0\iUAiUjbL9NODi9PTCA*Esf-#:n[&9@TYW>P6`s&
+CeCID3IO/H&Q=&CmZ?_d;Ed7H%Q\Io9o9I!/>LfA>[=6KQdsY_GZ>-2(-3L9bMNnN/1f4PQu
+iO*4UO\BcDm)gA7:[i2m,bSp+a@$e"JYO6g&ji1'4EF.E)etS0*'2hINtUfl9Uc*f0GsS9DF
+k79Vb<h!-*(R/>!gO7VlETh=p1+d7Og^"oK8//3t(3E(5B2#pC5Ng2-$'/K&Gj,!1;Ju``t?
+$&oIm_)A;[^fJZDiUnPW=q@V.VWXmC<&AoF]AJ(*KSP3!e%ad0W/Pu_E8)-=I2iZD3r86<:Wd
++rJ[9,h(T"B5pQJU(=Q/,*M1b:I-'l@^V+E;)ge5Hq3fWM#^O;!h'r'=B"H$GgTE2cY2^;O[
+N_9Zc]AO1"l]A_=*b0>9Ig0folKSs0gkVNY0.qnHlaEO+XRAlj%'C(/8&&bb^rGYWTG3(L79^\
+%=bVfYj@&l2aiJ9Z16>j]AOG]A*(Z>+BGsW>hR'hc6q3'[!nLa;W/WQ@<M:jeEcmYdHT2t>^Z=
+4WH9+hCS,K2bPGDMAXc=%&\Vrp5]A#ViiE3->[QhgucJ\[]A7b.S1."(Yb2-(JN6!?cT<lm9FH
+GV%uH12IBP+_NhkMN8u8>;9/'IGYhi$YSD"DJ"``fH:^8sF[p^3G?*mnGp%e4WRrUF+EoAa;
+q=:jtX@eEE:<`N,6,iK^($)E@.SR8d!_At4!m<R+jX?,)&a+ahhG;_Qep%J+G9a8iXF\O)tq
+j0C>eeTSNV7`W'WY2!T[`2`Xo-POipk=kRc7>KTMqp8\-oqAOCdn.Z-V8n/.jA<0s=/BWk]AK
+qbKm:]Aq&)hLB,CEPYj2nq0Ojn8K]A\**L1!;FC*^7^l2?1]A,6b@THa>f?\;/sAU@Z8cH5C/"M
+rRJqq@_Mkk:jjh]AVdSm7+1RkK"lrmY6MEgOF=7uKA.W(&]AIPZYt$*bO;2FLT/;;?X5TisK&#
+rib2EthiE#?$.tmiJOFpd?#=`GNV;:'_X_M*Wb"[S@;&M=qt:::(Qdm#3ii?U:Yg3K9cF"3>
+Hl:tuhFcuHUFdAQ!m)<_%-[^$]A2"A'>-KsCN7m@k`gAtSLpHfGu,cD:pP15<VOQZ`<iFa]A:)
+7;e=,d`P)*GR)P6hH`nnnkhmb_64jli&lX<s7J[jrDCe2eO-k=-=;n;bQ%=552_&;SeQ<D/k
+5K-Kea8gpobbu+O"F'qLkm9dTLH)Yl;3906@65,gj&>]Als9[!X(P:8!RaNeiCbTo'p)%'2[@
+<Ns2AkA%$,;GJeD"04s8OE,THrTEpKiQ4%p+h\/3MBGgO"fuUQ1Ur@iRP"3Q(YBlhSpHR\&2
+"3!aARpBSO'11e;:bgB5L'eF^>nnC$Z-3245O02[Se[9mc`\d!6U)l$i7XC>XSqk0,q,;CU\
+EV.K&qOk@/+_==N',+ZOMOPnO*j0VKgapUDm=d82\^Y6IUlh`h/W;$)UJ*l"m^?jUgAbJW@8
+"iOKss#Bbk9t:(_N;)^@Gsbr[X`C60HGZfMZ&:;-<%T`;O?@0uJ?X@$S7;D!<V@-T\LH+EN"
+*7Hn2@SFIDrd@ZVLXaYo_.KXc!B4h#S]A5BK6p-E'1++;o]A+_bIA";?oed'l-4p$`]AkAFX;Vh
+Z-X3XgMd3.sV3:W(Qm-X%h<3.=Y:m9Crf]A*^'KiCrQYdpB)9O#lG>Z/Acnps"'e`@"gq9ljW
+.?6VRs,J]AP%oKKV=jmP!T3or`We/]A/-EIVT55J"1`0M<O[/"E*Hmk+OAG<IPKY@lroMD(p2P
+/pk'7Q^M]Aaf]AP%P[DT+CquID\]A=912;M&<@IT_H.3[EJa\u4\BV`7VH?pDih_fJ.uim)>gI]A
+f7,u@i)&OAJ/B7c`gW\Y@m&=idIZHaU!G#%P9>C[?Vn1*@ZXukL#/$*42S",*ZMd\RN08@8"
+cQh]A_@IZUtQrI5Yrhm=-Nd2+75,?gl^qh+/-@9J(W9hXTj7Lj4BOBLL<"K_s?\pF.J?rHKD5
+Xieka9bt-,c3b3QQCI7djci.MO<l.rDrahng=ppfdW$!t7p5d5@s-6U,Y0E(0aF.48gJHRq[
+BI(:+n7dOlKa"S/]AYO8oohP.`qcK-s0^pSHpTWJ&KKPQeIVD?kjRGCRgf(9$[X:SZr[6=QPJ
+qP>Q<%;M,cLbli3o9'aCq[.q;lOT.s#ulAlac$2ZEO_d<<O1kRS6Q2Wr1QY"@\ohSe:-L;_6
+LnjfqNP?GKLjcFD&iV^4AC:VN\).ec0CgY$+pT/HGg(U4[ctA3]A"@5PQu(A<L=<<?oi^/C4#
+ep1i33ke]AtWOK\Nnb7.7\>tn34Q\i-sShI^+#X%Oheee+I!qRb%CDd:gl7$*C%bUO(4(.^2,
+ScEg<PJV3L.P?f+(h;lPH?N1SSA.#`_mB5b.4Z7YX++:8L)*()<kk;Rdr;']AJnK4a@d50Rn&
+TQ`,B(Ei`OZ,\b7!LBn(amg.\3>2i[Q;<)lh?1BY3^f.PB#-$p?C;3r[8/2L(0*F%t@p`kLQ
+fg/ImK8?jUJ`#M6QtG#Q+U1j_"d==9>6KMIB5r_sX*aqPV;M)U^&*kTTF*a.IId)==P0RD-=
+>naAbDh!0MQ7VVHUQ.1;FLLW#FtdVm>24GkH1??a<Ot^IYOmVEMr&DCWeIc/X>s*Uj7W7r]AC
+dh&E#O#<!%^ITITdeOQb;o4ZD=a=hm0HE2X^U9_82Pqo%g_QTM>'6o4!-Z!C5>N9>;O)Mqrp
+5.0mF*eR"1np_4XOIJX98VMPQ(aXlGC;B1o!3^'P;iGY\bE,[QQq7YuTkKd4fG"_kgpqViX7
+;DGZXcKm!Cl>VfKEJIFjR7=H<jTQKhrWbCH`N$9?L&8;\SrO'&*TAs7QI#s.BWI7s'-3mp70
+E1>g7Gc*[8i4E^o%$No-,Wk3i804u2tK^%NI2hh$*X0'"g)PidbOpU0EPZ%#&7[t",'?i-6H
+4th>?W.jXirnIBZ.bb`:R)N!RDe.Y/>T>0uXj=[mbr;eEIhFt3/+;JsY?Mi]AS[M"f.1VlJB)
+NhM3;MR3QC"2SpZ)&ckVaTT'I+^jaKOhjQX0TGW@MKmG:d1uEu2_EC#huo$]AN6;IW01^Ndb@
+T2=!8L_"@i_L8kdaRC=i+]AcYS\is.%84C.njei>$5!<<~
+]]></IM>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="39" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="39" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="40" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="41" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="41" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="41" cs="6" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF(len($ABC) = 0, nofilter, "ABC码: " + $ABC + IF(len($safety_ratio) = 0, nofilter, "   庫存警示: " + $safety_ratio))]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="41" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="41" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="42" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="42" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="42" cs="6" s="7">
+<O t="Image">
+<IM>
+<![CDATA[Fd?`$e;GBgSJ5ZkN$6'Vr*sOf;V"L,5K4PGSrcheZAk[p-clg-)=&,CNO?#*#q'M3-8QoMNk
+Giq3S$#Y"t)q84SQS%07M[II%TU!IJ<Q"*UKk8:`1Z'+!8]AFBAp3^3W%n\,d?/L_NSb_HpZQ
+<(1t>\7U+.'%maAk,b@Sq^QBVI_#EFQ!Zg!GWRf(Jojefm=iK?UDC?=BI@0@h[40BqKj4]Ar_
+b4+*7eZK/%?*gC?M6E]ArNOu+5.S,qFKOi=rO]A#^#5<_7,@Q^N:NgpJF2<6+Md.JHg_F]A(`JP
+,$`>XK1/A$\Uhr7Gk08%[9n:l_)Y4je7T/_GBDBA4_bMm!Mb%unP2+d5*NiW)5Ul,-'7k`R]A
+afmLeKM+(hDnO5=0u59BO92GGXX]AJ_hdof$E1;Jq*o[G/P<i?:#="8Wlt'1W(OlM'S(5oS:>
+*GlS;,StZ.[,B,QGWE?ui0A&?e,Q:'_\8[XrSpD8a4^qg;>t2u*UVG\<_>mnM%tnG(L;0F:S
+>M^1^@_An=5A3^\e"@kEt-W2@c2Mi\V$n0Q_0E=Z5(]A(>2p]A<.mgMMHQ2ZMLb1!te3]A%+rm3
+QIWfCOVBhQt`c"IW&rK-0+^mdc]A-,K!qYm0BT3b_3c<1fo_2*[Pl:(EeCChUTTY_=&lW[rQ*
+'6&_)nW#8"ngS4n<j_RJfj=d8EsbV6XH2>=M#%H:k0`VWV2]A_]AU3G"jdrirS8d7JaROPs3'o
+pGk&3g371KVB.^XG?SHe14;Z+o?k54re_5,Hg?,Jh=3MX#'`ciF#HM;d6,SQN"E4L9s^tb)>
+HM>^6Z1^;l9UbZ/"Bg$$-;T.7OB[:qR2`l*fjMf.5X#r/aL#fY!cET6`3Yp_Im\,E:6?6M;3
+oe*QBH1$@9N*=0t)c=Hk-+m4Pi.EB.OR[uprE^]Aeh\Z+9g#*a!,"OMS\04U?D^V5"56RZ*`W
+d/"pGX7dkTNu-+%^!EH'N7>%3Jq%raXUA+S-7WCf;5C1c8g3'Vl$n;h7V=jKe,BaT3#WIpV#
+De9LC]ALgt+n05Lg(l6%?5q8m>:"UuGE*da-JUP"7cD?Xrnqr=[1&B(3-s$!eQ`gb(<DcY7FO
+qehulZ*UX9V%midP]AHkFk%tDNfsL"$oE)4<"!I5n5Zme?d'X"_O(o3ul9M[52t8U7IpVV:[u
+dek_3]A\$m?0d!9$QcT;;;9O@20)hYt:dHpdqRbYc]AL<Imfs<QL*T6#nBH>']AH.V#biNjTn:3
+TUTKn0;G1]Ai<r6upfq2Ta>e40t?=!Asd\7b"L-EcPHtr+.SWrgWh+AhK:OZ1le)#CT/r#`Om
+s7kthAq=Elg((0)B,;Gl;_E70AgARXH+@%Q[b.Cq>1&-qLG]A=n&.)$]A-H!Vi!QolWV?I[e?c
+]A6;EbnneCTh!]AK)6VjVV+P)l`lTG&9.9p^ZrX3(:;^_I8?D.;@s7LMp^u[#-N95X.(e>dNoR
+dZ,CA0lTs`R0T</O!B"PiuN;MH72[[jUeiF7(W$6M&&ZWHLQL_EeI$l;dA\M+.A/"4,'[lW5
+Bl/.f`lL9[qF_Rk]A*n(QrX6$(9:XHicjnCa[be;`YDP;_H7fH_Jm@nC_,:cLcrOla-G:ZDlA
+1,/)Y)Wur6LD(o#O*-b#nB*@>q?:g(59d!RH"(HM5L>h\"JKM#4V*lV2()XFa(aO5[:]Ak#bg
+`X(hnqd.Y?$aIVItoum^Esr7l"]A(%Qh!uoAA6;XP'X4CP*VZ:)&`Bb,.`\Wai5@AZ!djt8P*
+_mJ6Z:-]AesHmS#bF]Aa2=o`/8si&^H3F>ckC7_>uWkfaSpbiXCmmf*j-!Z/YOrI_"-J2SAtBB
+-Tp:uTKTjDX5iJc&i%iL$I)i3i3S>nih2;H$_MVT1T*=i8jU0)53J[tZU)S-0BbCQ*.tOpJu
+mI+.1u3.212s>O5]AaFoK6%%bq/fp3QC^G(V8A9Qjp/olR7WH-?WVX6hH>DHT`X4LTfRYigEZ
+gP11`QRo$@%h&T+MY>7PjVP=iJ1.@egK4RcRo\HGo3eYi]A<^iS.c^/G8#Bdl93@QZ37WNPGV
+P+$(/-Ce_KBpg$/)@Eu`+0MK@PqgGQ;qD3mDgM+kekZ]AZ&r[`9&V.iNr:e"p8k08XkKC=I$C
+@:9b_NMJ7C-e4O9q,V9?gr[mNY$4DsO8qY4(BQA(PF.H<O0?3!aM;j6(EERs!6-mD(AnmER*
+5sH^:Df$I$mYnk=JP:qiA;*7=?btcsj^jf:eU*IYmM#/cGn-?_iKU3k3Hd?Sf,+3%_]A<QI.d
+cDC_JS-2__^a)JDb77NIMC3I$cka_T:<[RC"arZ:P.)H`b-%M#r>8RPjI9fe5"$Cg)Ob]A`L3
+4*sk[o-=#V>`0<1nbr)F[aDlf>&Q.\41HG:]AbkkPUS(^-mSt/l;iIA46Wj1AX!C&&g@DfrHU
+jbj>k7O'R#]AFSAIcm"h[Z0NVl&>R<Et%8XPP'D+n39CtTe*k++Mkb'%7it)KrBKg6iY7J!@`
+QJ/H@q/E[sDD1#r;e=p0EFJo>1!dbm"b"G7^S!ibL9!q$@>B-(!c$fpV6VuZRFMA;4)#fKDM
+TdQe1-!8P;k72St(4[n/;"'(LMF7K;Ke$_7k\qKTWm7J^8e/<b[L5-<3c*nTg--nqY.DM/KX
+<SRQC\TcBanJ[NG#gb.[0@&$PUqo`]A=bm,fN=+qj=>If5%pHP^En)dC0>8%u,1^2'26sMb(.
+%4EdNP:gM[W;!@9E2hKB0da"QooSiYd~
+]]></IM>
+</O>
+<PrivilegeControl/>
+<NameJavaScriptGroup>
+<NameJavaScript name="动态参数1">
+<JavaScript class="com.fr.js.ParameterJavaScript">
+<Parameters>
+<Parameter>
+<Attributes name="ABC"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="safety_ratio"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+</JavaScript>
+</NameJavaScript>
+</NameJavaScriptGroup>
+<Expand/>
+</C>
+<C c="8" r="42" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="42" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="43" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="44" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="45" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="46" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="46" s="9">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="46" cs="6" s="3">
+<O>
+<![CDATA[明细信息]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="46" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="46" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="47" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="48" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="48" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="48" s="10">
+<O>
+<![CDATA[ABC码]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="3" r="48" s="10">
+<O>
+<![CDATA[品名]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="4" r="48" s="10">
+<O>
+<![CDATA[单位]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="5" r="48" s="10">
+<O>
+<![CDATA[现有库存量]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="6" r="48" s="10">
+<O>
+<![CDATA[安全库存量]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="7" r="48" s="10">
+<O>
+<![CDATA[再订购点]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="8" r="48" s="1">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="48" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="49" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="49" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="49" s="11">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="ABC码"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[ABC码]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF(len($ABC) = 0, IF(len($safety_ratio) = 0, nofilter, null), $ABC)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[安全存量比]]></CNAME>
+<Compare op="4">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF($safety_ratio = "临届安全存量", 1.2, nofilter)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[安全存量比]]></CNAME>
+<Compare op="3">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF($safety_ratio = "临届安全存量", 1, nofilter)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[安全存量比]]></CNAME>
+<Compare op="4">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF($safety_ratio = "低于安全存量", 1, nofilter)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[库存量小於再订购量]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF($safety_ratio = "库存量<再订购点", 1, nofilter)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[库存量小於再订购量]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=IF(len($result) = 0, nofilter, $result)]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="2"/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="3" r="49" s="12">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="品名"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="4" r="49" s="13">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="单位"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="5" r="49" s="14">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="现有库存量"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Result>
+<![CDATA[=$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[F50 < H50]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ForegroundHighlightAction">
+<Foreground color="-16777216"/>
+</HighlightAction>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.BackgroundHighlightAction">
+<Background name="ColorBackground" color="-16711681"/>
+</HighlightAction>
+</Highlight>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性2]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[I50 >= 1]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[I50 < 1.2]]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ForegroundHighlightAction">
+<Foreground color="-16777216"/>
+</HighlightAction>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.BackgroundHighlightAction">
+<Background name="ColorBackground" color="-256"/>
+</HighlightAction>
+</Highlight>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性3]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[I50 < 1]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ForegroundHighlightAction">
+<Foreground color="-16777216"/>
+</HighlightAction>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.BackgroundHighlightAction">
+<Background name="ColorBackground" color="-65536"/>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="6" r="49" s="15">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="安全存量"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="7" r="49" s="16">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="再订购点"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="8" r="49" s="0">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="安全存量比"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="9" r="49" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="50" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="50" s="0">
+<PrivilegeControl/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="2" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="3" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="4" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="5" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="6" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="7" r="50" s="0">
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="1"/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="8" r="50" s="1">
+<PrivilegeControl/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+<C c="9" r="50" s="0">
+<PrivilegeControl/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<PaperSize width="24688800" height="72000000"/>
+<Margin top="986400" left="1440000" bottom="986400" right="1440000"/>
+</PaperSetting>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false"/>
+<PWTitle>
+<![CDATA[参数]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-65536"/>
+<Border/>
+</Style>
+<Style imageLayout="1" paddingLeft="6">
+<FRFont name="SimSun" style="1" size="144" foreground="-1"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-14539456"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-236032"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-256"/>
+<Border/>
+</Style>
+<Style imageLayout="4">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="144" foreground="-256"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="SimSun" style="0" size="72"/>
+<Background name="ColorBackground" color="-16711936"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="112" foreground="-1"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1" paddingLeft="5" paddingRight="5">
+<FRFont name="SimSun" style="1" size="96" foreground="-1"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="96" foreground="-256"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="96" foreground="-65536"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="96"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="96" foreground="-16711681"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="SimSun" style="1" size="96" foreground="-42917"/>
+<Background name="ColorBackground" color="-13618604"/>
+<Border>
+<Top color="-13618604"/>
+<Bottom color="-13618604"/>
+<Left color="-13618604"/>
+<Right color="-13618604"/>
+</Border>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="5f9169e6-35e1-4c45-b1fa-7a77a0a543e7"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="45683a9b-95b8-4269-a8f1-4cf1f2b24208"/>
+</TemplateIdAttMark>
+<MobileOnlyTemplateAttrMark class="com.fr.base.iofileattr.MobileOnlyTemplateAttrMark"/>
+</WorkBook>

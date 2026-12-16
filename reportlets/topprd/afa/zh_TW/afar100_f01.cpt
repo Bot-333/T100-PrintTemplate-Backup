@@ -1,0 +1,2172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="afar100_f01_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[1553720220310082649730]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[2022-03-10 16:26:49]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT faah000,faahent,faah032,faah001 AS "卡片編號", faah003 AS "財產編號", faah004 AS "附號", faah012 AS "名稱", faah013 AS "規格型號", faah005 AS "資產性質", faah009 AS "供應供應商", faaj006 AS "分攤方式", faaj007 AS "分摊类别", faaj003 AS "折舊方式", faaj004 AS "耐用年限(月數)", faaj005 AS "未使用年限(月數)", faah041 AS "來源營運中心", faah040 AS "帳款單號", faah002 AS "型態", faah006 AS "資產主要類型", faah007 AS "資產次要類型", faah018 AS "數量", faah021 AS "原幣單價", faah022 AS "原幣金額", faah024 AS "本幣金額", faaj008 AS "開始折舊年月", faaj019 AS "預留殘值", faaj017 AS "累折", faaj028 AS "未折減額", faaj021 AS "已提列減值準備", faah038 AS "採購單號", faah039 AS "收貨單號", faah014 AS "取得日期", faah015 AS "資產狀態", faah016 AS "取得方式", faah017 AS "單位", faah020 AS "幣別", faaj020 AS "調整成本", faaj033 AS "處置數量", faaj034 AS "處置成本", faaj035 AS "處置累折", faah025 AS "保管人員", faah026 AS "保管部門", faah027 AS "存放位置", faah028 AS "存放組織", faaj011 AS "折畢再提", faaj013 AS "折畢再提預留年月（數）", faaj012 AS "折畢再提預留殘值" FROM afar100_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}']]></Query>
+</TableData>
+<TableData name="faaj" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[1553720220310082649730]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[99]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[dsdemo]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[2022-03-10 16:26:49]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT*
+FROM ${if(len(db_user)==0,"",db_user+".faaj_t")}
+WHERE  1=1 ${if(len(enterprise)==0, "", " AND faajent="+enterprise+"")}
+  AND faaj001 IN (SELECT faah003 FROM afar100_f01_t 
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' AND faah000 = faaj000 AND faah004 = faaj002 AND faah001 = faaj037 
+  )]]></Query>
+</TableData>
+<TableData name="ooff" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[1553720220310082649730]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="enterprise"/>
+<O>
+<![CDATA[99]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[dsdemo]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[2022-03-10 16:26:49]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT*
+FROM ${if(len(db_user)==0,"",db_user+".ooff_t")}
+WHERE  1=1 ${if(len(enterprise)==0, "", " AND ooffent="+enterprise+"")}
+  AND EXISTS (SELECT 1 FROM afar100_f01_t 
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' AND faah001 = ooff003)]]></Query>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="0" T="2"/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1143000,952500,723900,723900,723900,723900,723900,723900,723900,723900,723900,0,723900,723900,144000,723900,0,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[0,2743200,2743200,3771900,2743200,2743200,4114800,2743200,2743200,4381500,2743200,2743200,3543300,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="FAAH000"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false"/>
+</C>
+<C c="1" r="0" cs="2" rs="2" s="1">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="卡片編號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Present class="com.fr.report.cell.cellattr.BarcodePresent">
+<BarcodeAttr type="16" width="0.6" height="24" RCodeVersion="7" RCodeErrorCorrect="1" RcodeDrawPix="1"/>
+</Present>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="0" cs="8" s="2">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=$title1]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="0" cs="2" rs="2" s="3">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=TOIMAGE($logo)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="1" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="FAAHENT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="1" cs="8" s="4">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=$title2]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="2" s="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT glaald FROM " + $db_user + ".glaa_t WHERE glaaent = '" + A2 + "' AND glaacomp = '" + A10 + "' AND glaa014 = 'Y' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="2" cs="2" s="5">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[="製表日期::" + FORMAT($pdate, $date_fmt)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="2" cs="8" s="5">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="2" cs="2" s="6">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[="    " + "頁次:" + $$page_number + "/" + $$totalPage_number]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="3" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="3" s="7">
+<O>
+<![CDATA[備註說明:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[C4 = NULL]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C4) = 0]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[trim(C4) = '']]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="3" cs="11" s="8">
+<O t="DSColumn">
+<Attributes dsName="ooff" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[6]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFSTUS]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[Y]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[2]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[0]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="4" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="4" s="7">
+<O>
+<![CDATA[備註說明:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[C5 = NULL]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[trim(C5) = '']]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C5) = 0]]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="4" cs="11" s="8">
+<O t="DSColumn">
+<Attributes dsName="ooff" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[7]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFSTUS]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[Y]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[2]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="5" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="5" s="7">
+<O>
+<![CDATA[備註說明:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[C6 = NULL]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C6) = 0]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[trim(C6) = '']]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="5" cs="11" s="8">
+<O t="DSColumn">
+<Attributes dsName="ooff" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[7]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFSTUS]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[Y]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[1]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="6" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="型態"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="6" s="8">
+<O>
+<![CDATA[卡片編號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="6" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="卡片編號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A1"/>
+</C>
+<C c="4" r="6" s="8">
+<O>
+<![CDATA[型態:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="6" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + A7 + "' AND gzcbl001 = '9911' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="6" s="8">
+<O>
+<![CDATA[取得日期:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="6" cs="2" s="9">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="取得日期"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="6" s="8">
+<O>
+<![CDATA[保管人員:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="6" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooag011 FROM " + $db_user + ".ooag_t WHERE ooagent = '" + A2 + "' AND ooag001 = '" + J12 + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="7" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="資產主要類型"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="7" s="8">
+<O>
+<![CDATA[財產編號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="7" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="財產編號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="7" s="8">
+<O>
+<![CDATA[主要類型:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="7" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT faacl003 FROM " + $db_user + ".faacl_t WHERE faaclent = '" + A2 + "' AND faacl001 = '" + A8 + "' AND faacl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="7" s="8">
+<O>
+<![CDATA[資產狀態:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="7" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + B12 + "' AND gzcbl001 = '9914' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="7" s="8">
+<O>
+<![CDATA[保管部門:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="7" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooefl003 FROM " + $db_user + ".ooefl_t WHERE ooeflent = '" + A2 + "' AND ooefl001 = '" + K12 + "' AND ooefl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="8" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="資產次要類型"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="8" s="8">
+<O>
+<![CDATA[附號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="8" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="附號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="8" s="8">
+<O>
+<![CDATA[次要類型:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="8" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT faadl003 FROM " + $db_user + ".faadl_t WHERE faadlent = '" + A2 + "' AND faadl001 = '" + A9 + "' AND faadl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="8" s="8">
+<O>
+<![CDATA[取得方式:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="8" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + C12 + "' AND gzcbl001 = '9913' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="8" s="8">
+<O>
+<![CDATA[存放位置:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="8" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT oocql004 FROM " + $db_user + ".oocql_t WHERE oocqlent = '" + A2 + "' AND oocql001 = '3900' AND oocql002 = '" + L12 + "' AND oocql003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="FAAH032"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="9" s="8">
+<O>
+<![CDATA[規格:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="9" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="名稱"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="9" s="8">
+<O>
+<![CDATA[數量:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="9" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="數量"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="9" s="8">
+<O>
+<![CDATA[單位:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="9" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT oocal003 FROM " + $db_user + ".oocal_t WHERE oocalent = '" + A2 + "' AND oocal001 = '" + D12 + "' AND oocal002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="9" s="8">
+<O>
+<![CDATA[存放組織:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="9" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooefl003 FROM " + $db_user + ".ooefl_t WHERE ooeflent = '" + A2 + "' AND ooefl001 = '" + M12 + "' AND ooefl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="10" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="10" s="8">
+<O>
+<![CDATA[型號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="10" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="規格型號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="10" s="8">
+<O>
+<![CDATA[原幣單價:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="10" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="原幣單價"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="10" s="8">
+<O>
+<![CDATA[幣別:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="10" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooail003 FROM " + $db_user + ".ooail_t WHERE ooailent = '" + A2 + "' AND ooail001 = '" + E12 + "' AND ooail002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="10" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="10" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="10" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="11" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="資產狀態"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="取得方式"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="單位"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="幣別"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="11" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="6" r="11" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="11" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="11" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="9" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="保管人員"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="保管部門"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="存放位置"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="存放組織"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="12" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="資產性質"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="12" s="8">
+<O>
+<![CDATA[資產性質:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="12" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + A13 + "' AND gzcbl001 = '9903' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="12" s="8">
+<O>
+<![CDATA[原幣金額:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="12" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="原幣金額"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="9" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="12" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="13" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="供應供應商"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="13" s="11">
+<O>
+<![CDATA[供應供應商:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="13" cs="2" s="11">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT pmaal004 FROM " + $db_user + ".pmaal_t WHERE pmaalent = '" + A2 + "' AND pmaal001 = '" + A14 + "' AND pmaal002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="13" s="11">
+<O>
+<![CDATA[本幣金額:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="13" cs="2" s="12">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="本幣金額"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="9" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="13" s="11">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="14" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="14" s="8">
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="6" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="9" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="14" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="0" r="15" s="8">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ000"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ000]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="0"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ001]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="7"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ002]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="8"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ037]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJLD]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="2"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A1"/>
+</C>
+<C c="1" r="15" s="8">
+<O>
+<![CDATA[分攤方式:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="15" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + B17 + "' AND gzcbl001 = '9912' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="15" s="8">
+<O>
+<![CDATA[開始計提:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="15" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ008"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="15" s="8">
+<O>
+<![CDATA[調整成本:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="15" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ020"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="15" s="8">
+<O>
+<![CDATA[折畢再提:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="15" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzze003 FROM " + $db_user + ".gzze_t WHERE gzze001 = 'asf-00417' AND gzze002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[E17 = 'Y']]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ValueHighlightAction">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=L17]]></Attributes>
+</O>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="1" r="16" s="0">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ006"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="16" s="0">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ007"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="3" r="16" s="0">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="16" s="0">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ011"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="6" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="9" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="16" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="16" cs="2" s="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzze003 FROM " + $db_user + ".gzze_t WHERE gzze001 = 'asf-00416' AND gzze002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="17" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="17" s="8">
+<O>
+<![CDATA[分攤類別:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="17" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooefl003 FROM " + $db_user + ".ooefl_t WHERE ooeflent = '" + A2 + "' AND ooefl001 = '" + C17 + "' AND ooefl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="17" s="8">
+<O>
+<![CDATA[預留殘值:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="17" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ019"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="17" s="8">
+<O>
+<![CDATA[處置數量:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="17" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ033"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="17" s="8">
+<O>
+<![CDATA[再提年月:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="17" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ013"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="18" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="18" s="8">
+<O>
+<![CDATA[折舊方式:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="18" cs="2" s="8">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT gzcbl004 FROM " + $db_user + ".gzcbl_t WHERE gzcbl002 = '" + D17 + "' AND gzcbl001 = '9904' AND gzcbl003 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="18" s="8">
+<O>
+<![CDATA[累折:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="18" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ017"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="18" s="8">
+<O>
+<![CDATA[處置成本:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="18" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ034"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="18" s="8">
+<O>
+<![CDATA[再提殘值:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="18" cs="2" s="8">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ012"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="19" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="19" s="8">
+<O>
+<![CDATA[耐用年限:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="19" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ004"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ000]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="0"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ001]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="7"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ002]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="8"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJ037]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[FAAJLD]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="2"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="19" s="8">
+<O>
+<![CDATA[未折減額:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="19" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ028"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="19" s="8">
+<O>
+<![CDATA[處置累折:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="19" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ035"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="19" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="19" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="12" r="19" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="20" s="8">
+<O>
+<![CDATA[未用年限:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="20" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ005"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="4" r="20" s="8">
+<O>
+<![CDATA[減值準備:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="5" r="20" cs="2" s="10">
+<O t="DSColumn">
+<Attributes dsName="faaj" columnName="FAAJ021"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="20" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="20" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="20" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="10" r="20" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="11" r="20" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="12" r="20" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="21" s="0">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="來源營運中心"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="1" r="21" cs="2" s="13">
+<O>
+<![CDATA[來源營運中心:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="3" r="21" cs="4" s="13">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=SQL("oradyn", "SELECT ooefl003 FROM " + $db_user + ".ooefl_t WHERE ooeflent = '" + A2 + "' AND ooefl001 = '" + A22 + "' AND ooefl002 = '" + $lang + "' ", 1)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="21" s="13">
+<O>
+<![CDATA[採購單號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="21" cs="5" s="13">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="採購單號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="22" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="22" cs="2" s="11">
+<O>
+<![CDATA[帳款單號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="3" r="22" cs="4" s="11">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="帳款單號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="7" r="22" s="11">
+<O>
+<![CDATA[收貨單號:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="8" r="22" cs="5" s="11">
+<O t="DSColumn">
+<Attributes dsName="afar100_f01_t" columnName="收貨單號"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="23" s="7">
+<O>
+<![CDATA[備註說明:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[C24 = NULL]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C24) = 0]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[trim(C24) = '']]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="A16"/>
+</C>
+<C c="2" r="23" cs="11" s="8">
+<O t="DSColumn">
+<Attributes dsName="ooff" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[6]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFSTUS]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[Y]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[1]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<O t="I">
+<![CDATA[0]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFFENT]]></CNAME>
+<Compare op="0">
+<ColumnRow column="0" row="1"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="6"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A16"/>
+</C>
+<C c="0" r="24" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="1" r="24" s="8">
+<PrivilegeControl/>
+<CellPageAttr pageAfterRow="true"/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="2" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="3" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="4" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="5" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="6" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="7" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="8" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="9" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="10" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="11" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+<C c="12" r="24" s="8">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="C7"/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="3600000">
+<PaperSetting orientation="1">
+<Margin top="986400" left="1440000" bottom="986400" right="1440000"/>
+</PaperSetting>
+<Background name="ColorBackground" color="-1"/>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[___________________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[   (afar100)          ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.FormulaHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Formula content="&quot;製表日期與时间：&quot; + format($pdate, &quot;yyyy/MM/dd hh:mm:ss&quot;)" text="制表日期与时间："/>
+</HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[-----------------------------------------------------------------------------------------------------]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[   總經理：_____________________]]></HFElement>
+</LeftList>
+<CenterList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[___________________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[                               ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.FormulaHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Formula content="&quot;製表者：&quot; + $user_name" text="制表者："/>
+</HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[-----------------------------------------------------------------------------------------------------]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[協理：_____________________]]></HFElement>
+</CenterList>
+<RightList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[___________________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[頁次：]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.PageNumberHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[1]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[/]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NumberOfPageHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[100]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[   ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="SimSun" style="0" size="72"/>
+<![CDATA[-----------------------------------------------------------------------------------------------------]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[經辦：_____________________   ]]></HFElement>
+</RightList>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" vertical_alignment="3" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="1" size="112"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="4" vertical_alignment="3" imageLayout="4">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="96"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top color="-16744320"/>
+<Bottom style="5" color="-16744320"/>
+<Left color="-16744320"/>
+<Right color="-16744320"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top color="-16744320"/>
+<Bottom style="5" color="-16744320"/>
+<Left color="-16744320"/>
+<Right color="-16744320"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top color="-16744320"/>
+<Bottom color="-16744320"/>
+<Left color="-16744320"/>
+<Right color="-16744320"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<Format class="com.fr.base.SimpleDateFormatThreadSafe">
+<![CDATA[yyyy/MM/dd]]></Format>
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#0.00]]></Format>
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="17"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#0.00]]></Format>
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="17"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="17"/>
+</Border>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="9A6832C1-D143-4B25-AA54-4928E5D140B1"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="9A6832C1-D143-4B25-AA54-4928E5D140B1"/>
+</TemplateIdAttMark>
+</WorkBook>

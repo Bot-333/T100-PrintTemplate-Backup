@@ -1,0 +1,2998 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="axmr520_f01_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="date_fmt"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="lang"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT t.*,trim(xmdh012)||'.'||inayl003 L2_XMDH012_INAYL003,
+TO_CHAR(xmdgdocdt,${if(len(date_fmt)==0,"","'"+date_fmt+"'")}) AS xmdgdocdt_format,
+TO_CHAR(xmdg028,${if(len(date_fmt)==0,"","'"+date_fmt+"'")}) AS xmdg028_format,
+TO_CHAR(xmdg022,${if(len(date_fmt)==0,"","'"+date_fmt+"'")}) AS xmdg022_format
+FROM axmr520_f01_t t left JOIN ${if(len(db_user)==0,"",db_user+".INAYL_T")} on inayl001 = t.xmdh012
+--AND inaylent = t.xmdhent 
+ AND inayl002 = '${lang}'
+WHERE fr_sessionid = '${fr_sessionid}' 
+ ORDER BY xmdgdocno,xmdhseq]]></Query>
+</TableData>
+<TableData name="xmdi_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="docno1"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="lang"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT xmdidocno,xmdiseq,inayl002,inabsite,xmdidocno,xmdiseq,xmdh011,xmdiseq1,xmdi005,xmdi006,xmdi007,xmdi009,xmdi008,trim(xmdi005)||'.'||trim(inayl003),trim(xmdi006)||'.'||trim(inab003) 
+FROM ${if(len(db_user)==0,"",db_user+".XMDI_T")} JOIN axmr520_f01_t on xmdiseq=xmdhseq AND xmdidocno=xmdgdocno
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".INAYL_T")} ON inayl001 = xmdi005 AND inaylent = xmdient AND inayl002 = '${lang}' 
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".INAB_T")}  ON inab001 = xmdi005 AND inab002 = xmdi006 
+WHERE xmdh011='Y' 
+--1=1 
+--AND xmdidocno = '${docno1}' 
+AND xmdhseq IS NOT NULL 
+--AND inayl002 ='zh_TW'
+--AND inabsite ='DSCNJ'
+--AND xmdgdocno='CNJ-BB7-210100000001'
+AND EXISTS (SELECT 1 FROM axmr520_f01_t
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' 
+    AND xmdidocno = xmdgdocno AND xmdiseq = xmdhseq
+  )]]></Query>
+</TableData>
+<TableData name="inao_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="docno"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT inaodocno,inaoseq,inaoseq1,inaoseq2,inao008,inao009,inao012,inao010,inao011
+FROM ${if(len(db_user)==0,"",db_user+".INAO_T")} JOIN axmr520_f01_t on inaoseq=xmdhseq AND inaodocno=xmdgdocno
+WHERE --inaodocno = '${docno}' 
+ EXISTS (SELECT 1 FROM axmr520_f01_t
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' 
+    AND inaodocno = xmdgdocno AND inaoseq = xmdhseq
+  )
+ORDER BY inaoseq2]]></Query>
+</TableData>
+<TableData name="ooff_t" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT ooff001,ooff003,ooff004,ooff012,ooff013,ooffent
+FROM ${if(len(db_user)==0,"",db_user+".OOFF_T")}
+WHERE ooffstus='Y' AND EXISTS (SELECT 1 FROM axmr520_f01_t 
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' 
+  AND xmdgdocno = ooff003 
+  )]]></Query>
+</TableData>
+<TableData name="address" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="lang"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT (CASE oocg008 WHEN '1' THEN oofb013||oocil004||oockl005||oocml006||oofb017
+                     WHEN '2' THEN oofb013||oocml006||oofb017
+                     WHEN '3' THEN oockl005||' '||oocil004||' '||oofb013||' '||oofb017
+                     WHEN '4' THEN oofb017||' '||oocml006||' '||oockl005||' '||oocil004||' '||oofb013||' '||oocgl003 END)
+                      address FROM ${if(len(db_user)==0,"",db_user+".xmdg_t")} 
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".PMAA_T")} ON pmaaent = xmdgent AND pmaa001 = xmdg005
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOFB_T")} ON oofbent = xmdgent AND oofb002 = pmaa027 AND oofb019 = xmdg017
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOCG_T")} ON oocgent = xmdgent AND oocg001 = oofb012 
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOCIL_T")} ON oocilent = xmdgent  AND oocil001 = oofb012 AND oocil002 = oofb014  AND oocil003 = '${lang}'
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOCGL_T")} ON oocglent = xmdgent AND oocgl001 = oofb012 AND oocgl002 = '${lang}'
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOCKL_T")} ON  oocklent = xmdgent   AND oockl001 = oofb012  AND oockl002 = oofb014 AND oockl003 = oofb015 AND oockl004 = '${lang}'
+ LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOCML_T")} ON oocmlent = xmdgent  AND oocml001 = oofb012 AND oocml002 = oofb014 AND oocml003 = oofb015 AND oocml004 = oofb016  AND oocml005 = '${lang}'
+WHERE-- xmdgent = 99 
+ xmdgdocno IN (SELECT xmdgdocno FROM axmr520_f01_t 
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}'  
+  )]]></Query>
+</TableData>
+<TableData name="credit_show" class="com.fr.data.impl.DBTableData">
+<Parameters>
+<Parameter>
+<Attributes name="docno5"/>
+<O>
+<![CDATA[CNJ-FAS-211100000001]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="db_user"/>
+<O>
+<![CDATA[dsdemo]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT
+	XMDGDOCNO,
+	CASE
+	   WHEN (SELECT COUNT(1) FROM (SELECT NVL(b.pmab019,0) pmab019,SUM(NVL(xrcc108,0)) sum_xrcc108,SUM(NVL(xrcc109,0)) sum_xrcc109 FROM ${if(len(db_user)==0,"",db_user+".XRCA_T")},${if(len(db_user)==0,"",db_user+".XRCC_T")},${if(len(db_user)==0,"",db_user+".OOEF_T")},${if(len(db_user)==0,"",db_user+".PMAB_T")} a,${if(len(db_user)==0,"",db_user+".PMAB_T")} b,${if(len(db_user)==0,"",db_user+".XMAA_T")}   
+                    WHERE xrcaent = Z.XMDGENT
+                      AND xrca004 IN (SELECT c.pmab001 FROM ${if(len(db_user)==0,"",db_user+".PMAB_T")} c WHERE c.pmabent = xrcaent AND c.pmab003 = a.pmab003 AND c.pmabsite = a.pmabsite) 
+                      AND xrca001 LIKE '1%'                            
+                      AND xrcastus = 'Y'    
+                      AND xrccent = xrcaent 
+                      AND xrccld = xrcald 
+                      AND xrccdocno = xrcadocno  
+                      AND xrcc004 < to_date('2021/06/25','YYYY/MM/DD') - NVL(b.pmab009,0) 
+                      AND (xrcc108 - xrcc109) > 0           
+                      AND ooefent = xrcaent 
+                      AND ooef017 = xrcacomp 
+                      AND ooef001 = Z.xmdgsite	
+                      AND a.pmabent = XRCAENT 
+                      AND a.pmabsite = Z.XMDGSITE 
+                      AND a.pmab001 = Z.xmdg005
+                      AND b.PMABSITE = Z.xmdgsite
+				      AND b.PMABENT = XRCAENT
+			       	  AND b.PMAB001 = a.PMAB003
+                      AND (b.pmab021 IS NULL OR (b.pmab021 IS NOT NULL 
+                      AND b.pmab021 >= to_date('2021/06/25','YYYY/MM/DD'))) 
+                      AND xmaaent = b.PMABENT 
+                      AND xmaa001 = b.pmab004
+                      AND xmaa002 = 'S10'
+                      AND b.pmab019 > 0
+                    GROUP BY b.pmab019
+                       ) WHERE pmab019 - sum_xrcc108 - sum_xrcc109 <= 0  
+                       ) >0  THEN 'Y'
+	   WHEN (SELECT COUNT(1) FROM ${if(len(db_user)==0,"",db_user+".XRCA_T")},${if(len(db_user)==0,"",db_user+".XRCC_T")},${if(len(db_user)==0,"",db_user+".OOEF_T")},${if(len(db_user)==0,"",db_user+".PMAB_T")} a,${if(len(db_user)==0,"",db_user+".PMAB_T")} b,${if(len(db_user)==0,"",db_user+".XMAA_T")}    
+                    WHERE xrcaent = Z.XMDGENT
+                      AND xrca004 IN (SELECT c.pmab001 FROM ${if(len(db_user)==0,"",db_user+".PMAB_T")} c WHERE c.pmabent = xrcaent AND c.pmab003 = a.pmab003 AND c.pmabsite = a.pmabsite) 
+                      AND xrca001 LIKE '1%'                            
+                      AND xrcastus = 'Y'    
+                      AND xrccent = xrcaent 
+                      AND xrccld = xrcald 
+                      AND xrccdocno = xrcadocno 
+                      AND xrcc004 < to_date('2021/06/25','YYYY/MM/DD')   
+                      AND (xrcc108 - xrcc109) > 0           
+                      AND ooefent = xrcaent 
+                      AND ooef017 = xrcacomp 
+                      AND ooef001 = Z.xmdgsite	
+                      AND a.pmabent = XRCAENT 
+                      AND a.pmabsite = Z.XMDGSITE 
+                      AND a.pmab001 = Z.xmdg005
+                      AND b.PMABSITE = Z.xmdgsite
+				      AND b.PMABENT = XRCAENT
+			       	  AND b.PMAB001 = a.PMAB003
+                      AND xmaaent = b.PMABENT 
+                      AND xmaa001 = b.pmab004
+                      AND xmaa002 = 'S10'
+                       ) >0  THEN 'Y'
+	   WHEN (SELECT COUNT(1) FROM (SELECT NVL(b.pmab019,0) pmab019,SUM(NVL(xrcc108,0)) sum_xrcc108,SUM(NVL(xrcc109,0)) sum_xrcc109,SUM(NVL(xrcc113,0)) sum_xrcc113
+	                                 FROM ${if(len(db_user)==0,"",db_user+".XRCA_T")},${if(len(db_user)==0,"",db_user+".XRCC_T")},${if(len(db_user)==0,"",db_user+".XRCE_T")},${if(len(db_user)==0,"",db_user+".NMBB_T")},${if(len(db_user)==0,"",db_user+".XRDE_T")},${if(len(db_user)==0,"",db_user+".OOEF_T")},${if(len(db_user)==0,"",db_user+".PMAB_T")} a,${if(len(db_user)==0,"",db_user+".PMAB_T")} b,${if(len(db_user)==0,"",db_user+".XMAA_T")}   
+                    WHERE xrcaent = Z.XMDGENT
+                      AND xrca004 IN (SELECT c.pmab001 FROM ${if(len(db_user)==0,"",db_user+".PMAB_T")} c WHERE c.pmabent = xrcaent AND c.pmab003 = a.pmab003 AND c.pmabsite = a.pmabsite)
+                      AND xrccent = xrcaent 
+                      AND xrccld = xrcald 
+                      AND xrccdocno = xrcadocno 
+                      AND xrcc004 < to_date('2021/06/25','YYYY/MM/DD') - NVL(b.pmab009,0) 
+                      AND xrceent = xrccent 
+                      AND xrceld = xrccld 
+                      AND xrce003 = xrccdocno 
+                      AND xrce004 = xrccseq 
+                      AND xrce005 = xrcc001 
+                      AND xrdeent = xrceent 
+                      AND xrdeld = xrceld 
+                      AND xrdedocno = xrcedocno 
+                      AND xrde002 = '10' 
+                      AND xrde006 = '30' 
+                      AND nmbbent = xrdeent 
+                      AND nmbbcomp = ooef017 
+                      AND nmbbdocno = xrde003 
+                      AND nmbbseq = xrde004 
+                      AND nmbb042 <> '8' 
+                      AND ooefent = nmbbent 
+                      AND ooef001 = Z.XMDGSITE
+                      AND a.pmabent = XRCAENT 
+                      AND a.pmabsite = Z.XMDGSITE 
+                      AND a.pmab001 = Z.xmdg005
+                      AND b.PMABSITE = Z.xmdgsite
+				      AND b.PMABENT = XRCAENT
+			       	  AND b.PMAB001 = a.PMAB003
+                      AND (b.pmab021 IS NULL OR (b.pmab021 IS NOT NULL 
+                      AND b.pmab021 >= to_date('2021/06/25','YYYY/MM/DD'))) 
+                      AND xmaaent = b.PMABENT 
+                      AND xmaa001 = b.pmab004
+                      AND xmaa002 = 'S11'
+                      AND b.pmab019 > 0
+                    GROUP BY b.pmab019
+                       ) WHERE pmab019 - sum_xrcc108 - sum_xrcc109 +sum_xrcc113 <= 0 
+                       ) >0  THEN 'Y'
+	   WHEN (SELECT COUNT(1) FROM ${if(len(db_user)==0,"",db_user+".XRCA_T")},${if(len(db_user)==0,"",db_user+".XRCC_T")},${if(len(db_user)==0,"",db_user+".XRCE_T")},${if(len(db_user)==0,"",db_user+".NMBB_T")},${if(len(db_user)==0,"",db_user+".XRDE_T")},${if(len(db_user)==0,"",db_user+".OOEF_T")},${if(len(db_user)==0,"",db_user+".PMAB_T")} a,${if(len(db_user)==0,"",db_user+".PMAB_T")} b,${if(len(db_user)==0,"",db_user+".XMAA_T")}
+                    WHERE xrcaent = Z.XMDGENT
+                      AND xrca004 IN (SELECT c.pmab001 FROM ${if(len(db_user)==0,"",db_user+".PMAB_T")} c WHERE c.pmabent = xrcaent AND c.pmab003 = a.pmab003 AND c.pmabsite = a.pmabsite)
+                      AND xrccent = xrcaent 
+                      AND xrccld = xrcald 
+                      AND xrccdocno = xrcadocno 
+                      AND xrcc004 < to_date('2021/06/25','YYYY/MM/DD')   
+                      AND xrceent = xrccent 
+                      AND xrceld = xrccld 
+                      AND xrce003 = xrccdocno 
+                      AND xrce004 = xrccseq 
+                      AND xrce005 = xrcc001 
+                      AND xrdeent = xrceent 
+                      AND xrdeld = xrceld 
+                      AND xrdedocno = xrcedocno 
+                      AND xrde002 = '10' 
+                      AND xrde006 = '30' 
+                      AND nmbbent = xrdeent 
+                      AND nmbbcomp = ooef017 
+                      AND nmbbdocno = xrde003 
+                      AND nmbbseq = xrde004 
+                      AND nmbb042 <> '8' 
+                      AND ooefent = nmbbent 
+                      AND ooef001 = Z.XMDGSITE
+                      AND a.pmabent = XRCAENT 
+                      AND a.pmabsite = Z.XMDGSITE 
+                      AND a.pmab001 = Z.xmdg005
+                      AND b.PMABSITE = Z.xmdgsite
+				      AND b.PMABENT = XRCAENT
+			       	  AND b.PMAB001 = a.PMAB003
+                      AND xmaaent = b.PMABENT 
+                      AND xmaa001 = b.pmab004
+                      AND xmaa002 = 'S11'
+                       ) >0  THEN 'Y'
+WHEN (
+		SELECT
+			SUM((CASE WHEN XMAA002 = 'S1' THEN XMAC011 WHEN XMAA002 = 'S2' THEN XMAC012 WHEN XMAA002 = 'S3' THEN XMAC013 
+			WHEN XMAA002 = 'S4' THEN XMAC014 WHEN XMAA002 = 'S5' THEN XMAC015 WHEN XMAA002 = 'S6' THEN XMAC016 
+			WHEN XMAA002 = 'S7' THEN XMAC017 WHEN XMAA002 = 'S8' THEN XMAC018 WHEN XMAA002 = 'S9' THEN XMAC019 
+			WHEN XMAA002 = 'P1' THEN XMAC041 WHEN XMAA002 = 'P2' THEN XMAC042 WHEN XMAA002 = 'P3' THEN XMAC043 
+			WHEN XMAA002 = 'P4' THEN XMAC044 WHEN XMAA002 = 'P5' THEN XMAC045 WHEN XMAA002 = 'P6' THEN XMAC046 
+			WHEN XMAA002 = 'P7' THEN XMAC047 WHEN XMAA002 = 'P9' THEN XMAC048 END) * (XMAA005 / 100) * CASE XMAA004 WHEN '1' THEN 1 ELSE -1 END) MONEY
+FROM
+			${if(len(db_user)==0,"",db_user+".PMAB_T")} A,
+			${if(len(db_user)==0,"",db_user+".PMAB_T")} B,
+			${if(len(db_user)==0,"",db_user+".XMAA_T")},
+			${if(len(db_user)==0,"",db_user+".XMAC_T")}
+		WHERE
+			A.PMABENT = xmdgent
+			AND A.PMABSITE = xmdgsite
+			AND A.PMABENT = B.PMABENT
+			AND A.PMABSITE = B.PMABSITE
+			AND B.PMAB002 IN ('2', '3')
+			AND A.PMAB003 = B.PMAB001
+			AND XMACENT = B.PMABENT
+			AND XMACSITE = B.PMABSITE
+			AND XMAC001 = A.PMAB003
+			AND XMACENT = XMAAENT
+			AND XMAA001 = B.PMAB004
+			AND XMAA002 NOT IN ('S7', 'S10', 'S11')
+			AND A.PMAB001 = Z.xmdg005) -
+	
+(
+		SELECT
+			CASE
+		
+				WHEN OOAA002 = '1' THEN ROUND(xmdg051, OOAJ004)
+
+				WHEN OOAA002 = '2' THEN
+				CASE
+					WHEN OOAJ004 <> 0 THEN
+					(CASE
+						WHEN MOD(ROUND(xmdg051, OOAJ004),
+						CAST((2 / POWER(10, OOAJ004)) AS DECIMAL)) = 0 THEN ROUND(xmdg051, OOAJ004)
+						ELSE ROUND(xmdg051, OOAJ004) - (1 / POWER(10, OOAJ004))
+					END)
+					ELSE ROUND(xmdg051, OOAJ004)
+				END
+		
+				WHEN OOAA002 = '3' THEN TRUNC(xmdg051, OOAJ004)
+			
+				WHEN OOAA002 = '4' THEN CEIL(xmdg051 * POWER(10, OOAJ004)) / POWER(10, OOAJ004)
+			END xmdg051
+		FROM
+			(
+			SELECT
+				xmdgent,
+				XMDGDOCNO,
+				xmdgsite,
+				OOEF014,
+				B.PMAB005 PMAB005,
+				CASE
+					WHEN XMDG014 = B.PMAB005 THEN
+					
+ xmdg051
+					ELSE
+					CASE
+						WHEN OOAB_53.OOAB002 = '2' THEN
+			
+ CASE
+							WHEN OOAB_13.OOAB002 = '11' THEN xmdg051 *
+							(CASE
+								WHEN E.OOAO005 IS NULL THEN F.OOAO005
+								ELSE E.OOAO005
+							END)
+							WHEN OOAB_13.OOAB002 = '12' THEN xmdg051 *
+							(CASE
+								WHEN E.OOAO006 IS NULL THEN F.OOAO006
+								ELSE E.OOAO006
+							END)
+							WHEN OOAB_13.OOAB002 = '13' THEN xmdg051 *
+							(CASE
+								WHEN E.OOAO007 IS NULL THEN F.OOAO007
+								ELSE E.OOAO007
+							END)
+							WHEN OOAB_13.OOAB002 = '21' THEN xmdg051 *
+							(CASE
+								WHEN E.OOAO008 IS NULL THEN F.OOAO008
+								ELSE E.OOAO008
+							END)
+							WHEN OOAB_13.OOAB002 = '22' THEN xmdg051 *
+							(CASE
+								WHEN E.OOAO009 IS NULL THEN F.OOAO009
+								ELSE E.OOAO009
+							END)
+						END
+						ELSE
+			
+ CASE
+							WHEN OOAB_13.OOAB002 = '11' THEN xmdg051 *
+							(CASE
+								WHEN C.OOAN005 IS NULL THEN D.OOAN005
+								ELSE C.OOAN005
+							END)
+							WHEN OOAB_13.OOAB002 = '12' THEN xmdg051 *
+							(CASE
+								WHEN C.OOAN006 IS NULL THEN D.OOAN006
+								ELSE C.OOAN006
+							END)
+							WHEN OOAB_13.OOAB002 = '13' THEN xmdg051 *
+							(CASE
+								WHEN C.OOAN007 IS NULL THEN D.OOAN007
+								ELSE C.OOAN007
+							END)
+							WHEN OOAB_13.OOAB002 = '21' THEN xmdg051 *
+							(CASE
+								WHEN C.OOAN008 IS NULL THEN D.OOAN008
+								ELSE C.OOAN008
+							END)
+							WHEN OOAB_13.OOAB002 = '22' THEN xmdg051 *
+							(CASE
+								WHEN C.OOAN009 IS NULL THEN D.OOAN009
+								ELSE C.OOAN009
+							END)
+						END
+					END
+				END xmdg051
+			FROM
+				${if(len(db_user)==0,"",db_user+".XMDG_T")}
+			INNER JOIN ${if(len(db_user)==0,"",db_user+".PMAB_T")} a ON
+				A.PMABSITE = xmdgsite
+				AND A.PMABENT = xmdgent
+				AND A.PMAB001 = xmdg005
+			INNER JOIN ${if(len(db_user)==0,"",db_user+".PMAB_T")} B ON
+				B.PMABSITE = xmdgsite
+				AND B.PMABENT = xmdgent
+				AND B.PMAB001 = A.PMAB003
+			LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAB_T")} OOAB_13 ON
+				OOAB_13.OOABENT = xmdgent
+				AND OOAB_13.OOABSITE = xmdgsite
+				AND OOAB_13.OOAB001 = 'S-BAS-0013'
+		
+			LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAB_T")} OOAB_53 ON
+				OOAB_53.OOABENT = xmdgent
+				AND OOAB_53.OOABSITE = xmdgsite
+				AND OOAB_53.OOAB001 = 'S-BAS-0053'
+			
+			LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOEF_T")} ON
+				OOEFENT = xmdgent
+				AND OOEF001 = xmdgsite
+			LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAN_T")} C ON
+				C.OOANENT = xmdgent
+				AND C.OOAN001 = OOEF015
+				AND C.OOAN002 = XMDG014
+				AND C.OOAN003 = B.PMAB005
+				AND C.OOAN004 = TO_DATE('2021/06/17', 'YYYY/MM/DD')
+			
+			LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAN_T")} D ON
+				D.OOANENT = xmdgent
+					AND D.OOAN001 = OOEF015
+					AND D.OOAN002 = XMDG014
+					AND D.OOAN003 = B.PMAB005
+					AND D.OOAN004 = (
+					SELECT
+						MAX(OOAN004)
+					FROM
+						${if(len(db_user)==0,"",db_user+".OOAN_T")}
+					WHERE
+						OOANENT = xmdgent
+						AND OOAN001 = OOEF015
+						AND OOAN002 = XMDG014
+						AND OOAN003 = B.PMAB005)
+				
+				LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAO_T")} E ON
+					E.OOAOENT = xmdgent
+					AND E.OOAO001 = OOEF015
+					AND E.OOAO002 = XMDG014
+					AND E.OOAO003 = B.PMAB005
+					AND E.OOAO004 = TO_CHAR(TO_DATE('2021/06/17', 'YYYY/MM/DD'), 'YYYYMM')
+			
+				LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAO_T")} F ON
+					F.OOAOENT = xmdgent
+						AND F.OOAO001 = OOEF015
+						AND F.OOAO002 = XMDG014
+						AND F.OOAO003 = B.PMAB005
+						AND F.OOAO004 = (
+						SELECT
+							MAX(OOAO004)
+						FROM
+							${if(len(db_user)==0,"",db_user+".OOAO_T")}
+						WHERE
+							OOAOENT = xmdgent
+							AND OOAO001 = OOEF015
+							AND OOAO002 = XMDG014
+							AND OOAO003 = B.PMAB005)
+		
+) B
+		LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAA_T")} ON
+			OOAAENT = xmdgent
+			AND OOAA001 = 'E-COM-0006'
+		LEFT JOIN ${if(len(db_user)==0,"",db_user+".OOAJ_T")} ON
+			OOAJENT = xmdgent
+			AND OOAJ001 = OOEF014
+			AND OOAJ002 = PMAB005
+		WHERE
+			B.XMDGDOCNO = Z.XMDGDOCNO
+			AND B.xmdgent = Z.xmdgent) < 0 
+THEN 'Y' 
+
+ ELSE 'N'
+	END flag
+FROM
+	 ${if(len(db_user)==0,"",db_user+".XMDG_T")} Z
+WHERE
+	--Z.XMDGDOCNO = '${docno5}'
+	Z.XMDGDOCNO IN (SELECT xmdgdocno FROM axmr520_f01_t 
+  WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' 
+  )]]></Query>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="0" T="10"/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1143000,2209800,990600,1943100,1295400,1943100,1295400,723900,1295400,723900,1943100,723900,723900,723900,723900,723900,723900,1295400,1295400,723900,1295400,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[0,3162300,2781300,2781300,3924300,2857500,3086100,2286000,2057400,3124200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="0" s="0">
+<PrivilegeControl/>
+<CellPageAttr pageBeforeRow="true"/>
+<Expand leftParentDefault="false" left="C4"/>
+</C>
+<C c="2" r="0" s="0">
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="3" r="0" cs="5" s="1">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=$title1]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="8" r="0" cs="2" rs="2" s="2">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=TOIMAGE($logo)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="0" r="1" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="1" s="3">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDGDOCNO"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Present class="com.fr.report.cell.cellattr.BarcodePresent">
+<BarcodeAttr type="16" height="12" RCodeVersion="0" RCodeErrorCorrect="1" RcodeDrawPix="2"/>
+</Present>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="2" r="1" s="3">
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="3" r="1" cs="5" s="4">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=$title2]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="0" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="2" cs="9" s="5">
+<O t="DSColumn">
+<Attributes dsName="credit_show" columnName="FLAG"/>
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[XMDGDOCNO]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters>
+<Parameter>
+<Attributes name="docno5"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=c4]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B3)]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[B3 = "N"]]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[B3 = 'N']]></Formula>
+</Condition>
+</JoinCondition>
+<JoinCondition join="1">
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[B3 = N]]></Formula>
+</Condition>
+</JoinCondition>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Present class="com.fr.base.present.DictPresent">
+<Dictionary class="com.fr.data.impl.FormulaDictionary">
+<FormulaDict>
+<![CDATA[="Y"]]></FormulaDict>
+<EFormulaDict>
+<![CDATA[="หมายเหตุ: มีการตรวจสอบวงเงินสินเชื่อของลูกค้ารายนี้และเกินแล้ว"]]></EFormulaDict>
+</Dictionary>
+</Present>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="0" r="3" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="3" s="0">
+<O>
+<![CDATA[เลขที่ใบสั่งซื้อขาออก:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand upParentDefault="false" up="B1"/>
+</C>
+<C c="2" r="3" cs="3" s="6">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDGDOCNO"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="5" r="3" s="0">
+<O>
+<![CDATA[รหัสสินค้า:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="6" r="3" cs="4" s="7">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="L_XMDG005_PMAAL004"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="0" r="4" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="4" s="0">
+<O>
+<![CDATA[วันที่เอกสาร:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand upParentDefault="false" up="B1"/>
+</C>
+<C c="2" r="4" cs="3" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDGDOCDT_FORMAT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="5" r="4" s="0">
+<O>
+<![CDATA[พนักงาน:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="6" r="4" cs="4" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="L_XMDG002_OOAG011"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="0" r="5" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="5" s="0">
+<O>
+<![CDATA[วันที่จัดส่งโดยประมาณ:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand upParentDefault="false" up="B1"/>
+</C>
+<C c="2" r="5" cs="3" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDG028_FORMAT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="5" r="5" s="0">
+<O>
+<![CDATA[ที่อยู่จัดส่ง:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="6" r="5" cs="4" s="0">
+<O t="DSColumn">
+<Attributes dsName="address" columnName="ADDRESS"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters>
+<Parameter>
+<Attributes name="docno2"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=C4]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="0" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="6" s="0">
+<O>
+<![CDATA[วันที่ออกเดินทาง:]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand upParentDefault="false" up="B1"/>
+</C>
+<C c="2" r="6" cs="3" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDG022_FORMAT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="5" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="6" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="7" s="7">
+<O>
+<![CDATA[ข้อสังเกต:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(C8)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand upParentDefault="false" up="C1"/>
+</C>
+<C c="2" r="7" cs="2" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDG053"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="4" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="7" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="8" s="0">
+<O>
+<![CDATA[คู่มือการใช้งาน:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B10)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="8" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="9" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="9" cs="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="ooff_t" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[6]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[2]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B10)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="0" r="10" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="10" s="8">
+<O>
+<![CDATA[รายการ]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="2" r="10" cs="2" s="8">
+<O>
+<![CDATA[รหัสสินค้า]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="4" r="10" cs="2" s="8">
+<O>
+<![CDATA[เลขที่ใบสั่งขาย/เลขที่ใบสั่งซื้อของลูกค้า]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="6" r="10" s="9">
+<O>
+<![CDATA[ยื่นขอจำนวนการส่งออก]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="7" r="10" s="8">
+<O>
+<![CDATA[หน่วย]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="8" r="10" cs="2" s="10">
+<O>
+<![CDATA[ไลบรารี/ที่เก็บข้อมูล/แบทช์จำกัด]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand/>
+</C>
+<C c="0" r="11" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="11" cs="9" s="0">
+<O>
+<![CDATA[คู่มือการใช้งาน:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B13)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="0" r="12" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="12" cs="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="ooff_t" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[7]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[2]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B13)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="0" r="13" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="13" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDHSEQ"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" leftParentDefault="false" left="C4"/>
+</C>
+<C c="2" r="13" cs="2" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH006"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="4" r="13" cs="2" s="6">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH001"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="6" r="13" s="12">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH016"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0" upParentDefault="false" up="B1"/>
+</C>
+<C c="7" r="13" s="6">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH015"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="8" r="13" cs="2" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="L2_XMDH012_INAYL003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<Expand dir="0"/>
+</C>
+<C c="0" r="14" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="14" s="6">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C15) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="14" cs="2" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="X_IMAAL_T_IMAAL003"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" upParentDefault="false" up="C14"/>
+</C>
+<C c="4" r="14" cs="4" s="6">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="L_XMDA033"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" upParentDefault="false" up="E14"/>
+</C>
+<C c="8" r="14" cs="2" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="L_XMDH013_INAB003"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" upParentDefault="false" up="I14"/>
+</C>
+<C c="0" r="15" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="15" s="6">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C16) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="15" cs="6" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="X_IMAAL_T_IMAAL004"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" upParentDefault="false" up="C15"/>
+</C>
+<C c="8" r="15" cs="2" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH014"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" upParentDefault="false" up="I15"/>
+</C>
+<C c="0" r="16" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="16" s="6">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(C17) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C17"/>
+</C>
+<C c="2" r="16" cs="8" s="11">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH007"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.ObjectCondition">
+<Compare op="0">
+<O>
+<![CDATA[ ]]></O>
+</Compare>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" upParentDefault="false" up="C16"/>
+</C>
+<C c="0" r="17" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="17" s="13">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(D18)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="17" s="11">
+<O>
+<![CDATA[ข้อสังเกต:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(D18)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="3" r="17" cs="7" s="0">
+<O t="DSColumn">
+<Attributes dsName="axmr520_f01_t" columnName="XMDH050"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr printContent="false"/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(D18)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="B18" upParentDefault="false" up="C17"/>
+</C>
+<C c="0" r="18" s="6">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDIDOCNO"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[XMDIDOCNO]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[XMDISEQ]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters>
+<Parameter>
+<Attributes name="docno1"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=C4]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C4"/>
+</C>
+<C c="1" r="18" s="14">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="18" s="15">
+<O>
+<![CDATA[ลำดับรายการ]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="3" r="18" s="15">
+<O>
+<![CDATA[คลัง]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="4" r="18" s="15">
+<O>
+<![CDATA[พื้นที่จัดเก็บ]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="5" r="18" s="15">
+<O>
+<![CDATA[เลขที่คิวงาน]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="6" r="18" s="16">
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="7" r="18" s="16">
+<O>
+<![CDATA[จำนวน]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="8" r="18" s="15">
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="9" r="18" s="15">
+<O>
+<![CDATA[หน่วย]]></O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14" upParentDefault="false" up="D18"/>
+</C>
+<C c="0" r="19" s="6">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="1" r="19" s="14">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDISEQ"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[XMDIDOCNO]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=C4]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[XMDISEQ]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B14]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="C19" upParentDefault="false" up="A19"/>
+</C>
+<C c="2" r="19" s="11">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDISEQ1"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="3" r="19" s="11">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="TRIM(XMDI005)||&apos;.&apos;||TRIM(INAYL003)"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="4" r="19" s="11">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="TRIM(XMDI006)||&apos;.&apos;||TRIM(INAB003)"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="5" r="19" s="11">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDI007"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="6" r="19" cs="2" s="12">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDI009"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[=$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="8" r="19" s="11">
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="9" r="19" s="11">
+<O t="DSColumn">
+<Attributes dsName="xmdi_t" columnName="XMDI008"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B20) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="G20"/>
+</C>
+<C c="0" r="20" s="6">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAODOCNO"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[INAODOCNO]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=C4]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[INAOSEQ]]></CNAME>
+<Compare op="0">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=B14]]></Attributes>
+</O>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters>
+<Parameter>
+<Attributes name="docno"/>
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=C4]]></Attributes>
+</O>
+</Parameter>
+</Parameters>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="C4"/>
+</C>
+<C c="1" r="20" s="14">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="2" r="20" s="15">
+<O>
+<![CDATA[ลำดับรายการ]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="3" r="20" s="15">
+<O>
+<![CDATA[ลำดับ]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="4" r="20" s="15">
+<O>
+<![CDATA[หมายเลขล็อตการผลิต]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="5" r="20" s="15">
+<O>
+<![CDATA[หมายเลขการผลิต]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="6" r="20" s="16">
+<O>
+<![CDATA[จำนวน]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="7" r="20" s="15">
+<O>
+<![CDATA[วันที่ผลิต]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="8" r="20" s="15">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="9" r="20" s="15">
+<O>
+<![CDATA[วันที่ที่ถูกต้อง]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="0" r="21" s="6">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[len(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="1" r="21" s="14">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAOSEQ"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[INAODOCNO]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[INAOSEQ]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="C21" upParentDefault="false" up="A21"/>
+</C>
+<C c="2" r="21" s="11">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAOSEQ2"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="3" r="21" s="11">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAOSEQ2"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="4" r="21" s="11">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAO008"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="5" r="21" s="11">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAO009"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="6" r="21" s="12">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAO012"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="7" r="21" s="11">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=FORMAT(inao_t.select(INAO010),$date_fmt)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="8" r="21" s="11">
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="9" r="21" s="17">
+<O t="DSColumn">
+<Attributes dsName="inao_t" columnName="INAO011"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[LEN(B22) = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="0" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="22" s="18">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="B14"/>
+</C>
+<C c="2" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="22" s="18">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="9" r="23" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="24" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="24" cs="9" s="0">
+<O>
+<![CDATA[คู่มือการใช้งาน:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B26)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="0" r="25" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="25" cs="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="ooff_t" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[7]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[1]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B26)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+<C c="0" r="26" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="26" cs="9" s="0">
+<O>
+<![CDATA[คู่มือการใช้งาน:]]></O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B28)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand/>
+</C>
+<C c="0" r="27" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="27" cs="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="ooff_t" columnName="OOFF013"/>
+<Condition class="com.fr.data.condition.ListCondition">
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF001]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[6]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF012]]></CNAME>
+<Compare op="0">
+<O>
+<![CDATA[1]]></O>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF003]]></CNAME>
+<Compare op="0">
+<ColumnRow column="2" row="3"/>
+</Compare>
+</Condition>
+</JoinCondition>
+<JoinCondition join="0">
+<Condition class="com.fr.data.condition.CommonCondition">
+<CNUMBER>
+<![CDATA[0]]></CNUMBER>
+<CNAME>
+<![CDATA[OOFF004]]></CNAME>
+<Compare op="0">
+<ColumnRow column="1" row="13"/>
+</Compare>
+</Condition>
+</JoinCondition>
+</Condition>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[條件屬性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(B28)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.RowHeightHighlightAction"/>
+</Highlight>
+</HighlightList>
+<Expand dir="0"/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="3600000">
+<PaperSetting>
+<Margin top="986400" left="1440000" bottom="986400" right="1440000"/>
+</PaperSetting>
+<Background name="ColorBackground" color="-1"/>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[(axmr520)    ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[總經理：____________________]]></HFElement>
+</LeftList>
+<CenterList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[製表日期與時間：      ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.FormulaHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Formula content="mid($pdate, 1, 19)" text=""/>
+</HFElement>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[                                   製表人:      ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.FormulaHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Formula content="$user_name" text="null"/>
+</HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[協理：____________________]]></HFElement>
+</CenterList>
+<RightList>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[頁次:  ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.PageNumberHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[1]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[ /  ]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NumberOfPageHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[100]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="Arial" style="0" size="72"/>
+<![CDATA[__________________________________________________________________________________________]]></HFElement>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.NewLineHFElement"/>
+<HFElement className="com.fr.base.headerfooter.TextHFElement">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<![CDATA[經辦：____________________]]></HFElement>
+</RightList>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="1" size="112"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style imageLayout="4">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="96"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="1" size="96"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1" color="-16777216"/>
+<Bottom style="1" color="-16777216"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<Format class="com.fr.base.CoreDecimalFormat">
+<![CDATA[#0.000]]></Format>
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72" foreground="-1"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border>
+<Top style="1" color="-16777216"/>
+<Bottom style="1" color="-16777216"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border>
+<Top style="1" color="-16777216"/>
+<Bottom style="1" color="-16777216"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<Format class="com.fr.base.SimpleDateFormatThreadSafe">
+<![CDATA[yyyy/MM/dd]]></Format>
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="ColorBackground" color="-1"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微软雅黑" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="17" color="-6908266"/>
+</Border>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="62b619b3-b22e-4de3-bbba-a5eb0bb06d14"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="B1C12E9E-122B-4341-BD3D-C243209EC94C"/>
+</TemplateIdAttMark>
+</WorkBook>

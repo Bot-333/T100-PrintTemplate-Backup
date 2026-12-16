@@ -1,0 +1,361 @@
+{
+	"Kanban_Info": [{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "Main.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "機加工行業車間戰情室",
+				"zh_CN": "机加工行业车间战情室",
+				"en_US": "Machining industry workshop"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/demoeffk01.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "狀態佔有率分佈",
+				"zh_CN": "状态占有率分布",
+				"en_US": "State occupancy distribution"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/demoeffk02.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "能耗",
+				"zh_CN": "能耗",
+				"en_US": "Energy consumption"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/demoeffk03.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "設備即時狀態與稼動率",
+				"zh_CN": "设备即时状态与稼动率",
+				"en_US": "Equipment real-time status and utilization rate"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/demoeffk04.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "設備運行參數",
+				"zh_CN": "设备运行参数",
+				"en_US": "Equipment operating parameters"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/A13_A22.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "A13_A22產線",
+				"zh_CN": "A13_A22产线",
+				"en_US": "A13_A22 production line"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "EFF/A23_A30.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "A23_A30產線",
+				"zh_CN": "A23_A30产线",
+				"en_US": "AA23_A30 production line"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/demoprsk01.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "本月實際產量",
+				"zh_CN": "本月实际产量",
+				"en_US": "Actual production this month"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/demoprsk02.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "生產進度",
+				"zh_CN": "生产进度",
+				"en_US": "production progress"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/demoprsk03.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "交期達成率",
+				"zh_CN": "交期达成率",
+				"en_US": "Delivery rate"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/demoprsk04.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "每日產量與達成率",
+				"zh_CN": "每日產量與達成率",
+				"en_US": "Daily production and completion rate"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/daily_form1.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "交期達成率-折線圖",
+				"zh_CN": "交期达成率-折线图",
+				"en_US": "Production achievement rate - line chart"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "PRS/daily_form2.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "交期達成率-直條圖",
+				"zh_CN": "交期达成率-直条图",
+				"en_US": "Production achievement rate - straight bar chart"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "QTY/demoqtyk01.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "不良原因分析",
+				"zh_CN": "不良原因分析",
+				"en_US": "Analysis of adverse causes"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "QTY/demoqtyk02.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "生產直通率",
+				"zh_CN": "生产直通率",
+				"en_US": "Production pass rate"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "QTY/demoqtyk03.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "報警信息",
+				"zh_CN": "报警信息",
+				"en_US": "Alarm information"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "QTY/demoqtyk04.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "製程不良率",
+				"zh_CN": "制程不良率",
+				"en_US": "Process defect rate"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "QTY/demoqtyk05.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "歷史報警分析",
+				"zh_CN": "历史报警分析",
+				"en_US": "Historical alarm analysis"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "equipment.frm",
+			"fixparam": [{
+				"op": "page"
+			}, {
+				"goal": 85.0
+			}],
+			"parameter": [{
+					"actrulData": 86.5
+				},
+				{
+					"lastMachineKeep": 5
+				},
+				{
+					"machineOutKeep": 2
+				}
+			],
+			"language": {
+				"zh_TW": "設備面版",
+				"zh_CN": "设备面版",
+				"en_US": "Device panel"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "AGV_DEMO.frm",
+			"fixparam": [{
+				"op": "page"
+			}],
+			"parameter": [],
+			"language": {
+				"zh_TW": "AGV軌跡",
+				"zh_CN": "AGV轨迹",
+				"en_US": "AGV track"
+			}
+		},
+		{
+			"type": "formlet",
+			"from": "Standard",
+			"appId": "sampleApp1",
+			"module": "demo",
+			"name": "設備.frm",
+			"fixparam": [{
+				"op": "page"
+			}, {
+				"goal": 85.0
+			}],
+			"parameter": [{
+					"actrulData": 86.5
+				},
+				{
+					"lastMachineKeep": 5
+				},
+				{
+					"machineOutKeep": 2
+				}
+			],
+			"language": {
+				"zh_TW": "設備面版",
+				"zh_CN": "设备面版",
+				"en_US": "Device panel"
+			}
+		}
+	]
+}

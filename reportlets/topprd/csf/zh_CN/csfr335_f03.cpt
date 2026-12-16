@@ -1,0 +1,1437 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20211223" releaseVersion="11.5.0">
+<TableDataMap>
+<TableData name="csfr335_f03_t" class="com.fr.data.impl.DBTableData">
+<Desensitizations desensitizeOpen="false"/>
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[topprd]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT  *FROM csfr335_f03_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}']]></Query>
+<PageQuery>
+<![CDATA[]]></PageQuery>
+</TableData>
+</TableDataMap>
+<ReportWebAttr>
+<ServerPrinter/>
+<WebPageContent>
+<Listener event="afterload">
+<JavaScript class="com.fr.js.JavaScriptImpl">
+<Parameters/>
+<Content>
+<![CDATA[(function () {
+  var CLICK_DELAY = 1000;   // 等页面渲染完再点"打印"                        //可选1000
+  var GRACE       = 600;   // 点完后的宽限期，先别急着倒计时                 //可选500
+  var CLOSE_AFTER = 800;   // 没有任何遮罩/弹窗，安静这么久才关页           //可选800
+  var MAX_WAIT    = 60000;  // 兜底：最多等 60 秒，防止页面永远不关
+
+  var LAUNCH_KW = ['启动本地打印软件', '正在启动本地打印']A;  // 拉客户端的遮罩
+  var DIALOG_KW = ['静默打印']A;                             // 打印设置窗
+  var FAIL_KW   = ['本地打印软件启动失败', '查看启动帮助']A;  // 客户端启动失败页
+
+  // 同时扫主文档和同源 iframe（报表正文常在 iframe 里）
+  function eachDoc(fn) {
+    fn(document);
+    var fs = document.getElementsByTagName('iframe'), i, d;
+    for (i = 0; i < fs.length; i++) {
+      try { d = fs[i]A.contentDocument; if (d) fn(d); } catch (e) {}
+    }
+  }
+
+  function hasText(kw) {
+    var found = false;
+    eachDoc(function (doc) {
+      if (found) return;
+      var els = doc.querySelectorAll('div,span,label,td,p,a,button,h1,h2,h3');
+      for (var i = 0; i < els.length; i++) {
+        var e = els[i]A;
+        if (e.offsetParent === null) continue;       // 不可见
+        if (e.children.length !== 0) continue;       // 只看叶子节点
+        var t = (e.textContent || '').trim();
+        if (!t) continue;
+        for (var k = 0; k < kw.length; k++) {
+          if (t.indexOf(kw[k]A) >= 0) { found = true; return; }
+        }
+      }
+    });
+    return found;
+  }
+
+  function clickPrint() {
+    var hit = false;
+    eachDoc(function (doc) {
+      if (hit) return;
+      var nodes = doc.querySelectorAll('span,div,a,button,td');
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i]A;
+        if (n.offsetParent === null) continue;
+        if (n.children.length !== 0) continue;
+        if ((n.textContent || '').trim() !== '打印') continue;
+        var target = n.closest('[class*="btn"]A,[class*="item"]A,[class*="tool"]A,[class*="fr-"]A') || n.parentElement;
+        console.log('[auto]A 点击打印按钮:', target);
+        target.click();
+        hit = true;
+        return;
+      }
+    });
+    return hit;
+  }
+
+  function closePage() {
+    console.log('[auto]A 关闭页面');
+    window.close();
+    if (!window.closed) { try { window.open('', '_self').close(); } catch (e) {} }
+    if (!window.closed) { try { location.replace('about:blank'); } catch (e) {} }
+  }
+
+  setTimeout(function () {
+    if (!clickPrint()) console.warn('[auto]A 没找到"打印"按钮');
+
+    var startedAt = Date.now(), idleAt = 0, done = false;
+
+    var timer = setInterval(function () {
+      if (done) return;
+      var now = Date.now();
+
+      if (now - startedAt > MAX_WAIT) {          // 兜底
+        done = true; clearInterval(timer); closePage(); return;
+      }
+
+      // ⓪ 客户端启动失败（本地打印软件启动失败！）：留页面
+      if (hasText(FAIL_KW)) {
+        done = true; clearInterval(timer);
+        console.log('[auto]A 检测到"本地打印软件启动失败" → 保留页面，不关闭');
+        return;
+      }
+
+      // ① 打印设置窗出现（quietPrint=false）：留页面给人配
+      if (hasText(DIALOG_KW)) {
+        done = true; clearInterval(timer);
+        console.log('[auto]A 检测到打印设置窗 → 保留页面，不关闭');
+        return;
+      }
+
+      // ② 正在拉起客户端 / 等浏览器协议弹窗：继续等，不计时
+      if (hasText(LAUNCH_KW)) { idleAt = 0; return; }
+
+      // ③ 点完后的宽限期
+      if (now - startedAt < GRACE) return;
+
+      // ④ 一切安静 → 开始 3 秒倒计时
+      if (!idleAt) {
+        idleAt = now;
+        console.log('[auto]A 打印已提交，' + (CLOSE_AFTER / 1000) + ' 秒后关闭');
+        return;
+      }
+      if (now - idleAt >= CLOSE_AFTER) { done = true; clearInterval(timer); closePage(); }
+    }, 500);
+  }, CLICK_DELAY);
+})();
+]]></Content>
+</JavaScript>
+</Listener>
+<ToolBars>
+<ToolBarManager>
+<Location>
+<Embed position="1"/>
+</Location>
+<ToolBar>
+<Widget class="com.fr.report.web.button.page.First">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_Report_ReportServerP_First')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[first]]></IconName>
+</Widget>
+<Widget class="com.fr.report.web.button.page.Previous">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_Report_ReportServerP_Previous')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[previous]]></IconName>
+</Widget>
+<Widget class="com.fr.report.web.button.page.PageNavi">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+</Widget>
+<Widget class="com.fr.report.web.button.page.Next">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_ReportServerP_Next')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[next]]></IconName>
+</Widget>
+<Widget class="com.fr.report.web.button.page.Last">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_Report_ReportServerP_Last')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[last]]></IconName>
+</Widget>
+<Widget class="com.fr.report.web.button.NewPrint">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_Print')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[print]]></IconName>
+</Widget>
+<Widget class="com.fr.report.web.button.Export">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Export')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[export]]></IconName>
+<Buttons pdf="true" excelP="true" excelO="true" excelS="true" word="true" image="true" html="true"/>
+</Widget>
+<Widget class="com.fr.report.web.button.Email">
+<WidgetAttr aspectRatioLocked="false" aspectRatioBackup="-1.0" description="">
+<MobileBookMark useBookMark="false" bookMarkName="" frozen="false" index="-1" oldWidgetName=""/>
+<PrivilegeControl/>
+</WidgetAttr>
+<Text>
+<![CDATA[${i18n('Fine-Engine_Report_Email')}]]></Text>
+<Hotkeys>
+<![CDATA[]]></Hotkeys>
+<IconName>
+<![CDATA[email]]></IconName>
+<EmailButton customConsignee="true" consigneeByDepartment="false" consigneeByRole="false"/>
+</Widget>
+</ToolBar>
+</ToolBarManager>
+</ToolBars>
+<WebPage isPage="false" showAsImage="false" autoScale="false" tdHeavy="false" pageFixedRow="false" pageFixedRowCount="30"/>
+</WebPageContent>
+</ReportWebAttr>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false" allowDoubleClickOrZoom="true" functionalWhenUnactivated="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="0" T="5"/>
+<FR/>
+<HC/>
+<FC/>
+<USE REPEAT="false" PAGE="false" WRITE="false"/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[256673,1475873,1122947,345600,2085473,1512000,1512000,1512000,1512000,1512000,1512000,1512000,1512000,256673,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[2743200,3689684,2406315,1604210,3052800,0,0,0,0,2743200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" s="0">
+<PrivilegeControl/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="0" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="2" r="0" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="3" r="0" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="1" cs="2" s="1">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC006"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="2" r="1" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC003"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="4" r="1" rs="2" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC001"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Present class="com.fr.report.cell.cellattr.BarcodePresent">
+<BarcodeAttr type="16" RCodeVersion="0" RCodeErrorCorrect="1" RcodeDrawPix="2"/>
+</Present>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="5" r="1" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC001"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="F2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="2" cs="3" rs="2" s="3">
+<O t="XMLable" class="com.fr.general.ImageWithSuffix">
+<FineImage fm="JPEG" imageId="__ImageCache__3D952D6CC4E6ED44F84DC00C27DB84FA">
+<IM>
+<![CDATA[Uq1n4<8IR5^87"2<"a5=8l>td*5eT?87M!8b%W=s8.m[QZUn"h;b?DIVG\Zoaf1ebS18`[S;
+%V3@hN6+j"Rp04aWdVoD)_Mht=UakP)T[lZm*Fq."%*^".M5pNjRaCQ3F$ap-E<\$`[KA<m7
+H%/L1(6bj:!k5Y#FV\,?slUI=nFfPMoAVRKG>CgAOA7X<686Z*G3mJK?\H2K/Qcq5<jXXBSX
+cd%nJDO,1(0Dn./%]AW.m"uP$Q_RVldHeU=FXu$]Afk[olq;ch3XW\YW`SZ0V9':/=Z\n?5rjM
+bAY2>IN]Ahqd(I?X)B]AcB1Y*ABB+2)D^$o%-`C]A4:QT>u$r6FZXZqh<1O$-,7Y&!MNr\2^4'?
+;$j^L-RRZ[S,=Dh@HO>dIi`5e.sV&fYioZgX1&h/<RitqhUd3iBl.YSq"X)pG>E-a5@\)_aV
+j4>)#H<W1&4Hr4#ans>_JD2J)ZUlAH+a`s(,I$d(#An?S8rqmS@(Cb9Hr@Y\s8o/ULR%[lGm
+]A5"'\^^A(\I%c;b>hCPk:hjLZgiVL%6)n-jGkR.<Bp-0f!h[Af5s&!>,*SCB*(DBmq.t]A0EF
+rc)8&GX^gkLR'3Z<F(%4Gfl"O37r<-O#sN&1.<Hh93udna=L;4%H@e'D_?:?+L1EOoO&JlRC
+DF6sa3:mF3_+E[CjKoRaVr:F8<2+#nkOH>TM!7@60f41:$dEECY0GZ&r<)/0MT)1H8P3-3G3
+fr]Ag,R.&*'lCMah?SfEORc+#dCcEZ^HXs.FB>s6/3a4og;#m*#N@=%"q4Cr(H]AW[<qik.G+i
+bcC[,+M3)eOb@;BXr,jaOIEbS<=D3KPrI:2`]AC9d&CS3_A*H-uSP"RJT3%^P156s*"8[[+W3
+16]Ag`j2VOKXnHCX6\dIGY##YaGV-:CCQor=Fi::hQ0%;CLi#G<]A1dB)u39rYF>.#KoOCqQC$
+L6m;?[Fo@lV+1gBo.7p!HeLJa"Gr=3Y/P.QC=&<)6RR("nW.Y`OfGd"]AMFaBX1#QTJ)&c)K[
+2Pp0[@%K-)f?(QeH^aZD3WjcKLs_tJDifj8BV,-p.+2'3%k;nJtqG0"D<hb@dsZ'o4[(Xub4
+-F<57X%J`#9f^Xc#P]A[#R3LF=pLsY[-P)hnf=e"L;s/,.ED<`GAX8i(FKgAD&W76u6`+[G8t
+uT0);4bDiDqrp>9Q@OidMX7W0NbX9-g>Z%HJ2.qRllFeT,4]A<f;+71Z\Xsa-m1tpW4taWls7
+WqA.l:0.'(<'P#J!2Em!VI3p#@I^AA:8rI]A6o\M+7pg,X+``0ST@?.FN]APH","P:U@iC:MP"
+c.QpD]Ab"+F6d-bfWiH\OG%[@?IqY$mLZ)3042t:mUFa;YG0jnRQg`-@l$+_5EricN-h0;IHK
+n4$/Qu*I6cX#rejk6,g2Tm%Z%^*W2]A;(YaAkWb9\P>R*mUOpWlXs`6%Jj$D^pj@Gd]AiB;T:;
+s6?A\V9dL>Doqf?C4YgA.fI2HK9HrXDY%_kP$]A'q*c>:fI)M?Q%:QG*<u2Hn>c+gH5H9mTO/
+K9,o]AR@^;t5HGC@K!9.bF$3h-"LIhK2=KgX![[c%RU1T5H"7]A_a<pPXNRLdCU9;mI2(U8AnX
+,6\T>,`^i8[9C11*X3%tqG2"Z6-[;9"NX[T=^!Bu69jm@NpXP9V:34\)2T,Z>]As;-H$g)PDo
+?t8*deAXR=(BAsa-lI(mYe5(Z.8u"7W)tj`H6(nkWbu0(ZX^;Lo.-.jD!kHaXCM)8]A8#r*KC
+kcFZHq#>6Es>CY%SCeuae$'uIpsC$aHECs6%eit8O6F;6O7,6Y<pa#;i0A#=NMj/)+kjaJkP
+Rf0q=P7<qmWE81gm^1\V5#jdo>sQ*nH6tNhNaU9O\rn^GO*Qf*GD(&P9*+XV\Ru?FL#bHl^T
+ID/3Re!'bV''`LW6TGa(@oEF+-C.c/4hdiUapIoI5NQ:+tiuNoS[V"\4a%:]A)N]AQUif7bQtc
+Wloe&hn-q+^V7,O3-(lsX_I?\4;%4Y9"2_27\o*dWkVk.eJLQq6NKcj/S.rc8'B+A&'HI"X[
+[*^[$3V!).C.^IL6"(Z0!9ur[tHrYBtejgPFPd2-!3It_r#$6)mQUb?S;l^%5"'n!r9=!#WI
+LcDVjjWK43@Ug/k81>Q(cJl6;H+]AWc:m@1P,`"28TtSAEXJkA+j"+6;`rS6bF.3'gWhB!-<s
+HHgqF/6I"O9#t;YYg0p!0ps]A".:hmOAgP!ojfT;"&>d-c%YZc2h^SJbLt$At\^hBD1VRj>j&
+b`j*lX`dKp(*Pnbc'XVg&<rga!&(>N;@XNa$S&pnSUcVr('nr/@<>VLK[D#>!9I,B'Hieu%]A
+DP(#gMk_>bR<<=fYfHQ9rM]AD"nT5@Q<+N_p%[7#rWKeFGl),;E;hrG4hB9:'e%I6&MhTs^d$
+`4QXmYN9'Fj>^uGKG,fYpVV.\8b2fnPWa`';Qr2*cnjK=qdXiL,PU]A9%K7pA]AH]A%p4!Tg]A=&
+Zf^FI9r8Z)a>50iJ$Gkonh'.]APT`XE^DKe5!-P%O-a>!B.8k2W?VWFF$?'2R\rg7>=he:.bg
+A!!0&;ZJ"6iV]Ab+o:\?]A3S@Jlm43rFOZH,5?ebUH\%9"!@3DWXE;PCOs$_H]AcEpN)>_Ir1f$
+bJJlA^Tt2nY!0D=t#KNDa20REb:^)_E!bSZsfD^h7<2*-Vd2B<]A7$X)!2DS>G6VZuji*DR1u
+'r"Kjm=dZ\1^Lj4O>iPTIjoaLe;GUS:)qQi&G(4s-l;sf:FXs2XQ$JSW7qr_Nc4B%HM6@NQK
+R+3d?a.;IBB]A41cRFR"oC@%e=tflZ?.-&aH\Td&aN$D552n'4'5<$M"=C:2Z9$ON[Wj[V-1b
+njHR'8Sc6=au?bS5]A]A@T_Z137/QWjGWdp1Rf.fgKQ,YXbdkYb*Z#6iZgFINep+Ph)R(a,UP+
+FR0PC=foOg$P*Q&>(TgC5EQNe.A.,]Ai4mt/V/4=[]AQpHHfVH&ohmJa$X[i1iaTlLKLk/&":3
+Wnl\6l9-nHT0@2!m/<?dYa(^O<:#`DuFZ*A2aO2&0[#>9$e7[W/@alsqq+N'd7M_PP5"j\8[
+=q+9k7S[-F4ANS&DKaX`mAo/`7S:W._MLFFk&i+/1KP_sT#9*jb/%W+9I3YoHcj#!AIiF3i"
+WV(0V:GI_Z.C*/^h.Y'"(DSgDn;1j1Q"cs;mkK+#kQdERkH4J>VZ6h^pMS<%>g"#Of59ZZkt
+0I3qgs5LYSWMQ?p</!]AT[e"4oHFjU8[^a.e3]A_kU=cYMt]A*UD)2b9@!KVk>!)S!;u!n@j&LC
+%"SbqEteV_JmJ^T:'e^LiaY:X.4nZt.RfE\Cf8QZ?e1]AmNR95-Ud1tU)fm9Q0uV7t1Jh8Y]A^
+7a;Ys3Khh5_>EZgXN51_OFaq5dn`:%"B?!%T:3?>81%.mdAYI'P[XpLp*J^[Or,leFjUeK3`
+Tr?$WV$"]ARo5p^":aN3_>%J@>N`;f6/rd/V@G(QgC`<>KA0tRQdTH1[TC2pj4StnsMEtR>nB
+>R:5qMZ./oo?V"0AU5[Cs/ZuhrK1r42eN)A(YZZdmRdhA4Q,!ZD6r6#r7;Xj>*0Hlh;X*a]As
+c$^$%,(k>LOtL^?T>D\:&:<BV48c'GtW&9O0jRhP5$6"["gjAB=&Isk)TBZL?i=XP4P_\LO@
+)ShT52CYl;@q;JOT[G*R-'IHG`<DD?.Ib7m9EG1Nf*4EAlbuoPJjs7UefAkTb&J!2O/n)ZV8
+2YC;BTHM_FoFkJqPj9Rnn+FZ.#HddM'RXYYeojc]AN,A.CpSg?a4:\atYUM;X`t;g.%UtN]A*5
+gLE6J'[QPG?TK4,r_B-@Xo#O.(J&FQ\\3P)+GOb*Tj=OSWNL#@6o?f)"d$bmD@%[?5cfL\h8
+F@+%Ng4KVObkfY4?MHX\3D*N:!K`C['MN+kaV=F3TG7CRH^\R;B?_\cC"DG`[*6e&>;8N)&L
+E,-`_p=4g5mSZtfV2>IW,JI$*1oa'i2]A`=2=?W3YF%Ibo!`?blILm6";LT,fghLM]A25Y/TYG
+UuWQGpZ\7+8@I8r/gbSs1basjCY$0/G_6EOY:LKFdtP_77A?p%4RB0GfDW$\*NMP/hL/W]AUs
+>ULfAj)"!o\,=HYd:#LJO'7?7o+Umu=0t)('!Z>g'DZ,%jQp)9E.Q&jsaZ:DY/E$;t9DXOoi
+H%,?:T"X\u;Bo4$[b0fX!-03*b<)Dd0E<sd.h!H\=nDbt,4g676q7&G/g#p&QYrECka_`j\J
+0YYq528l%^Ifg-#5L4=i!fO#_?(6bn(6[D$/L:YqnR\;VAlqEK4c"o[@'Xmj>9u"9WCOR26\
+]A@F1KI+eS,h;i2<<OH3.>\g$c7k=.CFslom='!5"'ESb<OiEcC@P(>gphKhY;O-c`PCqFe$1
+fK:%N:)e?JN.3j54%3p]ACOc9#1%nqs$msUX]A9"3?Pe^lUguU2?%aC!hn6Q4=PGogT@dX%;N1
+3G[.H`mu[%[Jt&V`mJ833\i4phLBnS+GeLPLn!2L#Jflh)2hJa!o4GY&p:V1mY\r&;GTZ`cX
+e`r+T1$U^`f'T]ATrNWJV:T&\/3ZkqKCq"F+-hI#ki@A\9I>?2*dUluW?nq&E;q]A93.oB5>@3
+E8]A0>>_mEYg2ntQ8G6tC=1Z[(95#B[Q^Vi[0m_bA9Z)\We'Us]AmG+TYH;h_o`6,dCt@m(('R
+r2Z)Tn*PTSVVXhufe^AJHefmKj+\hY\UYl1q#48IU(ELAemnQ`/tm&VbDasW?fPTU/)c<h&>
+@B[DK()p)5GDE*SWBrkN60*33]A@dKpQ)^l$(L<d_8q4/K=he`gcKh>a?.`Drn)6X2KBpT;6H
+Ut_4<j&W,H1m:cPYWddF<sn+0oD6]Amn'.$T^JLrRCVnakZdf2XJ$41T$SD^N:?.Q3)*m8;tP
+ON,T29B5(F,fn`'$`'JZ;6Lt[^3f?+l/=&Yf?6moA!WO5jd+JG<&J_utl>HrFStpE6HDD#js
+"Ngm%84;Y-E!oeSZGG&jc@=6R!\JV["t!VKm.4mkO"1Ejh-/iE1[#9)#';<pWZah73D/?kc`
+S28S`CDDE?l6G14S4b(Hr)s3%64d7iLY%g0!C72-rV32Y*e:.S`rGe30gJ+s=!i8a3R(;.Rt
+Zh_&<GTE@"4utWB08#Z">[1a5%'2+$CLsJmO/4i+L%dlBLY;E?4*K:de9!i]AF6`*t8.S]AhjQ
+Qa9Fm*5V4a^od0r^S<@VNbPo?!7!rrsOu7LfXel7.rU@.OV>V<e![Ykaq<<g">1:hCR_abcV
+SXE09KPaKAJBK&:!7I9=N,L]At1o4&q^Wu:N1f^r,h+62,/Xep3"Z=$p^?r4)r`U$^l=!SQHQ
+?^JE?^Lj?$/F7=r7=r>6-;p=ljh[>B/mSXFE5jNe+Xh]A)CR*I7\e6a%HgNP)toZk`q>Tt2;j
+S/"#42p(!^93#1?A&f,M#K1E!=GqZM1]Am9/f7Q#kF/q1DT'Er7F>2,(naY0rK3++uRb+S)G&
++ALH@1M:SE#NjuLR&(ddUSu57GW0N[Zr#%]AGD_ueHb(\"qHh)M<UjhZ(8pFAB$Ks!gJ<gb]Ag
+^>pnFrr3Q5qf,3G5WYX'C7ZX*mn(l<.:eE1F<Z<+NNKcOhg0IUFgMYs01?eo#t7/q9.X1&MD
+q5)Nk!=DEgFnDDT@5+-IaaLq/0buu3ND8_sth-SSSbHeEX;HXE_2-`t]AT=>Y_WU[?&aNcFMb
+C"&jm5m/0[j(mXTEWT]AcilJOC.Egc7rmcc7r"eFG[YQ]A-<r\'"%c%mE&6"Zgck>n6#DMFS1A
+kllp='>7,Yhmd^3&d]A\Qt8kepTFnB:"Ed``]A^X'ap/bQ&Y\ckX1/:6J\<(s&Js>JL#_\)g24
+c3KKJ(hK?UNGcm;KNMC$d8_GaBZWbpm$ADtgj(Qbk!hAp]AQ%X/Fd/Vfk$M.I9rm&RF*8u!q>
+*7PG%b3Gdp(BoPU,5?/;&SR%^8un3@217?nnL[g0[EXTAj%R=afJ[l"8+rohTFn0=AuNUaCZ
+Zkq[$Q=@ELLDNDcPG[$[]AB]A8d4I@s?%q##>MTQ0/FA4c:Mp;)WL]A2.I:QAs_anR+,u<f;]AXD
+ej_gRjEoigh-qWd>AHd.Ro'>K9+HEN<r0RV.7DkcP.s\9WU21]A\omNA?WIXftoat8/VaMT+%
+Ami-?k+-96]A";XEXDg=%DSPH]Aa]AZeG'R_U(9T4qK`RKc76_UH[Ibp*89CRNh;+d?2)Y"bCm%
+X'pE"KpUrM^8]A2,oOAq5ruOMk9P,`P)8.pj1D>20dPV%`G+E.Xe'mmS3W,o^F,lsK7S7G1c>
+JtNP'M2+HmItmEdOWJ&='d4]AG2UV);57J]A(GS)hp:)@V>a>/ZV6A3oHDI]A/bHc4BP:0HO;@2
+OY1r:lEA6If8Q'AF%P:_rifC8&QMGc<dM5TMg-pX93oG-<>h*Q$pi"KG$\Ek.E<G!.AmqEVs
+%9-Rk%;ka\Ii)WC)fYL5XqVfq"6An-&pko3Le[Jd%Dc$6q'&tURe""P]AG<]AE'!UN`i7R_/%3
+%/c^e"K)>$d`3aXaF)j_hZEVRRS2S:,\+&PPWY?J"GOTPCZLiBS5Ks80:`WJXG9k7>OeW<>_
+n`9kG92B&nhU;cep1bifa%#$Omn$PIqQ[%SQ;;A0Z.*RUYV4W?l$t&;#F]AQ/(6k<M"j:WA/#
+e+AYP5^rQ:HS\F50^U-:EJ&C!*,!hTl3+'02P@*b.JK]AJdrn@Z+"-/I4I66*(UH%ueuq7'_"
+N[oel5OoP9r2<(/uN?+5A,:4-gQ[Uk_C#;``-5YH/Wm&_fI-Bfm=!'!f.a"3+@j\i!qb-0Z;
+oa`VH/ku8s*dfi-+;1t4E&5)n\nS3A%p^chcjfC_=e^^dJjad+_?*GdTY68?!8dkmeCo5c?g
+FTr#C3L\n@nrbVO?UMI7JFokA+#D:$]A4b+*aE>3?*"oC/4[)ZurL))UYK1/J9$cUF%E]A[tSl
+4^kE6#c<3;eS^G2e1?&Mjj)nLXt6sU+J6HlRLV"d>IE+D\]ANR8d$\P#N9pJNi3:2(,Rip*^&
+)fS%qhc1%Y2f!3;/:.btt>]A=WqHqb]A\P@"$^rsklp?EVR6JfD=49&(8olgjJf0++MZtJ5o.;
+W+CG+\bd=.k.HpE)bI(@q),e6Sc_HM_"f%%fZE)1XN':qad<<3q<H/VJQc`[oI>"M$*l?h5[
+JS&I2g@JOkZTXL>&GbmPjA"F>Ra3VHS8rj*lBQJe`VMd8ShWuUC%>NVl_g!NFld:=\Z^XBi"
+KIPo0ZKU(k,XTNN;RL5n*0gB`0gFA_H_*l#%CP(HOS557//CJKIIoJW*Yl&$c'g+bE%W%Mnp
+5VTG&*su4l*!4f$ElN<!kZL\sp>>PC&UCn60\k.!"m\A85nWPFfWF'n[mi3[h7)uJB=+0L]AR
+#;NZhI+92_/^'`\;jbE9e;'%A3oZIu4SMo99;VG!(Q30ok?l0h9F:%dB&V%c(3_5W)Zs?Hag
+PXfV06)Xg/-c;.8E7ke!ThJdEjJi?\[oLT(kh3OF*WeLc+"&W*@RD/2>M^$ej5nGdgp[!>sR
+V>p=DU@-P2:Oc/<^Fp,MS=s)#Ji>^4WZMD4=pt&krt>_,Rtt4([Q94(^61hq:A_Y^4qip]AtK
+fii$A[=d3B2.mRZdIemO0X9p.d5,H#>;,`fjV9[O@33/to)(Vsik,oIn(%dClpYl6&Br"Zru
+C[@lCp;!giUuH\/Gp/=ebmSX5]ASQ*iA,6HI_d#=A+6TbiCH$3JX3J5He1>U_o>mhh:WPO"G.
+7E57:PO*TOE;%qV9cVLa.t]ADWI'7]A"RJH%G;Ib'L(4kF%'!X\.e,)nF<kIS#EI,DW9\]A)lS!
+<7Gi-)IW?(+MCfFR6PnI&n5CMCK@!SoJ>;E3liO^?-TM5>l&6bF1;Q4,s"Jn9%iqb[`i'T=H
+o:IYK^em<OqcghO^.O%?d-d\EJnL4XIs]AbPB;an@Eh?J$G(IO$+CDKR&3TXWc":SERV'WjE&
+YjShO[+F&AW2]Ag&lpp5`0D!HofDmuC+/e0Oc=-2QC,iB7CXil6eCpgbron(Mj@W;ZmAqp.3r
+f%k+!@3<BE&1W<XZ=;"g?W'.dET^;Ecl9froR>7.=grc"mC'tML1GCo/bbH5.[H=HfI8aul`
+Cma_3Rfo\!,E\0,EcAlE;C-`u"O""T#kaHt;2ak"W&RFCCD?16V#T\OLn9(R\-OQ_]A.Hq/Gm
+49C"14/IpIT*80t+d/'GLNs0<+FM8O+jqH=h&I*$)-'j0VFM,mmbT(b^-%7"Lhq^EBb58E$q
+KWfpHTBi!gB6pn)IjftNH$Y(%8K.L%lIMURiXT]Aog#Tef<et35s/^>/EG2K9/T\AX:"op62=
+A%*'cUU6Ft#(i*2J>$LIT]AGNCOH<4uCf_OOJd_iNo3<0\=P!4%f&<A^:0J%Ps$nQ.&k()+M_
+(#iV`mPmMJ*@fP<7Z>a\1PuUA)Q>7'I?7ESR0Y\lgaD+[b`0hiZhOG]AZ?TlnH\fdcmh#Fll=
++13[)C!mP9,l>Ubt,MDurRA*;mN@1\]ASGG,p`%q=a67'oT*,^f$=+fW9l"_dJU%b$.1FU&mF
+3*$&d:NTth0UVGrMiE[J>Bb0al6$CKDoV83eb.E8o;Lfm_k"tBD)6WQGer2INq#$c#O%X(%O
+7]ACm9+0Pr14k.Rj>cH_7+G>h#4%hu,!.tP/k4rJkA)KH/S^u+cp,Z77m!I:5jC47bD%knGCN
+Z0l[hS_G!:ia2_>bG1Xefg7J?:fRa,"bLt<7K^CpK)IVgkj,JS!0<XKU+oPNQlZ8Yq!mV/n'
+:#agW([8BmCT/<LF1:MGG]Aen4^$73!g>RX&l1roooR@(7s0>ToaUUa&e^6$p]A]A<Lr2Um$+g.
+EKSFN-4gMm_@=Uc,![g&L%jf.b&IMYjB^)\jnqcJOE7hn,_uk7iAKNoTh!$HU*,:^!8J$5?-
+<&`hAN]Ao8"7k0OfuTVM+la]Ae.[GLuk[G@UrOqW#tOf'hM^?A@QSGoEQ"0rkDEN+>TQ-W<]ASC
+)KnA<6p,'[0[5mU*<V<ZF8*39>d&-Q=f4**P_XF:MpQHs6f*eCBu(2GTRujUV=t:(G0?5LjW
+CsZ8*7P@\d2mMQnm"\.su.@bcUro@5;n9#\'rjX`#g21@D?4mXj$@LC$Mlb1L3GZ\$oSKQ.+
+.n03Ld8PO)I]AoR/;'GOD14$1qGdB.rVt03L#iA-X_J6o`U)s%A@V;bLmn\Nm;$*t+&o1)?Na
+.,LR,>n#_nmAS3-MOKGVeGuF[@PJSQ.]A!KMTRhkWtp'p?lWsTAS+\X\B\P6[70ZJJ8Y6^/i;
+MiGQ&0hFe7fD`4rY,9+2U7J$!lCc.3%Lc(R;+Z(,I3,kZY)g/PQ>1O&'_M8jtm3ojiM`VT-8
+R[KaLGtOfRe#7k0W%/0&ARbDa`@Q:XYuXtD?A'9#9'cf#o4<g52*iq>W)kg*bhI8Z^OKRKt`
+_Z\4Zr]AKOr.mEWHaT79GHe/9a*(lgDEO78TYdil:7YYo-Mf.K`hWdeC8+88Dujq!2InIO'0p
+S+Hm-&!8E-[d#$:A]A1'n1fB>:.+[1T%&rNt\`P'Ba6m5^dq3e;`Ug.cN"eg7:NOSrNg,nX=r
+r)]A9ZCNCRH3,]Ae7jP#a$-E5UL$Q*gcY@&Q/qr>pA:Ue`U_3e_pl)sqC&Mif8\#@WMZt@a=7]A
+q0QYMS?)b<,Jelq+7T7Or$#eLO^)2@)ZhlCQI`3^(!I!RKh;rB#["s/q&?->t)[(1up/E$EK
+r"0e6$pl8&``O7_te1a38/+T#B`-0;::2tJg5*U1dc'_q`k>eCmu,@A%`':&O-(mq;l!7Bmp
+#+:Dj2jDljmuS8mfJ_E[U#mCK3f6Cpn4L2n]Ab17YZWIq;K#RlhuOdBT5fI06MU4?Kf3d:8E[
+,Oi`jpoY($$7K[WQo8gJ]A6A1t.eT1U6;*GH=s;cZ_jpb_\bP`;Vj`\)_@qJRm:O'.)EnhM\>
+,&F(d1@SOY<[t,R"O&TT4+E9BEI$b)aLj!Z_M]Ak_XLMWb9%'DFXn!q8K+Gcu"f*(.o5j_A$)
+#cXo3-s6d]AK=IPRO79,[=[=&[TYO`8=TAiuqG=[!1D)!P4KLPc'p$ZNm/Hq9U-Fd$@-t+TQ#
+p&BT7e"ko3#&crKrCA@E/i7nJshQieq`838']A$a,k(`Z67trnA<UP6S9sa"TMj!6W'u4Sc&/
+jY*M+J>n837A*B$a_!N_T$I-&=!p#^kfGnGO?.p6dM^J5>\0BOp'Rg3rC)A.@o+3-"UJ2*2k
+poJ]AjBonuag'GJ@K"TuSphT)F;+K4\I'^7]AGAHBj"E%$edg-&0f:O$gMcO<LRR$T,D>7,LTD
+R2BSs'5@$VREl>-U_@Wu`S]A(!@lUn4>h:A:e;%8I(,1`iOgC"I2;Oprk<L9#kM\-,4$3lE*M
+tb-g=!8[eOIkdTQdGPo/n$im*qPD"GIi3df?ohI,J;s,P0dd,g3Hl4%[TWi?95:qJ2f*aF<#
+dtOgaKhGE0kho`WUFh_/qh8.g4J.!RZR.:Dn4Vo2=j`(O@nL3k76nZhsN)VPIm#+9C]At;7&,
+b8ECj@>RZITm\6Ot1FdNU%A5-!09oYgF]A?Mr!pc`e&jRjoP7d6At-n7oo>IaXI2&Y5M*H.i'
+2lcGN1Zb""^.@3Z(WOUF*#?R.L?4kD[q`1m\AWbpPXnl?ed/r;,/:;t09SK=e^YHOW+33t7<
+a*^?[5l>P$$H&r%'*=p%<!t`isn`6PYN&Rdo@A:>5s@>n4cTJWA93h>Q3e8_r);JZb(sRWe2
+m:%"a[-?23aGrP_.0I2!0=gA/B\.6?Dd(uK/D<lCl9HB*,(,Ia)0/XU_kh=1#MZL=:)$tSWo
+C4!#'f3knq(<ZE8imJg+=H%deL.O+:`f4eA=?fGI3$]A-bA:CKo6#uL^PNcPd^!?C"A0,X>D4
+QA5..IRHe-;qnaL7S7UJ^hN^N9l^Ll)cJ<6Ei48dLOB/P]AP&#,YZnofJK=kHQY>`#JX6g9!@
+S`N`PUIE]A.*(>(Xj:-Z1-d?i"D9S#2N^c]ASqh<UfDu\uOIP+D',WspIM[RPGd`nRQQIXkbW0
+k6L'e]Ao&'nIu.Wr7FUR<.1lPS'^A?585<?:I>>!IpR$9:=3-##66"c]A);b:%4dF+q=ou00r-
+qcE#qT1fN6^2?bU+jW!hs=\."[MK6r$^$%+rdCHm_HbtYqWQY:o9KcJk^5SorZ@<LSGYW3>3
+=/Zd7,\/=E9t1T'Jte,WGqq,Dm,_fZhbb^"eTSe+W6oN5MYVPU;Yf/oB&^=>I0*co)eX_qYN
+'$e'4t)``!JajDjt%5bT4OP;n.k$-[kj6Ke`!YVc=@4s;2-MZ4uP_(5H!mj`O"?@+m]AE,h'+
+)M@5naLebNl,S)HSS(UQP87r4"h=D:BT!l.X@/F)"j6d=97]A:a1,f[`?>Jh#3K,0$lUX4la[
+gq,I4*Eo^eea@"`Xl1pru^piFu26!V.ED[HXS2]Agn#)'Np_PIgrQLJTfH0bMdjE/@&.6&*sq
+5Y(OYR&[`sXjSEQQ-Y@isE9rm0d'6sEakS6Ime]AnLa&12oe.a-OUk!%^I+B\LOTLE+7*l3lU
+*>@Hrl<1EAOk2$AT#Y4.=fAE:6BM%J1.$V*Y"?I1n)0FX%>em;,,b4S<F"%-(]A12ELf<)-%5
+WrJ'04fP6&#c9hKc!d\"4&Zeb`CC`)s"BsBDijcJ6OISjL4D3Xk&PZH)Gd)$CKGDSu;&iLYE
+m`*Ka&1):gih[@aF[9AV%;j:a7?N/$$b"[Y2_r4HE<h4lACYkI:<>=O26AhOkN$_S.8jf8N%
+VX'i"+P6j]A(Yl;@<')]A$9jGF+!S@"J\Sk>h)+II!*bnSE2l`Xd0$fmKa88l7R*pgbLV`.;XZ
+_]Ao=_s_]AM.pUS@[O[7YWO3X7/f$Z9+;_Hs7YC*.,rOq[Q0RFBCsE;B375Wb(r@<?8uXd'=Z@
+[h#]AS[Ab5%HU975RQVTk*X2grem*?I1A-?H/Hre'BfR$V$D"3jC6%s('Gn4IPh2E48B@.^e3
+/A^$M0Aq0OW-hK<&VnX97>)%N'Qc,3gGbJ_(t<dm6]Aq&l=P!<)L5ra@-`fCcW@XMGN"PF9:]A
+E1625SMJ"^DLn9Aor$8)j$HUC^B?>2MQB.2er$M8Bbt@q+V]A%IT3qnkKl;rb<K_^n\8iN?8G
+o(HP=di!Ms=A2%'61>06t#l;';;c^VN0YQ2*2pm88Fa?#LH1R"&)5)umcTbJ>);JsIaHBg7W
+1582sl^m>*i\?B73$ZVf#0M4>Gf'!^%gD`l$)Hn*V]A4WG8qpq5l^-qa==_'?HO3`"e%jIX-"
+UHA-IYR'`Sg9&//$=?naK]A\@S+16,bdU[u#<(1*!DIaBS.oYV=e5hm=1$Mn]A)2'$p2!K2)6Z
+!#[k3Xme'%V:B+2i$S4Bp^&[hRi]AgMpZ):hpTHoZ;5YP3TG6(VD/&[R[NPnG'A7.g7^<015H
+r+tf\e`Z[E:``tSY*</9?DPk,5q%r`]A_<JDm?`2=Oro>J4<+7*oi%irlgN`A.Z?l\q;1q1PG
+5)5`WsIGA(RpToZ[HC#6Sc)B5tW7(:4deEDp5\]An?n)==ZlKk]AX7GP)Lq@cndudSV9]A5=i3h
+t_F,_e!&b@nAj%)1V(cSSJWBEVRqA\i'?X[od;Mb*BI.4Y=0Kh13q@P,@HddN(TAL9J%HC3>
+:7RVA15$^[IpM0$&+5*W1NnQ&Pa+B/J'1.N!8jOj_2[Fm=#Y#-]AIR.]AC"*&2ae_+L7LX/\7q
+R!E.630D9C&;UXhWAhM2]A4nL\u_;apIaU9ip4lV;3Nf'tSiE,XaU#Nmcg1pL-)Cb8Q@Q>Ro(
+gm964BQoF:RiE55DG8bq)psmo!c)]AFIDY(#.*;$fai3e0f<:C0dJigsRP_*>5SmYQ]A1*-jY,
+i'UW3XlA)DfhKoaQQrl)EPMSu7_kg.Zb*Y7Cd3Ik.8!Sg(YKlLSX>9uSVmm(]A)aRf;SJOb"N
++^;:E(*dXp]A?mY'S^VhI:rX]An_$uKRkcTbf*'!*M8(l?:6.e9THLbUVsBJgh),PZGaMm)VbZ
+A5asYM-DpTrNP=&c4YP7V<mFWmFo$PCV$HOSgat[ulY2N!6hY#'q?6TCo+_*f%KIq/m3:bfo
+'mU2]AR7a.Gg+Y'fLNE^"m$qjR8^2=FH=W@o7B*\u?n%EV>XBs7)\&k9b:gDsqi6>9<UG"/,9
+\UTL;ZKl&DPS5N4fXRi`*ARnd@pA2M)9D)`5%Si5.FsSZ)6?PK3RJpilq479HN1j;f./T!f2
+[uTQLDAi/pRrE<,U=E`<TfdfadD_2\dafnH6-$;.5a:_8.$kKrZQD;IaT<G$$(agsCEoU?_k
+&,R+,86Wq[8eV/D2U-$$>Yj%&p!jfn+\-[hZlBD8`=:2iEP&bS)*SRdNN_/+r9u9n2JdN'l%
+4a[K99C'J")G:8,ba)n.LiJ`H>7*gm$Z(n!^2P;-M-ps2_p/fY8F/R2=4:=WCa(GV5/c;JN"
+6>X?fgQ@g8aEBFYM:am2Fl*7CUEXj(=Fd*ZFCkWq46MHh:FgdFk":oE2R?GJ.o@XJo$9Z=J0
+97\o<qlLP4_H7b52`hSYSe%\Xhg-_:VX`+4;TXUOa`NL="DL$OI'$7[!kUA1#a^59`Q/]A[cQ
+E>G84SM`i209s=q1@3RYZ)$oD5rV`]AC!=6/*>Bq%rsb/t)8>*.!A:RVh;n[`_]AHk8cWVGp7R
+n-gdND8:R/-cG:$KKlN2!>>)01;<o538pfr4i)U)cRG=$Yjh3gbI[ePZZd,s#Tat2gM3K.u_
+91[Mga[)UN,=%4fe6ST7=Spqd'AqS9=f$qZ8Wc+>P"0kZ-e7X"o)^>I#s>dM5:L6+:ojAXc,
+&`Q&1BqN_TIm`TN$ILQrR1C-d2>We>eQiYn+gXL6)Hlq6S);5Wk`^E)]AI9`$:K&%ogXGF/l>
+Kj!e5<m(j`g'IUu&'pq@P")&ihX@ujQ3o]ARbj.qXhQ[qSEmk0nD@<9rBc8M9(/P%BrUgo6iC
+)_5-`SCrZ`V[``uVl@'mV1OMiqK[dbnBer[0p$\$kF&lo\VB=1-YPh:o+RkJ)aU8V(.k4%-e
+r'OM>graTr(!6Y#h[CA,S*e+rG`%*kO)K1EY;Pm9HZTNdpTGX$8#"sQB,Hm3!+X?(/O<=T"N
+2@1g$3m62EVM#.NkR&e>[h*<AHs<,K(B2+S3dO!E]A6i`e"Wi#VQ%q4L`o1&GIajjaB6@3WuA
+c:b)enE^H;^948P%3K81BT?MK4cesUF!>,$<"`M,PRmnFl\&lO&q/Vseh`V9V?j"(]A-2QS2E
+@SQ$5n\Y^BMIQ>+_h%Cf6nqD$9njn3WmIfcG5'GBmpEZD/cr*N[CnB'b-Q#h%r>`/ZX(8sH,
+E_urJ0;%M;UBDF%=]Ab7o8]ARj)F)1D.`:XNm6P3p4SK+aMcT/a&67q+(H\FY..M<l]A`h@FJpt
+#;YTRXd+P`>ou?<agu6hOVMgB8]AB2(6bB"k&HAQO`]A1mGZ<P0n@9l*=3mHn^GLFLKD[&'d[g
+5-Z4'TdBk`1Ko0@K?R2Ff_#nm8"/i=a%eGjk]AcW*@F1p2?Zu62l#KRru8#uO&a"lpBe:&k/c
+^%e)[bEVr@n%^+H6G?q&5AGPd?\s(t0l!Lo//fYmt%U.u+doXlnAQKMU?7Zn3g/(HuB;IXRT
+BJ(h<K`dE+/3<<.cpZbZkf@*0CUq4T8<uKp.U[._-8:M_G7103-S(.@7*`MQmnLf22W!ke.i
+GN4;"\Zd`:[.0/n5ugcXSH06i@d/4c[@TYNKo]A-Mpj4e6;NBUn.<OKrqj..5V*S_#[[kXVJ#
+ri\``*/l511jgR(7<r5uE;FZ<-p?3gMW[ebUZm0IDabR3%2?R`N,U`:FcNqLWd1of$7L92d3
+9:"OY&%'K*cMsBAhfKl_QbQgYobcF2L:CF5iIJjqPJ7N(`sHPab^_PGn(hS7dF-_2:b5HC@h
+lil+-VW'/@ss8r^mhhCm(`:Gsl_\hS,i#W>Uq'dJt+Y^tkl'_(:rIr_RI)Q?HZ<lSfTI;>t9
+<oogHE+V"&c09AQ,.Abc"kq)Q54#,dqrhY6JdW^[%`f1S9r.\!hG)@Zn-]AE4-u(eWYBSp5`E
+j$B))YMDGQ&a-8U5JDrC;0u)fKQ3D,?d(km"noj*)UdoQX2#(Fas&:;]A00At&n([#s1CEkN3
+J;'LF&gr$&1OY!a&@cY_+TM`;?5Zn+8<hU8hdmmpdInuaj@+BM%ZB&;Q&*QQrbekOK,A2@7`
+MM)S,Xf`ZPlafN4/=BkPCu';WVjnjpWpXDW5c%\'WZj+e`Yl'mf2'`PN>41flNq%Xc@mb%+?
+]A*du+8LG&7Y=?^aHph5EZ!d_I8`+%T'g19Gr_cilu^8bqbl=su0(`BU4KIHjNg]A%L'`BFjZN
+K9pCodjXKeAGoB\o[Z]A5jF;$<d9otd<_@X3;dQ-D=&MNZ"bE&k]As(Q-E/Y[L-7rhZ_(Uu>f<
+A'0V8Rj!g<%3IJrm@"4,IOt?aps'Zr.A3[:pB)FNBLHRHl$W$6a.g4r><(!YZ&>0O851e-Bt
+O&75ME;Rf\_QT(5Q>>;_fKhQ'K"Dnit"'/Mn=?#:YOL6uYUS'7heag(s:dp:LLCY1CpWl'GF
+`>5*L+a+e(1T)Gqu[AmQ%AhKk-*E?F:q[7VLQQ%97^0<g_HV'Zk2u\`jER&S0S?o9TduO+,B
+<Y$%%:$d=JA"#C@U.ohLLUYEf<d7HFdRfcRd*MG8$r3)RQ26NCpd!MYWVGG(#+#>8kKC>mq2
+irn.ucQmR2&bZ>u!E"^HHH$X$hU$hD*#Dr_#Ku(!k\O]AkW#l>-nJlSDLeElkR8D9c<H&?Hd%
+M!D!1T6M5WqB2_+O.$W\?silbb'F3tO`,btTch-XNZU`JKjo!Eb1CmFD:Uan'F@2ore(cu98
+eiR@lZU9K>=Ad39ni<EH_%+>t#1SDM[>C94cq"`N?,Kh7qZ[5;&K'SMi41Ij]Ae@OZ)/[r^t*
+%A+#'%tO--,Jb)if@U,@U'6e7^dc@HDr_2('KMt=B%LC?-XB!^:q`9GGjS>-ldh^f]A.;<)LP
+k3J)O(qnNgn696ki\8I@SjOi53g<Sp6E@u<9\[5:>9R=UXh>j?X3^cD;me[^`ZFB&\C;W?o;
+i'/rCq;##JU^JiXhJJ>dmZ78#1-khZ%'cY:[>^i+k@*iaeBP:\c[EmD[qg0PQ7p7-)B&mfoL
+TSX%KB#sBZ)W?_QH8;YuP(Dr6CTuWYT=9%ASqQ4Gn'h'<9a;@sG(8`^7]Al"m0sZ;_7l_=h_W
+/97#,Nb20en^(MB3j0%goqI.jI!nqiZ"4]AP==jpNW#,0C"OCY^4KBOp#AdsKM#K<B2Lj">lM
+^B65gJ8H-L85Wa95J+S25,,rcY,><%G:aGM7"KC2YgCMfHW.@l^<6:D&6]Aokh,']AVp7&'h8c
+\6Fdd*4<mhDn;p;.hs0hnR2b9etFb!C8["!'KPa(nYjnDYmrYFg@`Z4AQ>kOJfRW%DjN9Hk!
+a<gDl(>MSHf<D3Z4gW1Gb`b6Y(\*aLh9>V/<uo*_*g'e=8.'UO/)AYt$jMUoG#2JS$c7_aa8
+Em69uM3,>=:rDp>V6Krqa7@<OcM=]AcB/"QY<Ds'Y1SoJ[WuEipgAUVKuF1#(1X03tCG9hnSL
+K0(FrNn._jK_URc;T$h#s0iaEUT:_b9rqj0g`Qe?'(Rhc]AA_*Ec@5@)^-=l_I6kp/8I&EG)#
+5/SLn&H6='CtgeBoLY&F!iV-4&.f.hI;tF&Nss2,eDbub+a/9g)^/`m<oql/HRc\?(m)&jZ!
+Kb"LR^2da]Al@:3)dHY:$\Bn*>"!_F-J>8A]Adcn5931-hlfjh6\1ajOQH!$OZ'@\dPse?ST"e
+eaKnQ;Y@t(h>For,WAtDC?k3I%`ZhqT27!-6Dq5LZ]Ae=\<]AH>3q&oO)A-@hs?,.ZT'e%RE8?
+rgPU`F#*(`]AA$%=(]AOn)T\<U*FOYmJ6MRK0s6VqeYXIU9O<`/re,L%.%W5VXrHV8PE;\llQ1
+u?]AVLrO/sYm)Lk:N8C]AnhN]A5EcUJ:t;nm88N<$>_(>G2cOK"A^rKd!R[W,TDT^>&.[i]A61(c
+eHVHO*#j9o\#\65WrdkHXRej7R1n/Xk@Qn!pR3#_S<`sTF@sHlJ-3hjaMKqnEIiopY"8F?L8
+(^DH=F),pgIf94ce#'p5s2pJ(8OSm@IeKF1L`b2R,INPSH`_ue!jqa"`LHA2p*Gpgnp`s6kh
+c<@p=%+11=)`p3K)VuG9(3d7KB>S$'4*H0V'`S"4Bsh3M!8k%O,;?@I8/^tY/,";%Z71kmTL
+C^'crt/TlhXr)!"RRfnM)%@--um<7iR!D3*m(HDVgk0.iU&<2jKr1^!164\:"18f#k+,$;Kp
+>m'fOe@k@ZH%()#@L6"j$F:;K+jU`'A%73qQ8Ym=e#11?Dl'm&6pGmdsE_j\dZ^J<!goDdYQ
+e35m%l6r9AuLa&_@FNb[6*8LSCV9X%1QX.Lc<mCjoi\Y]A73?-dep)kDU[j5B*d>IUbBq_h4O
+MA]ASq*r<;G;:+J\b>@i8jEh3l76[gb1M&S5jo\OQj&#7^^dJqDFe]A.Eq10rT@%F[-+/rSBV4
+T?a8XD0%Ls)5?pbdLgt4"gp_f'#H^/L2U?2qJph_@M-F43as/]A(S=&L5N:"7G5`8uck*i`:F
+0_il\8[h/mbOLdQ(6KWqUYgQdDL0:RTG0Y9E_PCZ^[*WaZTnbW\a3f*:CH#6k>:B79d<>b'S
+(qW*@#>"b`:f>6d4APA.,hZTg\(7Hdr$+%Yu.2HHiE%A$rFj;Bf(+cca,^3u0ZN1>g`r:N29
+]A=FRl02)2TaIEJ;_k4eoWNC1XP+U7rqm[M<^UpK`EC=.4)1#R$r'(,bnrD=U/2laaU-PfO)W
+^_F+CjEs$g&_d;M8LS\DC^pM$,u.,ET6=,rD*fJI_Nm'">A8he'c[iTCipXSakA2$J8;s:.%
+(Al/J)1RZM:k_e?CdC+o:rk5'=@T@/D2>ICiL%L);=o%*HX'@VPn%HgMb'HZp2j`[AW*OW+l
+B=jM-$ir2E]AJ4kX:p899P142QA[fHnshHQb46f(Mp;66rR$h5o"gEqn"W2lGeG*SpoBl!jkT
+-gk"kg-&B2BVaP0FZF48IhWWXrr`muPK4QR(m1+KGgigqsOC`"oMW8N]AUSuU2h1*YrM\'uQ_
+4<#kTXLim[93Dc3l30?om?=.3^(O$b=WehO%75f/L`tfTg&UY)()G1@5N[;5WK@cS`_XM$<:
+P*aK7=W<;_X8Ngb);=/%fO)Oqf<hZiLDrf(FF-1DppZH1+uQpZ;p^;Afcb8)2WY+5GL*A"rH
+,msH-Doii(nQfe#X\#H_)VctSXbE3(*g6J^-J@dS^;sTpO*^QdprgcTorRGi>BDas]A2o_8>N
+JORp;#bV@=kY`rl>=%K>AU`DN%ND5aF?M!^)KhM%_#=U]A%V\RafltSado=^Sae1mB)60UU[g
+66#'RDA*l2/fPqCJ58hAMs,5^@5*Y\u41tGUN_dk:rbJT"da_ue*DICP-[$L!VBH-ANJF/>Y
+qjb:.1915r`^KgJ&&8^KQ,#0:ksL'<>(gPH]A)Wf9FDWn@eSN*(X[Z^d=#Ab^AF#dl%q0%%s=
+7J4rW)PiKO94DMhMeET*\QOtaNNAQ"cq/uaSf7J"Q^NB$Y(>C6\<jrc.E;F:#WB`]AgMn"Q-F
+N[s.^\!XX"?$[^G>dj)4GAJ'mfL4gB7$L"`ru_R*ld-Gs`+d;P0*OH@=7ZcUR-?.\pLEU.p/
+TF6+.GHB9MW9l<;:?l1Vk<VnTlK7eo9kVj]A&V'6[\Bp_I)L(D=mhph,(">FT3oYB/J1BH-pu
+c!jTuY0*[niGW=2d'Y]A>hF>JigT7c;jY,dg^XWFmQ="6P)#N)]AJ-:G93c1EH%1Wm^t%oP[;]A
+'VATMtYMB"Urn1)gR1e7B97$h:SY1d5\4A@lAHiI-g1L0ZT+N(1*Cn1F!s2oWUE"0=4gBHj5
+;)UUT<?[ataBlW>6r`)`%"X`q`tnuZ8Xnus.BmDYpYmZST"ik'.boA"2nW=1.kQ=o';o8SKM
+g'=&I?!m8DrFJaOL@7o-bGYT0;$JMH<"DR@JtmQD3X0drOjo<D?tmU+BSf7dGr[af(1GdB85
+3Z27]A:M[R;^Zb"%W"rKtV:o-lW8,n7gA.-W^.C_lQ*&MV)EsMVkUgE]A'Zj>O.h\`84"@;dXP
+a%)=2^JSK$WQ`M'70$q41)==Z[2_lT:P8(eY77hs&dEJ83lPkD+XOT\B-PUq_W<6#"*:<4kk
+2G+-LY)[dSSahZRYHTI;YmO^72eiEf8QBi]AGeCCDgT@u_HgoU2jRTB\YQoN#.P[4SZ$,QPmf
+ejJ@BLa3nbLqdpf/(5DL2$7YC3`:d4Ods6oQGClM4SbLB+KNGFeNe]Aa;<$fm?nX.kMh?A$LG
+=,\fm`dZ2&$@4G>VgW+Ed&-W\Cl!UT'o@@"]ALG==pu.>X(a`r6<@(J?"OFW4N[N<_+(Wn]A)K
+>d'iU7TFno8Mkc-&s/GsuFLLPC,[(Srgo2LSDu^*p8*f!>eaba<fDIMM(kB["m%a$M@<PQ**
+XF7`V#'>lW,;03pj+niX')]ApI%6:^>VrlK`3hgrm1CPh%.f"1^m)DQW7ABWGf/3beHD(jGug
+0l&loZ)(nTYs@@]AGVP.GHQ"cF-uJ:ll8d!rac[?qT@QFob?8>F>GYUE<NpODH&6+1PM`Nr7_
+:%9e7#05l"EJH8RWTN`FAQ"1\^PKEicH@66aULRqbnX"mTEng5-ZW+LU4mCfpdB_AKs9]A(=(
+7?unYS&E0JBEmda*c3\nSr"/k+um_l0jo\S%GTY-6mmD$O!S:,$>AJPh\C-99KW4`:ALod>M
+p5hT2A+fZR1n;/t)Ib7X_RFbrU]A-`4Inb6gj2u^$`uS=8Qd^*o(-cCLE8G=W<tHW+BV+31:%
+g$CIVXd-9*1:N`JJ!]AP6qmsY-b40]AJk6S]Am?XJH&lH,MeDGfkB(fIKE/1+7Ym:i4ZN]A1!=U]A
+S\`#4n$dP]A[NAeC/^-(b'Up9CB$6eXru@K:mcS=//Kme=r\oNp]A('$S,X:g%LsX&d6Ln4pIK
+kdQ9W?8TPeG!joiEO6_%MV^Bikan+pKk)X(09lUjaMBrIU^+2:N5r5.+0IqP7;DUmr-F!1nR
+V2j?IQ/gfhN[D>>c[)?#kW*&[PMn%f/8c6gP<U1u=7,"C^fsYs3-qqgKPk?;8g+@qVBrdbF.
+0qSoFKsFGk&"%VsN@J`F<l>kE$)VY\5B]A8\7KF[aPmt++YK-TJ&JujL/[dIOQMV(krC9g:q9
+>o:(1sLtL+6]A\A#5f5L<9a7*hQR7m@s\X^V2%p^Z5jR`lkr*=kQ7;Lr%#:=.YOFN#)PW^cJH
+"lWL>7,`gKGWgp5iJ$!dpGCj)RM<"H$C-`B9AEpM%q#u[&_-iDa9]A]A*Vc3ca!eRa]AAa^L&D+
+Y=@d#n<ELL)7[jNmIE,HaX_#ftY#lHELes=6OED%(-:EK3>aD/M1V1=1%UF.'0]A0Q$'4K,3[
+`d?L6/Wo[/6o.Q=404\i4.iohZN.NVqTLaGU13@"m459m>:9YM/2No')G`hkE9pd8\2V6DN.
+(e@1gL_="Y:3D)Z'u%mtR/RooN_]AXT@EIe8k-/rp1eI'jZ&eQhW<Y6Ca8A^Q;o(2r3oZIhl`
+Fam:+lM5V_L=!F1s0]AX[ohQX<?rk$tm2^NlD?UVY>&J\(%d@dSe2`p.]A^O+;gYbLLl)+3AB*
+@MAeO)a4,0r/EI[LXVX>id;I>eRi>3Ht04jQgW5YFPIAfmc[km*SCI'<oFO0htOTRf_hB[$%
++]A);h:+jT(1,AYc,,kS0&LVTjOMQK[p:`\kpO5(W8-IU$&=m/d:grJ0s"reDh+C!e;jn$:]AX
+l=O5OE(RaDiG4OL+HVM:Q1:sgfG0AN+ZJTY&:Tj+5O@tbWWmVPlP,SCVhPSep;e,DES#S^qU
+P7VHOoRma.ZRU!WCnSl0HBRh(K;L3<ZIVBMcqcdnt)mR:[W5D-ZF2f\sO)29F5&buG,Ge<u1
+FIMM6^5+=V.k".nj/i2m=]AUn";aIFULd5H_5lot`U#+9la<Lh_-rkZ&c2`hr2G&&1'SM'[*+
+WqpEqtO"Z>]A;fb+2XBdAE-]A"5mJF'cpFJ_Z0pjs5C^coZ_mHK%Q3tXps]Afi(1`K3iilVUhNt
+IW+K>0dP]AE<\9l8cO&0Zp%:lm:A;*bf!JOi@/0E#@]AJ@+MDV$dQ$KTOO`V>`-(-nS="&OKHc
+5TkeX":J32TnNWF9+VAa,TL-\GotnU:N,BD=<I5s1OEa$^!<g_=`_<e"uNN1V"5L1`%R\J.\
+1E14:&^"ENS=S3&&A?mANXX$GRt@./(F:W"i6h>#M1VUTN?qN!^G*R+(@TE-h]AmY(eOgWH'0
+*XVj>Q$B&bGp'6$UQ5Y#Y<V\qb?##lJW/)mS&DY&$g>YPEX\^X[4fn%I#;\!))pCc?,EM:m3
+)X[=g(GCb+rg:6T`ofD!nrXRl5QI28TC96r</Pni>s=p]AK1TB=#[(0Pq^lS6'1e@H2$/UHtc
+H$$SlDF'OTeME@l<#HA<_\6IRS7@FK:C4c5u?I$*Q7*!k`[)),=*TrBAOfdKFBCg!Z>fYm0'
+EopqhDRf)TWU"6n<7R%%OL2T'`K[R7U=-S/i67h8Y5Q?F4hITrY[0\lcD4g\8T+H\;1lN7ok
+pJ!aF&6kO5.\%H$bn4l"C`^+79]AEbk=lSG6m2+;lZ!h/Omc2>!&lf@fOFC8k"X).bFjT8Y'9
+gT.CFX>%trpc,mcKbXC_:C3$G/!_OHop&6iB,$c3LTOM[62e08V7flEiGTlZ7nhYdS:WjO:S
+bX5&!q'DZ<Rp.AS&jN-*-:^+7[AW>?rsi,@H1ti[0]ArGHi#b"5.f\3pu<U7IFTp*8lKo,(Lc
+goKmHMZBr`6f'*ck4\r[R1/B/`Oe;36MAeG4['K6jP/F7.AnUcVGW3mWG):Q8g0HtIgrBLU]A
+h"iCPq;-DRCT^))1m'b[fd>=2+?"p,Rj#!=RPK"XBaaK\$aQ0A@CZQPL>(ZA4,(F@TIEhgXF
+NBA":)P.KlD2p!E[^tV:K6NNPp149&PW>@6-i-3uq:Yj,MNo%]AAL=9';R]A[1E1n"p_iplSj;
+%)N`+D1m:YJrSpZ;$IV!.k4dA-5-F-eJi7_Gr;YP(bRfYnJC\-oW'+BW`kq'H.(VigR.i4(c
+/&\EkT!pAQ[$39_2e'B1ZO*M,2V29"FG0\;%3eT*A[eXE!FtX21[LLLRT36ZSNG9&1eGIN]AR
+6r@1hLT+-n*jLKKB-4=+lWlnM<=1J?Zg3ar38]A%K5HNYF/!;kXTcab?&AUD=%@2tpRsI(LjT
+n.ur_OXPVN#TQ>'r!:Hp2;#_BDaeW3#\)8D!$\]A.BicX5cuQqq-:SU/8H]AGV]AEH$66\knC5d
+`il)brce0en(a>\mu?-Je'r-1:o0@GP^oL\+r(b!>9Cp&6d(AHuJ7V?Krh.*e0'rQeH9kR@A
+W5U2Fif_>d<-e,@1cQ9U9_T65N.<e<hI"P\;<.3S\XY@q9M@l'?M`9J97^Q!AlX@[_/7>TDd
+BA1smu)&Z3@p($fOc[,TEd\Ji+\%$/\d@Nh08O1O@J0>k(\,h@(8/B'&JUI2N`>:M76T;1ZW
+kacNESA6;`l`7"b^0`]AA`MeUku[[<A@e:rd1VneGm&PVK"GXXD6W3R:a8UYQ&+FKCc9"!hEW
++4bPZ1pq_6,lU@B!`!DF:bk&peh/@G&ocul-P>J4K*hVR"=(&f,mRsf;gLn`Ss:>\A@J+ul$
+?QX,N[-LW6LTua.]A\EbN<"?(]AsS-n>ElIO-iJ7_'Om2Grc##gdIV-/gKt8"Oj]AJ\9DdpG.u>
+c1.?dcG@Et*lqIEt4#sDlE!8).49fSi-Bc/B\l/poR)e78-;a-_(cLjfRu<</_FPKc!#ZrB*
+%d-XiaS)#'In&umuneZUjc1B6Bn!r'FTai<OQH>,4-ub*qd@EHC>%0LU5kDs4IU+N0igY@J!
+l:Vj`IjU(RZNXB_>7_<B#oVm()V^u763mrlBs%VqX<27o_$]A1dZOs!7[B'np[rp>""?>`c`2
+kKKJ<U7?^`789^[rU?T<IQc$,]A+s,qL:7_=QJd)4i;:keDG\r6GW,3MpQOiieT\]ApDD)Bg\"
+>+U%6$+IW&Yr`*[u8Ojl:*rUf^O?5keJ`0md@(6RALhiMq\o3uPt]A<Q9h$dr(PRa;qh&6s:C
+mT>"L"0_aDtdBi53EE:6V@s!`3q'DOE9;q*1Bc=:O]A%HL@#OW">\paOdo.]A@UO!Ou/=*=&T@
++n'uZk'1<V$?Hq2t'!(Hb4Wb-[Aq=j@Z6#\]AN\-@[-BkJrFb$;DR(u6Yo\0iLZ(0U^tP9J`V
+N>*+]A4J>nfq@X<:D1A3M=]AaZH#Dn93O5_*miDFSR+7J?7Y3s7Q/A]A!$A_`mgu"ZjQ7a?4)(L
+BN0h-^JXkl)IBiIG%JK)b7Qa'[mk`gMLqd3U)Q!6Yc9VMSf`"0=NjmI8Wq@lN0aJqSeL,7&s
+EK4nLam_rabA::.o1Xr100aMSAV+ci"a(//G.j!ugfWJ&5f::"!Be:Su0kDbG"DV8ubS_>;^
+]Ao8*=hA/i!`@(c@RIG`#f[)1"N4k1d+$bmIUBMJ&SeeO*!"\YP6hpILm$B0qgLMM2OP-$QAj
+JS5E2)S2DYo/jnTHa`cESl4RGE9_*6^)4$mW@7@%\L!Hgpi)(]Aa%N))1KS<kh3;gs(tkB$gR
+"Q6_?/;)<c'b=Q>I4Z.#^Cs3TJE3FJN<'N&FL072*uruTVApOQ;\M4jQZ*\1s&#,/6C7m6*]A
+ok!s:]A7OnrekRQKKmK^2"344.n'1RW)encjEU"MiQ&OLi<De#;asf&3dAFM$s*]A3DYC@khP7
+6D"*"t5)n`MOP`aqM06cb-@7e^ZrkkF`I-'k`&IC?Y#]Ac]A5f+22'(3SWD;W53U.+q2S#49%`
+LZu%g;*LAd<]A9//P;(J8/Pn3aU6q[)BI&l$R4l:ThnoeAX44co@eVPsS]A;MZ+k(d;DRArKWj
+-9MpONhc%%#U#4c_H]A:Q3&brKZC+1N)de!3XbNojE[bqiG`#orlUb%%-CJu:%[("'O6&>p,t
+AJagNe5F$Brk"Z&b@/4n^TI/i@_]Am"$5k;L&Wrj\Zf+2*L+>?oS*qO@k1Q"4r(+^]A[Dc+9$O
+NU[66#o'OO9XPAnXW-24;;Zj)eT]AfPqr7`]AV^a@OnfF7t;c0K4OVcl81]A^h19t6neISAKj(j
+Il7a7kmrML&mUKuiWpnni<I5"WT1gbBNKU\Y3H8kL)d(!bCB$E\qR`gl^/s/6@r)S5B&FtF'
+te/99sFJB^T@D_NBd<#(jB2H?Xm9?+U0UNmU78>#NApLg=e@06cUu%kD*@RNHAe!Vlca4MV%
+XTQiMB6"bi]A9PBiE/$h6[b#-qq!oAJr*6<n6o<n.UR,qA0TS#5W'[<5Dd@iH&#9\.ObH8&'V
+n9>7bHL3/$jR"(qd"(LWg*c*s7a=3iIi1Kn!l/q#.GY]A>2,_M5Or9II(6]A*Yi*`!:;s"^M2*
+47lR5>'X`ro/cbke9IX&`6%Ie(Etn63DS^I!gQZF;14;ai9'N;#1q4).?uqrkHlTe[,*_$,E
+q:HQ3`AM9FFkp$2.d@-SWg*8iY/YPg&(F3B-=pLE?>"K:2u^,d/)dD0]A_56WUQ2oE!q)I3Fd
+>_4]A]A,VQ8q)m6i]A!"+GqSgKo_6rf_9dY,k#m9.R)3WWQ'YAs^W56GU)k/#)9>_5ouqpORl-=
+U=Y-SGO*u6Oo?cchK"Y`c-?438`H,7TNj[?gQ"DoU7"g*B&$3935K1*"*a.]AUY9e7!`CfZTC
+.X<)_PXY#(JOhMbE=Q7b%nc(AS0F9dsrIFOEh;B0]AKm]A"4TbkeOOJS&\'Z]A;2aCim@qb;FX=
+q:bbj@P>H"Wm@r30;=%>\Z`VirBP*("@Q609d*;?G0SK%Xg$irV&U%BJq>&kkd?;4K[A)c;8
+MJ9UCE4[D$*`1:/5/Ra14aa6Ub*O)IGPN?]AJHRbWa'^I%>=?rZ5?dOQB4E3W$$mrEXPUb5ps
+<!K.\@ZMe*9:<Es.^jB.aE:9@Bp!O6\J3=*SZ=FBdNl)rU6,pa$7+Cf?pR3f6hB&P\e);+Am
+Z93YCL%.WaNuN[*AiN+khfnDm%:Ad"?XA)lS?1B+@=B7=Ips,?n]A>)'Yur8E`[Q_>s\ukV@j
+!&JQV$:I@Kf=._ZF.rVJLL;"@Rd*gLO<@l([;!+uJ"k^RBD/\h3,,pMKjL%/T>f5^#)9]A&Ec
+hcm_!2G9`?(gs``+-cBcI*r__%;n4BVJO>QYW.?Nh,j/BmGA%&R,MTaa`Hjc`1Y@?Du5FfWo
+!$2CYh0$]AIeCY3%n&*N(Y1g'suYGk`?K=h06%194A*TR0KL:8JsDH1K\qQ,#*^K@Zh&s,5,C
+KZmh`^qn=ZP^1Frjph-*gAc?f)$d%THVce00Qa)rbD`G&U\$6*>",W69)kI3OWD/Qg0?t<rf
+7c1D4Cm)-r:S]AfVlac]A(00PG]AIR^QZ_2?OIsQZd[U]A[@&2)e=E(mb=H,o_=PP6T:E[H9?caI
+7>9:+Vln6`UH4-=:1bSKjbgkqI3n$2i7P"ram-]ANPPqgo5j-;d@`.<Z;,QKQaU/P0$mSW1O+
+`0o[Ic-BD(hWEt'IO'E,"j.TKF/'_*M_^.io!r*m.6.m.8\Nt&6D'&>D[B(9I68)=Fru4&a5
+/%d8bn"+TWZJ@R-H-=#W.2>QOd$JE5e9E'"nGH@ElECA?Tgm''#7Qcqj&!/:Qu-_[`f+e*Zp
+-;o88R(FD:U,H+mPOKu,pI`np"An=o`H8V\$_`@aTV-$u"dE&(qccH@7iRo)WN@Wro;3aDIg
+k*V:g_!f0(:#5%_5CM!m78^>e@&qG0QEb@SpZ]AJrJV!JC2hItk]A<A!*!'S+#F(ZC<;pSd8E,
+YRhf]AL]APP4"hDj*3ME?SB<H&?l';q]Af<s/mQ$qW,4JbGLJO.mde&in'odKBpZ2l($fq^)FiM
+`r"6HRAW5.&*Xbe(/)f;?pIH0PqVS1+.__;>HO84XU_aCr*=+;>.=a``W$eh1-hl"DJt^-CA
+<7sJ`jF1j3bVBj)c@%Dq,rEi1>G*e`u_iY0p_pZ;BBjgu6@Lk:sO9Fc2XDDC;HaO5,$Al$)L
+\mN`>%/%L_g00Yj."qqkp<CBGU)Kq`enGN&rf-S&7G-1;%p=TU30rdKgY3jus4*QRS$4R&_4
+(eFIm<0XEO4/O+F;mYLB(,Nc$7`bu*71m+gZ.SiaCq\dk^/ETq0qEW8>tM>CeB)_QLMaF-U8
+1s>Vk0>"_k@qS0k:VPidRRmJ<<S='X]A3>4anEhE!T@IDS\'k]Aj*-Yp3eYVP\e^D0H2c7VP_&
+)-[Y)\jmkq<6:`aj:%+EX;eR0hq3\O>OLC2l=_Pbdl-@Yk-%0q$eD2BiD6KPkPa+OAnof`FT
+GtNCjWEGm?r92G\Tf/_?W:;),-M'$"TN^H\-OkE5VfXDr//.*q'ro)es<g[V"0]A`#PAeMp**
+aMTX)\8>B8j(eMXn]AXBJ%#OZNu]AD`&R=H*0PDT3S]A$N$PG4+u[i+)=LRTWQY=Y[lO/bam>]Ap
+moGdMjl>W3:@L44'jL9;ouiU>18E*h!)6J`'2[VPiSJJe"I4sVp#C\*Q[@%m;??bl-(n6H_T
+1PCuo`%6O`'0bro0(F-Zn#kHj9Q(mFi-6,'nl)sr4[LsAUB-tOtApEFX]ATVM"V^_(b*';o$F
+&l*oo9uk=\CN2\[k:]AK[G3+)0%ChU)8j,S/)X6l32uS:HK:PrEAc5OjAaq3NbReFWS`?!RW%
+Ef1H"_W#CLN)^\*i$IdGWGiqEmdZLLnrlF*S]A&Wf@L9ibfie7A]AN?UdqNoYHI4J/aA(EG57+
+o7$1P:Um-$gjFK.a@d(9HUlj`tL<B)jD+K4+aAJnJJ#5^.()d<:6?f)2=YSePU[QiW%!Qp2`
+$'_lQ3ZDRN(T[8p4Z=CYtlhJ,QLO`H3K5@^@aJ9(?=HC:Gl0*RTFoK/HdoT]AFq-VKEKqSoVL
+NqTN&545'??uo/I^++[G&A;%dXiSQ:D9dhuu(p%.<hG2&Lcf0'XB-'n*]Ac/Z)hA'*D?)KP;q
+h"X:^e5jor/Ocq:S^<jC8q:kX6Rs]Aio?pINKO-3MLJX8JTY?HpO';MG\!jg2.K+9cP;MJ!5]A
+rj^4+H-'o`Jpk9n/+Lra>;Sj)JJ=`d4QV/+NX-L.1*/+f<NG+iusm%R-7c9P>G+PATL62N;T
+nm<0r.N2#R4"U=/f(85,\^06g\=j+%rVFIT`B]A!=#lF1JNVZ5.am"IYM\12]A1GCFR!7'=sq]A
+Ri=,Bh7[rGnUWQ#M!Ze*kN\@bkg+r>C>g$8c3TjZo]A]A);*0'SI.,Cs2O2>2B7:i6>[4P&jKN
+N9b&Gq^,LnF&pX(U,.Z,ePmgJq)T2lOJ/)QCKHGUBiLFV5Qs7>>9LjUb\+1_[0Jf&4:P5)B_
+++N)Bhf0M,8f1>-LgTs\:81ZXq#:MFCZrM5~
+]]></IM>
+</FineImage>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="3" r="2" s="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="3" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="4" r="3" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="4" cs="5" s="4">
+<O>
+<![CDATA[物料标示卡]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="5" s="5">
+<O>
+<![CDATA[编号]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="5" cs="4" s="5">
+<O>
+<![CDATA[超  级]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="6" s="5">
+<O>
+<![CDATA[订单号]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="6" cs="4" s="6">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC021"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="7" s="5">
+<O>
+<![CDATA[客户编号]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="7" cs="4" s="6">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC020"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="8" s="5">
+<O>
+<![CDATA[物料描述]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="8" cs="4" s="7">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC004"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="9" s="5">
+<O>
+<![CDATA[数量]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="9" cs="4" s="6">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=CONCATENATE(H10,I10,"PCS")]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0" showAsDefault="true"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="5" r="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC012"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="F10"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="6" r="9" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC015"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0">
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="7" r="9" s="0">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=NVL(F10,0)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="8" r="9" s="0">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=IF(G10=0 || ISNULL(G10),"",CONCATENATE("+",G10))]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="0" r="10" s="5">
+<O>
+<![CDATA[生产日期]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="10" cs="2" s="6">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=LEFT(F11,10)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0" showAsDefault="true"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="3" r="10" cs="2" rs="3" s="8">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC020"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Present class="com.fr.report.cell.cellattr.BarcodePresent">
+<BarcodeAttr type="16" RCodeVersion="0" RCodeErrorCorrect="1" RcodeDrawPix="4"/>
+</Present>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="5" r="10" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC016"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="F11"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="11" s="5">
+<O>
+<![CDATA[有效日期]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="11" cs="2" s="6">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=LEFT(F12,10)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0" showAsDefault="true"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="5" r="11" s="0">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC019"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0">
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="0" r="12" s="5">
+<O>
+<![CDATA[批号]]></O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="12" cs="2" s="6">
+<O t="DSColumn">
+<Attributes dsName="csfr335_f03_t" columnName="BCAAUC032"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="0" leftParentDefault="false" left="F2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="13" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="13" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="2" r="13" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="3" r="13" s="0">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="E2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A1"/>
+</cellSortAttr>
+</Expand>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<PaperSize width="14400000" height="18720000"/>
+<Margin top="432000" left="432000" bottom="432000" right="432000"/>
+</PaperSetting>
+<FollowingTheme background="false"/>
+<Background name="ColorBackground">
+<color>
+<FineColor color="-1" hor="-1" ver="-1"/>
+</color>
+</Background>
+</ReportSettings>
+<Header reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Header>
+<Footer reportPageType="0">
+<Background name="NullBackground"/>
+<LeftList/>
+<CenterList/>
+<RightList/>
+</Footer>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false" currentIndex="0"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style style_name="默认" full="true" border_source="-1" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" textStyle="2" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="88"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style textStyle="2" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="88"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style imageLayout="4">
+<FRFont name="Microsoft YaHei" style="1" size="64"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="184"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="96"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" textStyle="2" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="128"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="56"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Microsoft YaHei" style="1" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+</StyleList>
+<DesensitizationList/>
+<DesignerVersion DesignerVersion="LAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateThemeAttrMark class="com.fr.base.iofile.attr.TemplateThemeAttrMark">
+<TemplateThemeAttrMark name="兼容主题" dark="false"/>
+</TemplateThemeAttrMark>
+<PrintSettings class="com.fr.base.print.PrintSettingsAttrMark">
+<PrintSettings printType="1" valid="true">
+<NoClientPrintAttr>
+<NoClientPrintAttr setMarginOnPrint="false" ieQuietPrint="false" needlePrinterOptimize="false" inheritPageMarginSetting="true">
+<PrintMargin>
+<Margin top="986400" left="2743200" bottom="986400" right="2743200"/>
+</PrintMargin>
+</NoClientPrintAttr>
+</NoClientPrintAttr>
+<NativePrintAttr>
+<NativePrintAttr showDialog="true" needSelectSheet="false" printerName="无" copy="1" pageType="0" area="" inheritPagePaperSetting="true" inheritPageLayoutSetting="true" orientation="0" inheritPageMarginSetting="true" fitPaperSize="true" scalePercent="100">
+<PaperSize width="30240000" height="42768000"/>
+<PrintMargin>
+<Margin top="986400" left="2743200" bottom="986400" right="2743200"/>
+</PrintMargin>
+</NativePrintAttr>
+</NativePrintAttr>
+</PrintSettings>
+</PrintSettings>
+<StrategyConfigsAttr class="com.fr.esd.core.strategy.persistence.StrategyConfigsAttr">
+<StrategyConfigs>
+<StrategyConfig dsName="csfr335_f03_t" enabled="false" useGlobal="true" shouldMonitor="true" shouldEvolve="false" scheduleBySchema="false" timeToLive="1500000" timeToIdle="86400000" updateInterval="1500000" terminalTime="" updateSchema="0 0 8 * * ? *" activeInitiation="false"/>
+</StrategyConfigs>
+</StrategyConfigsAttr>
+<ForkIdAttrMark class="com.fr.base.iofile.attr.ForkIdAttrMark">
+<ForkIdAttrMark forkId="13034d6c-91c8-4be9-a850-8729981f485c"/>
+</ForkIdAttrMark>
+<TemplateIdAttMark class="com.fr.base.iofile.attr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="13034d6c-91c8-4be9-a850-8729981f485c"/>
+</TemplateIdAttMark>
+</WorkBook>

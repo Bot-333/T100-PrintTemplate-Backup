@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20170720" releaseVersion="9.0.0">
+<TableDataMap>
+<TableData name="ds1" class="com.fr.data.impl.DBTableData">
+<Parameters/>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[oradyn]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[ SELECT xmda001,xmda002,xmda003,xmda004,xmda005,xmda006,xmda007,xmda008,xmda009,xmda010,        xmda011,xmda012,xmda013,xmda015,xmda016,xmda017,xmda018,xmda019,xmda020,xmda021,xmda022,xmda023,        xmda024,xmda025,xmda026,xmda027,xmda028,xmda030,xmda031,xmda032,xmda033,xmda034,xmda035,xmda036,        xmda037,'',xmda038,'',xmda039,xmda041,xmda042,xmda043,xmda044,xmda045,xmda046,xmda047,xmda071,        xmdadocdt,xmdadocno,xmdaent,xmdasite,xmdastus,xmdc001,xmdc002,xmdc003,xmdc004,xmdc005,xmdc006,        xmdc007,xmdc008,xmdc009,xmdc010,xmdc011,xmdc012,xmdc013,xmdc015,xmdc016,xmdc017,xmdc019,xmdc020,        xmdc021,xmdc022,xmdc023,xmdc024,xmdc025,xmdc026,xmdc027,xmdc028,xmdc029,xmdc030,xmdc031,xmdc032,        xmdc033,xmdc034,xmdc035,xmdc036,xmdc037,xmdc038,xmdc039,xmdc040,xmdc041,xmdc042,xmdc043,xmdc044,        xmdc045,xmdc046,xmdc047,xmdc048,xmdc049,xmdc050,xmdc052,xmdc053,xmdcorga,xmdcseq,xmdcsite,xmdcunit,        ( SELECT ooag011 FROM dsdemo.ooag_t WHERE ooag_t.ooag001 = xmda_t.xmda027 AND ooag_t.ooagent = xmda_t.xmdaent),        ( SELECT ooag011 FROM dsdemo.ooag_t WHERE ooag_t.ooag001 = xmda_t.xmda002 AND ooag_t.ooagent = xmda_t.xmdaent),        ( SELECT ooefl003 FROM dsdemo.ooefl_t WHERE ooefl_t.ooefl001 = xmda_t.xmda003 AND ooefl_t.ooeflent = xmda_t.xmdaent AND ooefl_t.ooefl002 = 'zh_TW'),x.t13_ooefl003,x.t14_ooefl003,( SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda034 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda021 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda022 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal004 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda004 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal004 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda036 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT ooibl004 FROM dsdemo.ooibl_t WHERE ooibl_t.ooibl002 = xmda_t.xmda009 AND ooibl_t.ooiblent = xmda_t.xmdaent AND ooibl_t.ooibl003 = 'zh_TW'),( SELECT ooail003 FROM dsdemo.ooail_t WHERE ooail_t.ooail001 = xmda_t.xmda015 AND ooail_t.ooailent = xmda_t.xmdaent AND ooail_t.ooail002 = 'zh_TW'),( SELECT pmaml003 FROM dsdemo.pmaml_t WHERE pmaml_t.pmaml001 = xmda_t.xmda017 AND pmaml_t.pmamlent = xmda_t.xmdaent AND pmaml_t.pmaml002 = 'zh_TW'),( SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda004 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT ooidl003 FROM dsdemo.ooidl_t WHERE ooidl_t.ooidl001 = xmda_t.xmda018 AND ooidl_t.ooidlent = xmda_t.xmdaent AND ooidl_t.ooidl002 = 'zh_TW'),( SELECT oofb011 FROM dsdemo.oofb_t WHERE oofb_t.oofb001 = xmda_t.xmda026 AND oofb_t.oofbent = xmda_t.xmdaent),        ( SELECT oofb011 FROM dsdemo.oofb_t WHERE oofb_t.oofb001 = xmda_t.xmda025 AND oofb_t.oofbent = xmda_t.xmdaent),        x.imaal_t_imaal003,x.imaal_t_imaal004,x.t22_imaal003,x.oocal_t_oocal003,x.t19_oocal003,x.t20_oocal003,        NULL,trim(xmda002)||'.'||trim((SELECT ooag011 FROM dsdemo.ooag_t WHERE ooag_t.ooag001 = xmda_t.xmda002 AND ooag_t.ooagent = xmda_t.xmdaent)),        trim(xmda003)||'.'||trim((SELECT ooefl003 FROM dsdemo.ooefl_t WHERE ooefl_t.ooefl001 = xmda_t.xmda003 AND ooefl_t.ooeflent = xmda_t.xmdaent AND ooefl_t.ooefl002 = 'zh_TW')),NULL,NULL,trim(xmda034)||'.'||trim((SELECT pmaal004 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda034 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW')),NULL,trim(xmdcorga)||'.'||trim(x.t14_ooefl003),trim(xmdcunit)||'.'||trim(x.t13_ooefl003),        NULL,NULL,NULL,NULL,trim(xmda004)||'.'||trim((SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda004 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW')),( SELECT pmaal006 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda022 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),trim(xmda022)||'.'||trim((SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda022 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW')),( SELECT pmaal006 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda021 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal006 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda004 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal004 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda022 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),( SELECT pmaal004 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda021 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW'),trim(xmda021)||'.'||trim((SELECT pmaal003 FROM dsdemo.pmaal_t WHERE pmaal_t.pmaal001 = xmda_t.xmda021 AND pmaal_t.pmaalent = xmda_t.xmdaent AND pmaal_t.pmaal002 = 'zh_TW')),NULL,NULL,NULL  FROM dsdemo.xmda_t LEFT OUTER JOIN ( SELECT xmdc_t.*,( SELECT ooefl003 FROM dsdemo.ooefl_t WHERE ooefl_t.ooefl001 = xmdc_t.xmdcunit AND ooefl_t.ooeflent = xmdc_t.xmdcent AND ooefl_t.ooefl002 = 'zh_TW') t13_ooefl003,( SELECT ooefl003 FROM dsdemo.ooefl_t WHERE ooefl_t.ooefl001 = xmdc_t.xmdcorga AND ooefl_t.ooeflent = xmdc_t.xmdcent AND ooefl_t.ooefl002 = 'zh_TW') t14_ooefl003,( SELECT imaal003 FROM dsdemo.imaal_t WHERE imaal_t.imaal001 = xmdc_t.xmdc001 AND imaal_t.imaalent = xmdc_t.xmdcent AND imaal_t.imaal002 = 'zh_TW') imaal_t_imaal003,( SELECT imaal004 FROM dsdemo.imaal_t WHERE imaal_t.imaal001 = xmdc_t.xmdc001 AND imaal_t.imaalent = xmdc_t.xmdcent AND imaal_t.imaal002 = 'zh_TW') imaal_t_imaal004,( SELECT imaal003 FROM dsdemo.imaal_t WHERE imaal_t.imaal001 = xmdc_t.xmdc003 AND imaal_t.imaalent = xmdc_t.xmdcent AND imaal_t.imaal002 = 'zh_TW') t22_imaal003,( SELECT oocal003 FROM dsdemo.oocal_t WHERE oocal_t.oocal001 = xmdc_t.xmdc010 AND oocal_t.oocalent = xmdc_t.xmdcent AND oocal_t.oocal002 = 'zh_TW') oocal_t_oocal003,( SELECT oocal003 FROM dsdemo.oocal_t WHERE oocal_t.oocal001 = xmdc_t.xmdc008 AND oocal_t.oocalent = xmdc_t.xmdcent AND oocal_t.oocal002 = 'zh_TW') t19_oocal003,( SELECT oocal003 FROM dsdemo.oocal_t WHERE oocal_t.oocal001 = xmdc_t.xmdc006 AND oocal_t.oocalent = xmdc_t.xmdcent AND oocal_t.oocal002 = 'zh_TW') t20_oocal003 FROM dsdemo.xmdc_t ) x  ON xmda_t.xmdaent = x.xmdcent AND xmda_t.xmdadocno          = x.xmdcdocno AND xmda_t.xmdasite = x.xmdcsite  WHERE xmdadocno='CTC-502-140500000001' or xmdadocno='CTC-502-140500000007' AND xmdaent =     99 AND xmdasite='DSCTC' AND 1=1  ORDER BY xmdadocno,xmdcseq
+
+]]></Query>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR/>
+<FR/>
+<HC/>
+<FC/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,723900,685800,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[2743200,2438400,2743200,2743200,2743200,2743200,2743200,2743200,2743200,2743200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="5" cs="9" s="0">
+<O>
+<![CDATA[注意：此客戶信用額度查核超限]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="6">
+<O>
+<![CDATA[訂單單號:]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="6">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDADOCNO"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0"/>
+</C>
+<C c="3" r="6">
+<O>
+<![CDATA[帳款客戶]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="6">
+<O>
+<![CDATA[收款條件]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="7">
+<O>
+<![CDATA[訂單日期:]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="7">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDADOCDT"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="7">
+<O>
+<![CDATA[收貨客戶]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="7">
+<O>
+<![CDATA[銷售通路]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="8">
+<O>
+<![CDATA[客戶訂單]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="8">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDA033"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="8">
+<O>
+<![CDATA[幣別]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="8">
+<O>
+<![CDATA[業務人員]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="9">
+<O>
+<![CDATA[客戶編號]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="9">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="(SELECTPMAML003FROMDSDEMO.PMAML_TWHEREPMAML_T.PMAML001=XMDA_T.XMDA017ANDPMAML_T.PMAMLENT=XMDA_T.XMDAENTANDPMAML_T.PMAML002=&apos;ZH_TW&apos;)"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="9">
+<O>
+<![CDATA[稅別]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="9">
+<O>
+<![CDATA[業務部門]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="10">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="10">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="(SELECTPMAAL006FROMDSDEMO.PMAAL_TWHEREPMAAL_T.PMAAL001=XMDA_T.XMDA021ANDPMAAL_T.PMAALENT=XMDA_T.XMDAENTANDPMAAL_T.PMAAL002=&apos;ZH_TW&apos;)"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="10">
+<O>
+<![CDATA[交易條件]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="10">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="10">
+<O>
+<![CDATA[運送方式]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="11">
+<O>
+<![CDATA[送貨地址:]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="11">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="12">
+<O>
+<![CDATA[備註:]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="12">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDA071"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="12">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="16">
+<O>
+<![CDATA[備註說明]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="18" s="1">
+<O>
+<![CDATA[項次]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="18" cs="2" s="1">
+<O>
+<![CDATA[料件編號]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="18" s="1">
+<O>
+<![CDATA[約定交貨日]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="4" r="18" s="1">
+<O>
+<![CDATA[銷售數量]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="5" r="18" s="1">
+<O>
+<![CDATA[單位]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="6" r="18" s="1">
+<O>
+<![CDATA[單價]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="18" cs="2" s="1">
+<O>
+<![CDATA[金額]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="19">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDCSEQ"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="19" cs="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC001"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="19">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC012"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="4" r="19">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC007"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="5" r="19">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC016"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="6" r="19">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC015"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="19" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC047"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="2" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="4" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="5" r="20">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="6" r="20" s="2">
+<O>
+<![CDATA[未稅總金額]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="20" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC041"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="2" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="4" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="5" r="21">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="6" r="21" s="2">
+<O>
+<![CDATA[總稅額]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="21" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC043"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="1" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="2" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="3" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="4" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="5" r="22">
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="6" r="22" s="2">
+<O>
+<![CDATA[含稅總金額]]></O>
+<PrivilegeControl/>
+<Expand upParentDefault="false" up="B7"/>
+</C>
+<C c="7" r="22" cs="2" s="2">
+<O t="DSColumn">
+<Attributes dsName="ds1" columnName="XMDC042"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" upParentDefault="false" up="B7"/>
+</C>
+<C c="0" r="23">
+<O>
+<![CDATA[備註說明]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="25" cs="9" s="3">
+<O>
+<![CDATA[訂單嘜頭]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="53" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="53" cs="2" s="5">
+<O>
+<![CDATA[製表日期與時間]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="53" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="53" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="53" s="5">
+<O>
+<![CDATA[製表者]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="53" s="4">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="53" s="5">
+<O>
+<![CDATA[頁次]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="53" s="4">
+<O t="Formula" class="Formula">
+<Attributes>
+<![CDATA[=$$page_number+"/"+$$totalPage_number]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="0" r="54" s="2">
+<O>
+<![CDATA[總經理]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="1" r="54" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="2" r="54" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="3" r="54" s="2">
+<O>
+<![CDATA[協理]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="4" r="54" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="5" r="54" s="6">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="6" r="54" s="2">
+<O>
+<![CDATA[經辦]]></O>
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="7" r="54" s="7">
+<PrivilegeControl/>
+<Expand/>
+</C>
+<C c="8" r="54" s="7">
+<PrivilegeControl/>
+<Expand/>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<Margin top="986400" left="2743200" bottom="986400" right="2743200"/>
+</PaperSetting>
+</ReportSettings>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="true"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="3"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="1"/>
+</Border>
+</Style>
+<Style imageLayout="1">
+<FRFont name="Dialog" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Bottom style="1"/>
+</Border>
+</Style>
+</StyleList>
+<DesignerVersion DesignerVersion="JAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateID TemplateID="78c28cc1-9624-4029-b2dd-55f8a378f7ad"/>
+<TemplateIdAttMark class="com.fr.base.iofileattr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="b1345d71-b5a1-46c4-b893-ecdbfa4180da"/>
+</TemplateIdAttMark>
+</WorkBook>

@@ -1,0 +1,624 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<WorkBook xmlVersion="20211223" releaseVersion="11.5.0">
+<TableDataMap>
+<TableData name="cglr310_f03_t" class="com.fr.data.impl.DBTableData">
+<Desensitizations desensitizeOpen="false"/>
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[topprd]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT glapdocdt AS "单据日期", glapdocno AS "单号", glap013 AS "附件张数", glapld AS "账套", ooefl_t_ooefl004 AS "說明(對內全稱)", glaq001 AS "摘要", l_subject AS "科目编号说明", glaq004 AS "貸方金額", glaq003 AS "借方金額", l_ooag011_1 AS "资料录入者", l_ooag001_2 AS "资料审核者", l_ooag011_3 AS "资料过账者" FROM cglr310_f03_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}']]></Query>
+<PageQuery>
+<![CDATA[]]></PageQuery>
+</TableData>
+<TableData name="cglr310_f01_t" class="com.fr.data.impl.DBTableData">
+<Desensitizations desensitizeOpen="false"/>
+<Parameters>
+<Parameter>
+<Attributes name="fr_sessionid"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+<Parameter>
+<Attributes name="fr_timestamp"/>
+<O>
+<![CDATA[]]></O>
+</Parameter>
+</Parameters>
+<Attributes maxMemRowCount="-1"/>
+<Connection class="com.fr.data.impl.NameDatabaseConnection">
+<DatabaseName>
+<![CDATA[topprd]]></DatabaseName>
+</Connection>
+<Query>
+<![CDATA[SELECT glapdocdt AS "单据日期", glapdocno AS "单号", glap013 AS "附件张数", glapld AS "账套", ooefl_t_ooefl004 AS "說明", glaq001 AS "摘要", l_subject AS "科目编号说明", glaq004 AS "貸方金額", glaq003 AS "借方金額", l_ooag011_1 AS "资料录入者", l_ooag001_2 AS "资料审核者", l_ooag011_3 AS "资料过账者" FROM cglr310_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}']]></Query>
+<PageQuery>
+<![CDATA[]]></PageQuery>
+</TableData>
+</TableDataMap>
+<ElementCaseMobileAttr>
+<ElementCaseMobileAttrProvider horizontal="1" vertical="1" zoom="true" refresh="false" isUseHTML="false" isMobileCanvasSize="false" appearRefresh="false" allowFullScreen="false" allowDoubleClickOrZoom="true" functionalWhenUnactivated="false"/>
+</ElementCaseMobileAttr>
+<Report class="com.fr.report.worksheet.WorkSheet" name="sheet1">
+<ReportPageAttr>
+<HR F="0" T="4"/>
+<FR/>
+<HC/>
+<FC/>
+<USE REPEAT="false" PAGE="false" WRITE="false"/>
+</ReportPageAttr>
+<ColumnPrivilegeControl/>
+<RowPrivilegeControl/>
+<RowHeight defaultValue="723900">
+<![CDATA[1465920,685800,723900,723900,723900,1296000,1872000,1152000,762000,723900,723900]]></RowHeight>
+<ColumnWidth defaultValue="2743200">
+<![CDATA[2133600,3195360,3352800,2792160,3352800,2133600,2400300,4464000,4464000,2743200,2743200]]></ColumnWidth>
+<CellElementList>
+<C c="0" r="0" s="0">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="2" r="0" cs="4" rs="2" s="1">
+<O>
+<![CDATA[记账凭证]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="C1"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="8" r="0" s="0">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=$TotalPageNumber + "-" + $PageNumber]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="6" r="1" s="2">
+<O>
+<![CDATA[日   期：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="G2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="1" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="单据日期"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="6" r="2" s="2">
+<O>
+<![CDATA[凭证编号：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="G3"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="2" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="单号"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+<cellSortAttr>
+<sortExpressions/>
+</cellSortAttr>
+</O>
+<PrivilegeControl/>
+<Expand dir="0">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H2"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="3" s="4">
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="3" cs="4" s="3">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="B4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="6" r="3" s="2">
+<O>
+<![CDATA[附单据数：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="G4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="3" cs="2" s="3">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="附件张数"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[附件张数+"张"]]></Result>
+<Parameters/>
+<cellSortAttr>
+<sortExpressions/>
+</cellSortAttr>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="4" s="4">
+<O>
+<![CDATA[单位：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="4" cs="4" s="3">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="账套"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Result>
+<![CDATA[账套+" "+說明]]></Result>
+<Parameters/>
+<cellSortAttr>
+<sortExpressions/>
+</cellSortAttr>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="B4"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="5" r="4" s="5">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="6" r="4" s="5">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="7" r="4" s="5">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="8" r="4" s="5">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="0" r="5" cs="2" s="4">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="2" r="5" cs="5" s="4">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="7" r="5" s="4">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="8" r="5" s="4">
+<PrivilegeControl/>
+<Expand>
+<cellSortAttr/>
+</Expand>
+</C>
+<C c="0" r="6" cs="2" s="6">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="摘要"/>
+<Condition class="com.fr.data.condition.ListCondition"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Result>
+<![CDATA[$$$]]></Result>
+<Parameters/>
+<cellSortAttr>
+<sortExpressions/>
+</cellSortAttr>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性2]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[&A7 % 5 = 0]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.PageHighlightAction">
+<P i="1"/>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0" multiNumber="5" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A7"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="2" r="6" cs="5" s="6">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="科目编号说明"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="A7">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="C7"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="6" s="4">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="借方金額"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(H7)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ValueHighlightAction">
+<O>
+<![CDATA[]]></O>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="C7">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H7"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="8" r="6" s="4">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="貸方金額"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<HighlightList>
+<Highlight class="com.fr.report.cell.cellattr.highlight.DefaultHighlight">
+<Name>
+<![CDATA[条件属性1]]></Name>
+<Condition class="com.fr.data.condition.FormulaCondition">
+<Formula>
+<![CDATA[ISNULL(I7)]]></Formula>
+</Condition>
+<HighlightAction class="com.fr.report.cell.cellattr.highlight.ValueHighlightAction">
+<O>
+<![CDATA[]]></O>
+</HighlightAction>
+</Highlight>
+</HighlightList>
+<Expand dir="0" leftParentDefault="false" left="H7">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="I7"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="7" cs="7" s="4">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=CNMONEY(H8)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand extendable="3" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A8"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="7" s="4">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=SUM(H7)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand extendable="3" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H8"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="8" r="7" s="4">
+<O t="XMLable" class="com.fr.base.Formula">
+<Attributes>
+<![CDATA[=SUM(I7)]]></Attributes>
+</O>
+<PrivilegeControl/>
+<Expand extendable="3" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="I8"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="0" r="8" s="0">
+<PrivilegeControl/>
+<CellPageAttr pageAfterRow="true"/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
+<Expand dir="1">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="A9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="1" r="8" s="2">
+<O>
+<![CDATA[记账人:]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="B9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="2" r="8" s="0">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="资料过账者"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="C9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="3" r="8" s="2">
+<O>
+<![CDATA[审核人：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="D9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="4" r="8" s="0">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="资料审核者"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="E9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="6" r="8" s="2">
+<O>
+<![CDATA[制单人：]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="G9"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="7" r="8" s="3">
+<O t="DSColumn">
+<Attributes dsName="cglr310_f03_t" columnName="资料录入者"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="H3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="H9"/>
+</cellSortAttr>
+</Expand>
+</C>
+</CellElementList>
+<ReportAttrSet>
+<ReportSettings headerHeight="0" footerHeight="0">
+<PaperSetting>
+<PaperSize width="30240000" height="21312000"/>
+<Margin top="986400" left="720000" bottom="986400" right="720000"/>
+</PaperSetting>
+<FollowingTheme background="false"/>
+<Background name="ColorBackground">
+<color>
+<FineColor color="-1" hor="-1" ver="-1"/>
+</color>
+</Background>
+</ReportSettings>
+</ReportAttrSet>
+<PrivilegeControl/>
+</Report>
+<ReportParameterAttr>
+<Attributes showWindow="true" delayPlaying="true" windowPosition="1" align="0" useParamsTemplate="false" currentIndex="0"/>
+<PWTitle>
+<![CDATA[參數]]></PWTitle>
+</ReportParameterAttr>
+<StyleList>
+<Style style_name="默认" full="true" border_source="-1" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="微軟正黑體" style="1" size="112"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="4" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style imageLayout="1">
+<FRFont name="微軟正黑體" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+<Style horizontal_alignment="2" imageLayout="1">
+<FRFont name="微軟正黑體" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border/>
+</Style>
+</StyleList>
+<DesensitizationList/>
+<DesignerVersion DesignerVersion="LAA"/>
+<PreviewType PreviewType="0"/>
+<TemplateThemeAttrMark class="com.fr.base.iofile.attr.TemplateThemeAttrMark">
+<TemplateThemeAttrMark name="兼容主题" dark="false"/>
+</TemplateThemeAttrMark>
+<StrategyConfigsAttr class="com.fr.esd.core.strategy.persistence.StrategyConfigsAttr">
+<StrategyConfigs>
+<StrategyConfig dsName="cglr310_f01_t" enabled="false" useGlobal="true" shouldMonitor="true" shouldEvolve="false" scheduleBySchema="false" timeToLive="1500000" timeToIdle="86400000" updateInterval="1500000" terminalTime="" updateSchema="0 0 8 * * ? *" activeInitiation="false"/>
+</StrategyConfigs>
+</StrategyConfigsAttr>
+<ForkIdAttrMark class="com.fr.base.iofile.attr.ForkIdAttrMark">
+<ForkIdAttrMark forkId="46987071-a787-4004-bd73-e57a87550af8"/>
+</ForkIdAttrMark>
+<TemplateIdAttMark class="com.fr.base.iofile.attr.TemplateIdAttrMark">
+<TemplateIdAttMark TemplateId="46987071-a787-4004-bd73-e57a87550af8"/>
+</TemplateIdAttMark>
+</WorkBook>
