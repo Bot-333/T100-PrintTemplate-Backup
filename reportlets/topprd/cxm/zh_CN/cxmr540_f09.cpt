@@ -764,7 +764,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="1" r="6" cs="3" s="8">
+<C c="1" r="6" cs="7" s="8">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="XMDA_T_XMDA064"/>
 <Complex/>
@@ -787,45 +787,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="4" r="6" s="9">
-<PrivilegeControl/>
-<CellGUIAttr adjustmode="0"/>
-<CellPageAttr/>
-<CellOptionalAttrHolder>
-<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
-<Desensitizations desensitizeScope="0"/>
-</DesensitizationAttr>
-</CellOptionalAttrHolder>
-<Expand/>
-</C>
-<C c="5" r="6" s="9">
-<PrivilegeControl/>
-<CellGUIAttr adjustmode="0"/>
-<CellPageAttr/>
-<CellOptionalAttrHolder>
-<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
-<Desensitizations desensitizeScope="0"/>
-</DesensitizationAttr>
-</CellOptionalAttrHolder>
-<Expand/>
-</C>
-<C c="6" r="6" cs="2" s="8">
-<PrivilegeControl/>
-<CellGUIAttr adjustmode="0" showAsDefault="true"/>
-<CellPageAttr/>
-<CellOptionalAttrHolder>
-<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
-<Desensitizations desensitizeScope="0"/>
-</DesensitizationAttr>
-</CellOptionalAttrHolder>
-<Expand dir="0" leftParentDefault="false" left="I3">
-<cellSortAttr>
-<sortExpressions/>
-<sortHeader sortArea="A2"/>
-</cellSortAttr>
-</Expand>
-</C>
-<C c="8" r="6" s="10">
+<C c="8" r="6" s="9">
 <O>
 <![CDATA[操作类型:]]></O>
 <PrivilegeControl/>
@@ -872,7 +834,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="0" r="7" s="10">
+<C c="0" r="7" s="9">
 <O>
 <![CDATA[客户联系人:]]></O>
 <PrivilegeControl/>
@@ -913,7 +875,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="3" r="7" s="10">
+<C c="3" r="7" s="9">
 <O>
 <![CDATA[电话:]]></O>
 <PrivilegeControl/>
@@ -954,7 +916,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="7" s="10">
+<C c="7" r="7" s="9">
 <O>
 <![CDATA[来源单号:]]></O>
 <PrivilegeControl/>
@@ -1006,7 +968,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="0" r="8" s="11">
+<C c="0" r="8" s="10">
 <O>
 <![CDATA[工作号]]></O>
 <PrivilegeControl/>
@@ -1024,7 +986,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="1" r="8" cs="3" s="11">
+<C c="1" r="8" cs="3" s="10">
 <O>
 <![CDATA[产品名称]]></O>
 <PrivilegeControl/>
@@ -1042,7 +1004,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="4" r="8" s="11">
+<C c="4" r="8" s="10">
 <O>
 <![CDATA[规格]]></O>
 <PrivilegeControl/>
@@ -1060,7 +1022,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="5" r="8" s="11">
+<C c="5" r="8" s="10">
 <O>
 <![CDATA[客户订单号]]></O>
 <PrivilegeControl/>
@@ -1078,7 +1040,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="6" r="8" s="11">
+<C c="6" r="8" s="10">
 <O>
 <![CDATA[单位]]></O>
 <PrivilegeControl/>
@@ -1096,7 +1058,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="8" s="11">
+<C c="7" r="8" s="10">
 <O>
 <![CDATA[件数]]></O>
 <PrivilegeControl/>
@@ -1114,7 +1076,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="8" r="8" s="11">
+<C c="8" r="8" s="10">
 <O>
 <![CDATA[每件数量]]></O>
 <PrivilegeControl/>
@@ -1132,7 +1094,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="9" r="8" s="11">
+<C c="9" r="8" s="10">
 <O>
 <![CDATA[数量]]></O>
 <PrivilegeControl/>
@@ -1150,7 +1112,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="10" r="8" s="11">
+<C c="10" r="8" s="10">
 <O>
 <![CDATA[备注]]></O>
 <PrivilegeControl/>
@@ -1179,7 +1141,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="0" r="9" s="12">
+<C c="0" r="9" s="11">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="XMDL008"/>
 <Complex/>
@@ -1204,7 +1166,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="1" r="9" cs="3" s="12">
+<C c="1" r="9" cs="3" s="11">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="IMAAL_T_IMAAL003"/>
 <Complex/>
@@ -1229,7 +1191,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="4" r="9" s="11">
+<C c="4" r="9" s="10">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="IMAAL_T_IMAAL004"/>
 <Complex/>
@@ -1254,7 +1216,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="5" r="9" s="13">
+<C c="5" r="9" s="12">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="XMDA_T_XMDA033"/>
 <Complex/>
@@ -1279,7 +1241,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="6" r="9" s="11">
+<C c="6" r="9" s="10">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="XMDL017"/>
 <Complex/>
@@ -1304,7 +1266,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="9" s="11">
+<C c="7" r="9" s="10">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="L_JS"/>
 <Complex/>
@@ -1329,7 +1291,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="8" r="9" s="11">
+<C c="8" r="9" s="10">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="L_MJSL"/>
 <Complex/>
@@ -1354,7 +1316,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="9" r="9" s="11">
+<C c="9" r="9" s="10">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="XMDL018"/>
 <Complex/>
@@ -1379,7 +1341,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="10" r="9" s="11">
+<C c="10" r="9" s="10">
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0"/>
 <CellPageAttr/>
@@ -1406,7 +1368,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="0" r="10" s="14">
+<C c="0" r="10" s="13">
 <O>
 <![CDATA[制单:]]></O>
 <PrivilegeControl/>
@@ -1424,7 +1386,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="1" r="10" s="15">
+<C c="1" r="10" s="14">
 <O t="DSColumn">
 <Attributes dsName="cxmr540_f09_t" columnName="L_ZDR"/>
 <Complex/>
@@ -1447,7 +1409,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="2" r="10" s="14">
+<C c="2" r="10" s="13">
 <O>
 <![CDATA[送货人:]]></O>
 <PrivilegeControl/>
@@ -1465,7 +1427,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="3" r="10" s="16">
+<C c="3" r="10" s="15">
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0"/>
 <CellPageAttr/>
@@ -1492,7 +1454,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="5" r="10" s="14">
+<C c="5" r="10" s="13">
 <O>
 <![CDATA[收货人:]]></O>
 <PrivilegeControl/>
@@ -1510,7 +1472,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="6" r="10" s="16">
+<C c="6" r="10" s="15">
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0"/>
 <CellPageAttr/>
@@ -1526,7 +1488,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="10" s="16">
+<C c="7" r="10" s="15">
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0"/>
 <CellPageAttr/>
@@ -1542,7 +1504,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="8" r="10" s="14">
+<C c="8" r="10" s="13">
 <O>
 <![CDATA[收货时间:]]></O>
 <PrivilegeControl/>
@@ -1571,7 +1533,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="10" r="10" s="16">
+<C c="10" r="10" s="15">
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0"/>
 <CellPageAttr/>
@@ -1598,7 +1560,7 @@
 </CellOptionalAttrHolder>
 <Expand/>
 </C>
-<C c="0" r="11" cs="7" s="17">
+<C c="0" r="11" cs="7" s="16">
 <O>
 <![CDATA[备注: 收货后敬请签章确认回传我公司，如有问题请在48小时内与我们联系]]></O>
 <PrivilegeControl/>
@@ -1751,11 +1713,6 @@
 </Style>
 <Style horizontal_alignment="2" imageLayout="1">
 <FRFont name="simhei" style="1" size="88"/>
-<Background name="NullBackground"/>
-<Border/>
-</Style>
-<Style imageLayout="1">
-<FRFont name="simhei" style="0" size="88"/>
 <Background name="NullBackground"/>
 <Border/>
 </Style>

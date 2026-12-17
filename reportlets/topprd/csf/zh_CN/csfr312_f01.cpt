@@ -919,7 +919,7 @@ WHERE EXISTS(SELECT 1 FROM dsrept.csfr312_f01_t WHERE fr_sessionid = '${fr_sessi
 <C c="7" r="6" cs="4" s="9">
 <O t="XMLable" class="com.fr.base.Formula">
 <Attributes>
-<![CDATA[=IF(ISNULL(Q7),0,Q7)]]></Attributes>
+<![CDATA[=IF(ISNULL(O7),0,O7)]]></Attributes>
 </O>
 <PrivilegeControl/>
 <CellPageAttr repeat="false" breakOnPaginate="false"/>
