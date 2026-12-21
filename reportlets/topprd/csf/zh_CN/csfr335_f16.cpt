@@ -341,8 +341,13 @@
 </Expand>
 </C>
 <C c="1" r="1" cs="6" s="2">
-<O>
-<![CDATA[博世（中国）]]></O>
+<O t="DSColumn">
+<Attributes dsName="csfr335_f16_t" columnName="L_KHJC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<Parameters/>
+<cellSortAttr/>
+</O>
 <PrivilegeControl/>
 <CellPageAttr repeat="false" breakOnPaginate="false"/>
 <CellOptionalAttrHolder>
@@ -350,10 +355,10 @@
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand leftParentDefault="false" left="H2">
+<Expand dir="0" leftParentDefault="false" left="H2">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="B2"/>
 </cellSortAttr>
 </Expand>
 </C>

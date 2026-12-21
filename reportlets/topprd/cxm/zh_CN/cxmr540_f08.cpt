@@ -67,7 +67,7 @@
 <RowHeight defaultValue="723900">
 <![CDATA[127000,1143000,1050201,1122629,1158843,760491,832918,724277,724277,1397000,905346,760491,898357,723900]]></RowHeight>
 <ColumnWidth defaultValue="2743200">
-<![CDATA[3005750,2716039,2969536,2540000,3429000,2616200,1484768,2462542,2946400,2100403,2565400,2743200]]></ColumnWidth>
+<![CDATA[3005750,2716039,2969536,2540000,3429000,2616200,1484768,2566736,2860895,2100403,2565400,2743200]]></ColumnWidth>
 <CellElementList>
 <C c="0" r="0" s="0">
 <PrivilegeControl/>
@@ -591,7 +591,7 @@
 </C>
 <C c="1" r="6" cs="7" s="9">
 <O t="DSColumn">
-<Attributes dsName="cxmr540_f08_t" columnName="XMDA_T_XMDA064"/>
+<Attributes dsName="cxmr540_f08_t" columnName="L_SHDZ"/>
 <Complex/>
 <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
 <Parameters/>
@@ -608,7 +608,7 @@
 <Expand dir="0" leftParentDefault="false" left="I3">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A2"/>
+<sortHeader sortArea="B7"/>
 </cellSortAttr>
 </Expand>
 </C>

@@ -21,7 +21,7 @@
 <![CDATA[topprd]]></DatabaseName>
 </Connection>
 <Query>
-<![CDATA[SELECT * FROM csfr300_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' order by sfaadocno]]></Query>
+<![CDATA[SELECT * FROM csfr300_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}' order by sfaadocno, csfr300_f01_t.rowid]]></Query>
 <PageQuery>
 <![CDATA[]]></PageQuery>
 </TableData>
@@ -2367,7 +2367,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <O t="DSColumn">
 <Attributes dsName="csfr300_f01_t" columnName="IMAA_T_IMAAUA005"/>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -2378,10 +2380,10 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand leftParentDefault="false" left="J5">
+<Expand dir="0" leftParentDefault="false" left="J5">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="A19"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -2389,7 +2391,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <O t="DSColumn">
 <Attributes dsName="csfr300_f01_t" columnName="IMAA_T_IMAAUA004"/>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -2400,10 +2404,10 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand leftParentDefault="false" left="J5">
+<Expand dir="0" leftParentDefault="false" left="J5">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="A19"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -2411,7 +2415,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <O t="DSColumn">
 <Attributes dsName="csfr300_f01_t" columnName="ECBB_T_ECBBUA06"/>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -2433,7 +2439,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <O t="DSColumn">
 <Attributes dsName="csfr300_f01_t" columnName="ECBB_T_ECBBUA07"/>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4070,7 +4078,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4096,7 +4106,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4122,7 +4134,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4148,7 +4162,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4174,7 +4190,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>
@@ -4200,7 +4218,9 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[SFAADOCNO = J5]]></Formula>
 </Condition>
 <Complex/>
-<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
 <Parameters/>
 <cellSortAttr/>
 </O>

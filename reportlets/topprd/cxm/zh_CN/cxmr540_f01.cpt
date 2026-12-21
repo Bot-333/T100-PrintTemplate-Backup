@@ -615,7 +615,7 @@
 </C>
 <C c="1" r="5" cs="3" s="6">
 <O t="DSColumn">
-<Attributes dsName="cxmr540_f01_t" columnName="XMDA_T_XMDA064"/>
+<Attributes dsName="cxmr540_f01_t" columnName="L_SHDZ"/>
 <Complex/>
 <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper"/>
 <Parameters/>
@@ -631,7 +631,7 @@
 <Expand dir="0" leftParentDefault="false" left="H4">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="B6"/>
 </cellSortAttr>
 </Expand>
 </C>

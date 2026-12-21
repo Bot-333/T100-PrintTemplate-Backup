@@ -91,7 +91,7 @@
 <RowHeight defaultValue="723900">
 <![CDATA[3874883,723900,723900,796704,1122629,1152000,760491,723900,723900,723900,723900]]></RowHeight>
 <ColumnWidth defaultValue="2743200">
-<![CDATA[2245259,3621386,2679825,1702051,2353900,2209045,0,1231271,2100403,0,0,2181726,2353900,0,1557196,2752253,2317687,2390114,2743200]]></ColumnWidth>
+<![CDATA[2245259,3621386,2679825,1702051,2353900,2100403,0,1231271,2100403,0,0,2100403,2353900,0,2317687,2172831,2317687,2390114,2743200]]></ColumnWidth>
 <CellElementList>
 <C c="0" r="0" s="0">
 <PrivilegeControl/>
@@ -849,9 +849,9 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="11" r="4" cs="4" s="4">
+<C c="11" r="4" s="4">
 <O>
-<![CDATA[入库单号-项次]]></O>
+<![CDATA[平方米数]]></O>
 <PrivilegeControl/>
 <CellGUIAttr adjustmode="0" showAsDefault="true"/>
 <CellPageAttr/>
@@ -863,7 +863,18 @@
 <Expand leftParentDefault="false" left="B3">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="L5"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="12" r="4" cs="3" s="4">
+<O>
+<![CDATA[入库单号-项次]]></O>
+<PrivilegeControl/>
+<Expand leftParentDefault="false" left="B3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="L5"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -881,7 +892,7 @@
 <Expand leftParentDefault="false" left="B3">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="L5"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -1165,9 +1176,9 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="11" r="5" cs="4" s="4">
+<C c="11" r="5" s="4">
 <O t="DSColumn">
-<Attributes dsName="cpmr530_f01_t" columnName="L_RKDHXC"/>
+<Attributes dsName="cpmr530_f01_t" columnName="L_PFMS"/>
 <Complex/>
 <RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
 <Attr divideMode="1"/>
@@ -1186,7 +1197,25 @@
 <Expand dir="0" leftParentDefault="false" left="B3">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="L5"/>
+</cellSortAttr>
+</Expand>
+</C>
+<C c="12" r="5" cs="3" s="4">
+<O t="DSColumn">
+<Attributes dsName="cpmr530_f01_t" columnName="L_RKDHXC"/>
+<Complex/>
+<RG class="com.fr.report.cell.cellattr.core.group.FunctionGrouper">
+<Attr divideMode="1"/>
+</RG>
+<Parameters/>
+<cellSortAttr/>
+</O>
+<PrivilegeControl/>
+<Expand dir="0" leftParentDefault="false" left="B3">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="L5"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -1211,7 +1240,7 @@
 <Expand dir="0" leftParentDefault="false" left="B3">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="A1"/>
+<sortHeader sortArea="L5"/>
 </cellSortAttr>
 </Expand>
 </C>

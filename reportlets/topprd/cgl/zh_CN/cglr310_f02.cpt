@@ -64,7 +64,7 @@
 <ColumnPrivilegeControl/>
 <RowPrivilegeControl/>
 <RowHeight defaultValue="723900">
-<![CDATA[1465920,685800,723900,723900,723900,1296000,1872000,1152000,762000,723900,723900]]></RowHeight>
+<![CDATA[1465920,685800,723900,723900,748800,1296000,1872000,1152000,662400,723900,723900]]></RowHeight>
 <ColumnWidth defaultValue="2743200">
 <![CDATA[2133600,3195360,3352800,2792160,3352800,2792160,2400300,3753852,3320715,2743200,2743200]]></ColumnWidth>
 <CellElementList>
@@ -350,7 +350,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="6" s="2">
+<C c="7" r="6" s="7">
 <O t="DSColumn">
 <Attributes dsName="cglr310_f02_t" columnName="借方金額"/>
 <Complex/>
@@ -380,7 +380,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="8" r="6" s="2">
+<C c="8" r="6" s="7">
 <O t="DSColumn">
 <Attributes dsName="cglr310_f02_t" columnName="貸方金額"/>
 <Complex/>
@@ -410,7 +410,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="0" r="7" cs="7" s="2">
+<C c="0" r="7" cs="7" s="7">
 <O t="XMLable" class="com.fr.base.Formula">
 <Attributes>
 <![CDATA[=CNMONEY(H8)]]></Attributes>
@@ -429,7 +429,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="7" r="7" s="2">
+<C c="7" r="7" s="7">
 <O t="XMLable" class="com.fr.base.Formula">
 <Attributes>
 <![CDATA[=SUM(H7)]]></Attributes>
@@ -442,7 +442,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="8" r="7" s="2">
+<C c="8" r="7" s="7">
 <O t="XMLable" class="com.fr.base.Formula">
 <Attributes>
 <![CDATA[=SUM(I7)]]></Attributes>
@@ -607,7 +607,22 @@
 <Style horizontal_alignment="2" imageLayout="1">
 <FRFont name="微軟正黑體" style="0" size="72"/>
 <Background name="NullBackground"/>
-<Border/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
+</Style>
+<Style horizontal_alignment="0" imageLayout="1">
+<FRFont name="simhei" style="0" size="72"/>
+<Background name="NullBackground"/>
+<Border>
+<Top style="1"/>
+<Bottom style="1"/>
+<Left style="1"/>
+<Right style="1"/>
+</Border>
 </Style>
 </StyleList>
 <DesensitizationList/>

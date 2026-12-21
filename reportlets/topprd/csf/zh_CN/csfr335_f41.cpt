@@ -388,8 +388,11 @@
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand dir="0">
-<cellSortAttr/>
+<Expand dir="0" leftParentDefault="false" left="A2">
+<cellSortAttr>
+<sortExpressions/>
+<sortHeader sortArea="B5"/>
+</cellSortAttr>
 </Expand>
 </C>
 <C c="2" r="4" s="3">
