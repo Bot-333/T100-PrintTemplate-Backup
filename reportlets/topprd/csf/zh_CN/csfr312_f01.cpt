@@ -288,20 +288,25 @@ AND sfbadocno=sfaadocno ) AND imaa009='E0111' AND sfbaent='${enterprise}']]></Qu
 <![CDATA[topprd]]></DatabaseName>
 </Connection>
 <Query>
-<![CDATA[SELECT sfba006,imaal003,imaal004,sfba013
+<![CDATA[SELECT sfdc004 AS sfba006,imaal003,imaal004,sfdc007 AS sfba013
 ,(SELECT pmaal004 FROM (SELECT pmaal004 FROM ${if(len(db_user)==0,"",db_user+".")}pmdn_t
 	LEFT JOIN ${if(len(db_user)==0,"",db_user+".")}pmdl_t ON pmdlent=pmdnent AND pmdldocno=pmdndocno
 	LEFT JOIN ${if(len(db_user)==0,"",db_user+".")}pmaal_t ON pmaalent=pmdlent AND pmaal001=pmdl004 AND pmaal002='${lang}'
-	WHERE pmdlstus='Y' AND pmdn001=sfba006 AND pmdnent=sfbaent
-	ORDER BY pmdlcnfdt) WHERE rownum=1) gys,sfbadocno as sfaadocno,imaaud001
-FROM ${if(len(db_user)==0,"",db_user+".")}sfba_t
+	WHERE pmdlstus='Y' AND pmdn001=sfdc004 AND pmdnent=sfdcent
+	ORDER BY pmdlcnfdt) WHERE rownum=1) gys,sfdc001 AS sfaadocno,imaaud001
+FROM ${if(len(db_user)==0,"",db_user+".")}sfdc_t
 LEFT JOIN ${if(len(db_user)==0,"",db_user+".")}imaal_t
-	ON imaal001=sfba006 AND imaal002='${lang}' AND imaalent=sfbaent
-LEFT JOIN ${if(len(db_user)==0,"",db_user+".")}imaa_t ON imaaent=sfbaent AND imaa001=sfba006
+	ON imaal001=sfdc004 AND imaal002='${lang}' AND imaalent=sfdcent
+LEFT JOIN ${if(len(db_user)==0,"",db_user+".")}imaa_t ON imaaent=sfdcent AND imaa001=sfdc004
 WHERE EXISTS(SELECT 1 FROM dsrept.csfr312_f01_t WHERE fr_sessionid = '${fr_sessionid}' AND TO_CHAR(fr_timestamp,'YYYY-MM-DD HH24:MI:SS') = '${fr_timestamp}'
-  AND sfbadocno=sfaadocno )  AND imaa009 LIKE 'M%'
-	AND sfba008='1'
-	AND sfbaent='${enterprise}']]></Query>
+  AND sfdc001 = sfaadocno )
+  AND sfdcdocno = (SELECT MAX(f3.sfdadocno) FROM ${if(len(db_user)==0,"",db_user+".")}sfda_t f3
+                    WHERE f3.sfdaent = sfdc_t.sfdcent AND f3.sfda002 = '12'
+                      AND EXISTS (SELECT 1 FROM ${if(len(db_user)==0,"",db_user+".")}sfdc_t c2
+                                   WHERE c2.sfdcent = f3.sfdaent AND c2.sfdcdocno = f3.sfdadocno
+                                     AND c2.sfdc001 = sfdc_t.sfdc001))
+  AND imaa009 LIKE 'M%'
+  AND sfdcent = '${enterprise}']]></Query>
 <PageQuery>
 <![CDATA[]]></PageQuery>
 </TableData>

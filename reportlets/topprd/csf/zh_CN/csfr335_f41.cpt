@@ -64,7 +64,7 @@
 <ColumnPrivilegeControl/>
 <RowPrivilegeControl/>
 <RowHeight defaultValue="723900">
-<![CDATA[576000,1094400,979200,489600,835200,547200,495300,723900,723900,723900,723900]]></RowHeight>
+<![CDATA[576000,1180800,979200,547200,892800,432000,432000,723900,723900,723900,723900]]></RowHeight>
 <ColumnWidth defaultValue="2743200">
 <![CDATA[1440000,2390400,1324800,2620800,0,0,0,0,2743200,2743200,2743200]]></ColumnWidth>
 <CellElementList>
@@ -372,7 +372,7 @@
 </cellSortAttr>
 </Expand>
 </C>
-<C c="1" r="4" s="8">
+<C c="1" r="4" s="4">
 <O t="DSColumn">
 <Attributes dsName="csfr335_f41_t" columnName="IMAAL_T_IMAAL003"/>
 <Complex/>
@@ -388,10 +388,10 @@
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand dir="0" leftParentDefault="false" left="A2">
+<Expand leftParentDefault="false" left="A2">
 <cellSortAttr>
 <sortExpressions/>
-<sortHeader sortArea="B5"/>
+<sortHeader sortArea="A1"/>
 </cellSortAttr>
 </Expand>
 </C>
@@ -426,7 +426,7 @@
 <Desensitizations desensitizeScope="0"/>
 </DesensitizationAttr>
 </CellOptionalAttrHolder>
-<Expand dir="0" leftParentDefault="false" left="A2">
+<Expand leftParentDefault="false" left="A2">
 <cellSortAttr>
 <sortExpressions/>
 <sortHeader sortArea="A1"/>
@@ -453,6 +453,13 @@
 <O>
 <![CDATA[UL 型号: Tool label]]></O>
 <PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
 <Expand leftParentDefault="false" left="A2">
 <cellSortAttr>
 <sortExpressions/>
@@ -473,6 +480,13 @@
 <O>
 <![CDATA[文本号: MH49255]]></O>
 <PrivilegeControl/>
+<CellGUIAttr adjustmode="0"/>
+<CellPageAttr/>
+<CellOptionalAttrHolder>
+<DesensitizationAttr class="com.fr.report.cell.cellattr.CellDesensitizationAttr">
+<Desensitizations desensitizeScope="0"/>
+</DesensitizationAttr>
+</CellOptionalAttrHolder>
 <Expand leftParentDefault="false" left="A2">
 <cellSortAttr>
 <sortExpressions/>
@@ -555,13 +569,6 @@
 </Style>
 <Style horizontal_alignment="0" vertical_alignment="3" textStyle="2" imageLayout="1">
 <FRFont name="Microsoft YaHei" style="1" size="72"/>
-<Background name="NullBackground"/>
-<Border>
-<Bottom style="1"/>
-</Border>
-</Style>
-<Style horizontal_alignment="2" vertical_alignment="3" textStyle="3" imageLayout="1">
-<FRFont name="Microsoft YaHei" style="1" size="48"/>
 <Background name="NullBackground"/>
 <Border>
 <Bottom style="1"/>
